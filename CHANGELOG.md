@@ -1,4 +1,23 @@
 
+## [1.5.0](https://github.com/harilvfs/npltz-android/compare/v1.4.0...v1.5.0) - 2026-11-30
+
+
+### 📚 Documentation
+
+
+- [ada1fc2](https://github.com/harilvfs/npltz-android/commit/ada1fc2eb334d2ffaf1ac3c927ba16a96f6f3333) Trim obtainium note (#20) by @harilvfs in [#20](https://github.com/harilvfs/npltz-android/pull/20)
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [68b3e47](https://github.com/harilvfs/npltz-android/commit/68b3e47228a43fa4354c3c554791774f81087441)  *(fdroid)* Bump metadata to 1.4.0 by @harilvfs
+
+- [83d25f0](https://github.com/harilvfs/npltz-android/commit/83d25f085e8559f9c90c477a7701c99d81f86dd0) Sign release builds and add distribution links (#19) by @harilvfs in [#19](https://github.com/harilvfs/npltz-android/pull/19)
+
+
+
 ## [1.4.0](https://github.com/harilvfs/npltz-android/compare/v1.3.0...v1.4.0) - 2026-11-27
 
 

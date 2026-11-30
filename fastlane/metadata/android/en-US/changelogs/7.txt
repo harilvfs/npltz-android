@@ -1,0 +1,3 @@
+Trim obtainium note (#20)
+Bump metadata to 1.4.0
+Sign release builds and add distribution links (#19)
