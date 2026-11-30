@@ -50,12 +50,17 @@ No ads, no tracking and no network permission.
 
 ## Download
 
-Npltz is not on F-Droid, Google Play or another app store yet.
-
-Download the latest APK from the
+Download the latest signed APK from the
 [Releases page](https://github.com/harilvfs/npltz-android/releases/latest) and
 open it on your phone. You may need to allow installs from your browser or file
 manager.
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.harilvfs.npltz%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fharilvfs%252Fnpltz-android%2522%252C%2522author%2522%253A%2522harilvfs%2522%252C%2522name%2522%253A%2522Npltz%2522%257D"><img src="docs/assets/badge_obtainium.png" alt="Get it on Obtainium" height="52"></a>
+
+[Obtainium](https://obtainium.imranr.dev) users get update notifications
+directly from GitHub Releases. Npltz is not on F-Droid or Google Play yet;
+Zapstore publishing is set up and will be linked here once the first release
+is published.
 
 ## Controls
 

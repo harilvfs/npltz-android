@@ -1,0 +1,5 @@
+repository: https://github.com/harilvfs/npltz-android
+match: '^npltz-android\.apk$'
+release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+metadata_sources: [fastlane, github]
+release_notes: ./CHANGELOG.md

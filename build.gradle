@@ -2,6 +2,12 @@ plugins {
     id "com.android.application" version "9.5.2"
 }
 
+def releaseKeystore = System.getenv("NPLTZ_KEYSTORE_FILE") ?: findProperty("npltz.keystore.file")
+def releaseKeystorePassword = System.getenv("NPLTZ_KEYSTORE_PASSWORD") ?: findProperty("npltz.keystore.password")
+def releaseKeyAlias = System.getenv("NPLTZ_KEY_ALIAS") ?: findProperty("npltz.key.alias")
+def releaseKeyPassword = System.getenv("NPLTZ_KEY_PASSWORD") ?: findProperty("npltz.key.password")
+def hasReleaseSigning = releaseKeystore && releaseKeystorePassword && releaseKeyAlias && releaseKeyPassword
+
 android {
     namespace "com.harilvfs.npltz"
     compileSdk 35
@@ -36,6 +42,17 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(releaseKeystore)
+                storePassword releaseKeystorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix ""
@@ -49,12 +66,33 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
     lint {
         abortOnError true
         checkReleaseBuilds false
+    }
+}
+
+tasks.register("requireReleaseSigning") {
+    doLast {
+        if (!hasReleaseSigning) {
+            throw new GradleException(
+                "release signing is not configured. set NPLTZ_KEYSTORE_FILE, " +
+                "NPLTZ_KEYSTORE_PASSWORD, NPLTZ_KEY_ALIAS and NPLTZ_KEY_PASSWORD " +
+                "(or the matching npltz.* gradle properties)."
+            )
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name == "preReleaseBuild") {
+        dependsOn "requireReleaseSigning"
     }
 }
 
