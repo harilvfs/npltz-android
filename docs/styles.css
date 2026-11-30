@@ -390,14 +390,14 @@ img {
   margin: 0;
 }
 
-.obtainium-badge {
+.store-badge {
   display: inline-flex;
   align-items: center;
 }
 
-.obtainium-badge img {
+.store-badge img {
   display: block;
-  height: 48px;
+  height: 56px;
   width: auto;
 }
 
