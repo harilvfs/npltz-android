@@ -9,10 +9,6 @@
 #   python3 build.py --release    build the signed release apk and run the tests
 #   python3 build.py --test       run the calendar tests only
 #   python3 build.py --install    build, then install on a connected phone via adb
-#
-# --release needs the NPLTZ_KEYSTORE_FILE, NPLTZ_KEYSTORE_PASSWORD,
-# NPLTZ_KEY_ALIAS and NPLTZ_KEY_PASSWORD environment variables (or the
-# matching npltz.* properties in ~/.gradle/gradle.properties).
 
 import os
 import platform
