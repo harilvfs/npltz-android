@@ -5,9 +5,14 @@
 # platform-tools) and python 3.
 #
 # usage:
-#   python3 build.py              build the apk and run the calendar tests
+#   python3 build.py              build the debug apk and run the calendar tests
+#   python3 build.py --release    build the signed release apk and run the tests
 #   python3 build.py --test       run the calendar tests only
 #   python3 build.py --install    build, then install on a connected phone via adb
+#
+# --release needs the NPLTZ_KEYSTORE_FILE, NPLTZ_KEYSTORE_PASSWORD,
+# NPLTZ_KEY_ALIAS and NPLTZ_KEY_PASSWORD environment variables (or the
+# matching npltz.* properties in ~/.gradle/gradle.properties).
 
 import os
 import platform
@@ -17,6 +22,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APK = os.path.join("dist", "npltz-android.apk")
+RELEASE_DIR = os.path.join("build", "outputs", "apk", "release")
+RELEASE_APK = os.path.join(RELEASE_DIR, "npltz-android-release.apk")
+UNSIGNED_RELEASE_APK = os.path.join(RELEASE_DIR, "npltz-android-release-unsigned.apk")
 
 
 def java_exec():
@@ -89,6 +97,22 @@ def run_gradle(tasks):
         sys.exit(result.returncode)
 
 
+def stage_release():
+    signed = os.path.join(ROOT, RELEASE_APK)
+    unsigned = os.path.join(ROOT, UNSIGNED_RELEASE_APK)
+    if os.path.isfile(signed):
+        source = signed
+    elif os.path.isfile(unsigned):
+        print("release apk was not signed. set NPLTZ_KEYSTORE_FILE,", file=sys.stderr)
+        print("NPLTZ_KEYSTORE_PASSWORD, NPLTZ_KEY_ALIAS and NPLTZ_KEY_PASSWORD.", file=sys.stderr)
+        sys.exit(1)
+    else:
+        print("release apk not found: " + RELEASE_APK, file=sys.stderr)
+        sys.exit(1)
+    os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
+    shutil.copyfile(source, os.path.join(ROOT, APK))
+
+
 def install():
     system = platform.system()
     adb = os.path.join(os.environ.get("ANDROID_HOME", ""),
@@ -113,6 +137,7 @@ def install():
 def main():
     install_phone = "--install" in sys.argv
     test_only = "--test" in sys.argv
+    release = "--release" in sys.argv
 
     sdk = find_sdk()
     if not sdk and not test_only:
@@ -139,11 +164,20 @@ def main():
     print("java:  " + java)
     print()
 
-    tasks = ["coreTest"] if test_only else ["coreTest", "apk"]
+    if test_only:
+        tasks = ["coreTest"]
+    elif release:
+        tasks = ["coreTest", "assembleRelease"]
+    else:
+        tasks = ["coreTest", "apk"]
+
     run_gradle(tasks)
 
     if test_only:
         return
+
+    if release:
+        stage_release()
 
     size = os.path.getsize(os.path.join(ROOT, APK))
     print()

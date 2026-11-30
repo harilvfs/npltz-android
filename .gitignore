@@ -8,4 +8,8 @@ local.properties
 *.iml
 *.apk
 captures/
+*.jks
+*.keystore
+*.jks.b64
+.env
 .cxx/
