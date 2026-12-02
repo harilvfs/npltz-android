@@ -442,7 +442,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             GreetingWidgetSupport.refreshAll(this);
             Toast.makeText(
                 this,
-                checked ? "Greeting on" : "Greeting off",
+                getString(checked ? R.string.greeting_on : R.string.greeting_off),
                 Toast.LENGTH_SHORT
             ).show();
         });
@@ -753,7 +753,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             subtitleTheme.setText(theme.displayName);
         }
         if (subtitleFont != null) {
-            subtitleFont.setText(Ui.fontLabel(prefs.getFont()));
+            subtitleFont.setText(fontLabel(prefs.getFont()));
         }
         if (subtitleTextSize != null) {
             subtitleTextSize.setText(textScaleLabel(prefs.getTextScale()));
@@ -842,7 +842,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 Uri.parse("package:" + getPackageName())
             ));
         } catch (RuntimeException e) {
-            Toast.makeText(this, "Settings not found", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.settings_not_found, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -1633,7 +1633,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         refreshSummaries();
         sheet.dialog.dismiss();
         GreetingWidgetSupport.refreshAll(this);
-        Toast.makeText(this, "Name updated", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.name_updated, Toast.LENGTH_SHORT).show();
     }
 
     private void openSearchSheet() {
@@ -1829,9 +1829,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void openThemeSheet() {
         Sheet sheet = openOptionsSheet(
-            "APPEARANCE",
-            "Theme",
-            "One palette across the whole app."
+            getString(R.string.appearance),
+            getString(R.string.theme),
+            getString(R.string.appearance_subtitle)
         );
         LinearLayout list = sheet.content.findViewById(R.id.options_list);
         LayoutInflater inflater = LayoutInflater.from(this);
@@ -1849,7 +1849,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             TextView subtitle = row.findViewById(R.id.option_subtitle);
             if (option.key.equals(Theme.LIGHT.key)) {
                 subtitle.setVisibility(View.VISIBLE);
-                subtitle.setText("Not recommended \u00b7 may make you blind");
+                subtitle.setText(R.string.not_recommended);
             } else {
                 subtitle.setVisibility(View.GONE);
             }
@@ -1872,21 +1872,28 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void openFontSheet() {
-        Sheet sheet = openOptionsSheet("APPEARANCE", "Font", "Picks the app typeface.");
+        Sheet sheet = openOptionsSheet(
+            getString(R.string.appearance),
+            getString(R.string.font),
+            getString(R.string.font_subtitle)
+        );
         LinearLayout list = sheet.content.findViewById(R.id.options_list);
         String current = Ui.getFont();
 
-        addOptionRow(list, "Aa", "Inter", "App default",
+        addOptionRow(list, "Aa", getString(R.string.font_inter),
+            getString(R.string.font_inter_subtitle),
             Ui.FONT_INTER.equals(current),
             Ui.typefaceFor(this, Ui.FONT_INTER, Ui.MEDIUM),
             17f,
             () -> applyFont(Ui.FONT_INTER));
-        addOptionRow(list, "Aa", "System", "Uses your system font",
+        addOptionRow(list, "Aa", getString(R.string.font_system),
+            getString(R.string.font_system_subtitle),
             Ui.FONT_SYSTEM.equals(current),
             Ui.typefaceFor(this, Ui.FONT_SYSTEM, Ui.MEDIUM),
             17f,
             () -> applyFont(Ui.FONT_SYSTEM));
-        addOptionRow(list, "Aa", "Mono", "Monospaced terminal style",
+        addOptionRow(list, "Aa", getString(R.string.font_mono),
+            getString(R.string.font_mono_subtitle),
             Ui.FONT_MONO.equals(current),
             Ui.typefaceFor(this, Ui.FONT_MONO, Ui.MEDIUM),
             17f,
@@ -1897,29 +1904,29 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void openTextSizeSheet() {
         Sheet sheet = openOptionsSheet(
-            "APPEARANCE",
-            "Text size",
-            "Scales labels and the calendar."
+            getString(R.string.appearance),
+            getString(R.string.text_size),
+            getString(R.string.text_size_subtitle)
         );
         LinearLayout list = sheet.content.findViewById(R.id.options_list);
         float current = prefs.getTextScale();
 
-        addOptionRow(list, "Aa", "Small", "90%",
+        addOptionRow(list, "Aa", getString(R.string.size_small), "90%",
             Math.abs(current - 0.90f) < 0.001f,
             Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f * 0.90f,
             () -> applyTextScale(0.90f));
-        addOptionRow(list, "Aa", "Default", "100%",
+        addOptionRow(list, "Aa", getString(R.string.size_default), "100%",
             Math.abs(current - 1.00f) < 0.001f,
             Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f,
             () -> applyTextScale(1.00f));
-        addOptionRow(list, "Aa", "Large", "110%",
+        addOptionRow(list, "Aa", getString(R.string.size_large), "110%",
             Math.abs(current - 1.10f) < 0.001f,
             Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f * 1.10f,
             () -> applyTextScale(1.10f));
-        addOptionRow(list, "Aa", "Extra large", "120%",
+        addOptionRow(list, "Aa", getString(R.string.size_extra_large), "120%",
             Math.abs(current - 1.20f) < 0.001f,
             Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f * 1.20f,
@@ -1930,9 +1937,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void openLanguageSheet() {
         Sheet sheet = openOptionsSheet(
-            "APPEARANCE",
-            "Language",
-            "Calendar names, dates and labels."
+            getString(R.string.appearance),
+            getString(R.string.language),
+            getString(R.string.language_subtitle)
         );
         LinearLayout list = sheet.content.findViewById(R.id.options_list);
         String current = prefs.getScript();
@@ -1979,17 +1986,28 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         list.addView(row);
     }
 
+    private String fontLabel(String key) {
+        String normalized = Ui.normalizeFont(key);
+        if (Ui.FONT_SYSTEM.equals(normalized)) {
+            return getString(R.string.font_system);
+        }
+        if (Ui.FONT_MONO.equals(normalized)) {
+            return getString(R.string.font_mono);
+        }
+        return getString(R.string.font_inter);
+    }
+
     private String textScaleLabel(float scale) {
         if (Math.abs(scale - 0.90f) < 0.01f) {
-            return nepali ? "सानो" : "Small";
+            return getString(R.string.size_small);
         }
         if (Math.abs(scale - 1.10f) < 0.01f) {
-            return nepali ? "ठूलो" : "Large";
+            return getString(R.string.size_large);
         }
         if (Math.abs(scale - 1.20f) < 0.01f) {
-            return nepali ? "अति ठूलो" : "Extra large";
+            return getString(R.string.size_extra_large);
         }
-        return nepali ? "पूर्वनिर्धारित" : "Default";
+        return getString(R.string.size_default);
     }
 
     private void applyTheme(Theme option) {
@@ -2067,10 +2085,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                     prefs.getNotifyHour(),
                     prefs.getNotifyMinute()
                 );
-                Toast.makeText(this, "Daily reminder on", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.daily_reminder_on, Toast.LENGTH_SHORT).show();
             } else {
                 NotificationScheduler.cancel(this);
-                Toast.makeText(this, "Daily reminder off", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.daily_reminder_off, Toast.LENGTH_SHORT).show();
             }
             status.setText(reminderStatus());
             refreshSummaries();
@@ -2115,14 +2133,14 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 }
                 Toast.makeText(
                     this,
-                    "Permanent notification on",
+                    R.string.permanent_notification_on,
                     Toast.LENGTH_SHORT
                 ).show();
             } else {
                 NotificationScheduler.cancelPersistent(this);
                 Toast.makeText(
                     this,
-                    "Permanent notification off",
+                    R.string.permanent_notification_off,
                     Toast.LENGTH_SHORT
                 ).show();
             }
@@ -2133,7 +2151,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 requestNotificationPermission();
                 Toast.makeText(
                     this,
-                    "Allow notifications first",
+                    R.string.allow_notifications_first,
                     Toast.LENGTH_SHORT
                 ).show();
                 return;
@@ -2144,7 +2162,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             }
             Toast.makeText(
                 this,
-                sent ? "Notification sent" : "Notifications are disabled",
+                getString(sent ? R.string.notification_sent : R.string.notifications_disabled),
                 Toast.LENGTH_SHORT
             ).show();
         });
@@ -2485,7 +2503,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
         } catch (RuntimeException exception) {
-            Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.no_browser_available, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -2509,7 +2527,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
         } catch (RuntimeException exception) {
-            Toast.makeText(this, "No mail app available", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.no_mail_app_available, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -2695,7 +2713,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         Toast.makeText(
             this,
-            granted ? "Notifications allowed" : "Notifications stay off",
+            getString(granted ? R.string.notifications_allowed : R.string.notifications_stay_off),
             Toast.LENGTH_SHORT
         ).show();
     }
