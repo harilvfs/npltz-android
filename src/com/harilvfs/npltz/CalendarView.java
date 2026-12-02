@@ -64,14 +64,14 @@ public final class CalendarView extends View {
     private final int[] adMonthCache = new int[32];
     private int adCacheYear = -1;
     private int adCacheMonth = -1;
+    private int adNewYearCacheYear = -1;
+    private int adNewYearMonth = -1;
+    private int adNewYearDay = -1;
 
     private float density;
     private float scaledDensity;
 
     private int pressedDay = -1;
-    private int pressedMonth = -1;
-    private float pressedX;
-    private float pressedY;
     private float downX;
     private float downY;
     private float touchSlop;
@@ -376,6 +376,21 @@ public final class CalendarView extends View {
             && adMonthCache[day] == 1 && adDayCache[day] == 1;
     }
 
+    private void ensureAdNewYear() {
+        if (adNewYearCacheYear == viewYear) {
+            return;
+        }
+        adNewYearCacheYear = viewYear;
+        adNewYearMonth = -1;
+        adNewYearDay = -1;
+        // jan 1 of the ad year that ends this bs year.
+        NepaliDate bs = CalendarLogic.adToBs(LocalDate.of(viewYear - 56, 1, 1));
+        if (bs != null && bs.year == viewYear) {
+            adNewYearMonth = bs.month;
+            adNewYearDay = bs.day;
+        }
+    }
+
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
@@ -524,35 +539,25 @@ public final class CalendarView extends View {
 
     private void updatePressed(float x, float y) {
         pressedDay = -1;
-        pressedMonth = -1;
-        pressedX = x;
-        pressedY = y;
-        if (mode == MODE_MONTH) {
-            for (DayHit hit : dayHits) {
-                if (hit.rect.contains(x, y)) {
-                    pressedDay = hit.day;
-                    break;
-                }
-            }
-        } else {
-            for (MonthHit hit : monthHits) {
-                if (hit.rect.contains(x, y)) {
-                    pressedMonth = hit.month;
-                    break;
-                }
+        if (mode != MODE_MONTH) {
+            return;
+        }
+        for (DayHit hit : dayHits) {
+            if (hit.rect.contains(x, y)) {
+                pressedDay = hit.day;
+                break;
             }
         }
-        if (pressedDay >= 0 || pressedMonth >= 0) {
+        if (pressedDay >= 0) {
             invalidate();
         }
     }
 
     private void clearPressed() {
-        if (pressedDay < 0 && pressedMonth < 0) {
+        if (pressedDay < 0) {
             return;
         }
         pressedDay = -1;
-        pressedMonth = -1;
         invalidate();
     }
 
@@ -573,7 +578,6 @@ public final class CalendarView extends View {
         } else {
             for (MonthHit hit : monthHits) {
                 if (hit.rect.contains(x, y)) {
-                    performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     viewMonth = hit.month;
                     mode = MODE_MONTH;
                     selectedDay = selectedForMonth(viewYear, viewMonth);
@@ -790,6 +794,7 @@ public final class CalendarView extends View {
     }
 
     private void drawYear(Canvas canvas) {
+        ensureAdNewYear();
         int innerLeft = getPaddingLeft();
         int innerRight = getWidth() - getPaddingRight();
         int innerTop = getPaddingTop();
@@ -813,10 +818,7 @@ public final class CalendarView extends View {
 
             boolean current = month == viewMonth;
             int fill = current ? theme.primaryContainer : theme.surfaceContainerHigh;
-            fillRound(canvas, card, dp(16), fill);
-            if (pressedMonth == month) {
-                fillRound(canvas, card, dp(16), Theme.soft(theme.primary, 0x1F));
-            }
+            fillRound(canvas, card, dp(18), fill);
 
             int nameColor = current ? theme.onPrimaryContainer : theme.onSurface;
             String monthLabel = CalendarLogic.monthName(month, nepali);
@@ -849,9 +851,23 @@ public final class CalendarView extends View {
                     && todayBs.year == viewYear
                     && todayBs.month == month
                     && todayBs.day == day;
+                boolean newYear = CalendarLogic.isNewYear(month, day);
+                boolean adNewYear = month == adNewYearMonth && day == adNewYearDay;
+                boolean birthday = CalendarLogic.isBirthday(month, day);
+                boolean special = newYear || adNewYear || birthday;
+                int accent = newYear
+                    ? theme.warning
+                    : adNewYear ? theme.secondary : theme.error;
+                float markerRadius = Math.min(cellWidth, cellHeight) * 0.48f;
+                if (special && !today) {
+                    fillCircle(canvas, x, y, markerRadius,
+                        Theme.soft(accent, 0x30));
+                }
                 int color;
                 if (today) {
                     color = current ? theme.onPrimaryContainer : theme.primary;
+                } else if (special) {
+                    color = current ? theme.onPrimaryContainer : accent;
                 } else if (cellColumn == 6) {
                     color = current ? Theme.soft(theme.error, 0xD0) : theme.error;
                 } else if (cellColumn == 0) {
@@ -860,6 +876,9 @@ public final class CalendarView extends View {
                         : theme.yellow;
                 } else {
                     color = current ? theme.onPrimaryContainer : theme.onSurfaceVariant;
+                }
+                if (today) {
+                    strokeCircle(canvas, x, y, markerRadius, color, 1.0f);
                 }
                 drawText(canvas, CalendarLogic.number(day, nepali), x, y, daySize,
                     color, today ? sansBold : sans, Paint.Align.CENTER);

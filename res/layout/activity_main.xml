@@ -24,23 +24,27 @@
             android:paddingEnd="8dp"
             app:menu="@menu/home"
             app:navigationContentDescription="@string/repository"
-            app:navigationIcon="@drawable/ic_github"
-            app:navigationIconTint="?attr/colorOnSurface"
+            app:navigationIcon="@drawable/ic_app_logo"
             app:title="@string/app_name"
             app:titleCentered="true" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/home_scroll"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/home_refresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="80dp"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        android:paddingBottom="12dp"
-        android:scrollbars="none"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/home_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:paddingBottom="12dp"
+            android:scrollbars="none">
 
         <LinearLayout
             android:id="@+id/home_content"
@@ -69,7 +73,8 @@
                     app:icon="@drawable/ic_chevron_left"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp"
-                    app:iconSize="22dp" />
+                    app:iconSize="22dp"
+                    app:rippleColor="@android:color/transparent" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -114,7 +119,8 @@
                     app:icon="@drawable/ic_chevron_right"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp"
-                    app:iconSize="22dp" />
+                    app:iconSize="22dp"
+                    app:rippleColor="@android:color/transparent" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButtonToggleGroup
@@ -227,7 +233,8 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/bottom_actions"
