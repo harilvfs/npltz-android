@@ -26,14 +26,19 @@
             app:navigationIconTint="?attr/colorOnSurface"
             app:title="@string/settings" />
 
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/settings_scroll"
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/settings_refresh"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingBottom="32dp"
-            android:scrollbars="none">
+            android:layout_weight="1">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/settings_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="32dp"
+                android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/settings_list"
@@ -969,6 +974,7 @@
                     android:textAppearance="@style/TextAppearance.Npltz.Meta"
                     tools:text="Npltz for Android · 1.1.0" />
             </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </LinearLayout>
 </FrameLayout>

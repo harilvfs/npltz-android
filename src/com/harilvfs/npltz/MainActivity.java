@@ -48,6 +48,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -121,6 +122,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private View bottomActions;
     private MaterialButton todayButton;
     private MaterialButton searchButton;
+    private SwipeRefreshLayout homeRefresh;
 
     private View settingsHost;
     private View settingsOverlay;
@@ -140,6 +142,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private TextView settingsFooter;
     private MaterialSwitch switchClock24h;
     private MaterialSwitch switchGreeting;
+    private SwipeRefreshLayout settingsRefresh;
 
     private View aboutHost;
     private View aboutOverlay;
@@ -147,6 +150,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private androidx.core.widget.NestedScrollView aboutScroll;
     private LinearLayout aboutList;
     private TextView aboutFooter;
+    private SwipeRefreshLayout aboutRefresh;
 
     private View changelogHost;
     private View changelogOverlay;
@@ -154,6 +158,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private androidx.core.widget.NestedScrollView changelogScroll;
     private LinearLayout changelogList;
     private TextView changelogText;
+    private SwipeRefreshLayout changelogRefresh;
 
     private CalendarView calendar;
     private final Set<String> eventDays = new HashSet<>();
@@ -233,6 +238,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         appBar = findViewById(R.id.app_bar);
         toolbar = findViewById(R.id.toolbar);
         homeScroll = findViewById(R.id.home_scroll);
+        homeRefresh = findViewById(R.id.home_refresh);
         homeContent = findViewById(R.id.home_content);
         previousMonth = findViewById(R.id.previous_month);
         nextMonth = findViewById(R.id.next_month);
@@ -283,6 +289,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         );
         ((ViewGroup) settingsHost).addView(settingsOverlay);
         bindSettingsViews();
+        bindRefresh(settingsRefresh, this::refreshSettings);
         Ui.applyTypography(settingsOverlay);
         settingsToolbar.setNavigationOnClickListener(view -> closeSettings());
         bindSettingsRows();
@@ -311,6 +318,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         settingsFooter = settingsOverlay.findViewById(R.id.settings_footer);
         switchClock24h = settingsOverlay.findViewById(R.id.switch_clock_24h);
         switchGreeting = settingsOverlay.findViewById(R.id.switch_greeting);
+        settingsRefresh = settingsOverlay.findViewById(R.id.settings_refresh);
     }
 
     private void setupUi() {
@@ -388,6 +396,76 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         refreshChrome();
         refreshGreeting();
         refreshSummaries();
+        bindRefresh(homeRefresh, this::refreshHome);
+    }
+
+    private void bindRefresh(SwipeRefreshLayout refresh, Runnable action) {
+        if (refresh == null) {
+            return;
+        }
+        refresh.setColorSchemeColors(theme.primary);
+        refresh.setProgressBackgroundColorSchemeColor(theme.surfaceContainerHigh);
+        refresh.setOnRefreshListener(() -> {
+            action.run();
+            refresh.postDelayed(() -> refresh.setRefreshing(false), 420L);
+        });
+    }
+
+    private void resetToToday() {
+        if (calendar != null) {
+            calendar.jumpToToday(false);
+        }
+    }
+
+    private void refreshHome() {
+        resetToToday();
+        refreshEventCalendar();
+        refreshGreeting();
+        refreshChrome();
+        if (clockView != null) {
+            clockView.start();
+        }
+        if (prefs.isNotifyEnabled()) {
+            NotificationScheduler.scheduleDaily(
+                this,
+                prefs.getNotifyHour(),
+                prefs.getNotifyMinute()
+            );
+        }
+        if (prefs.isPersistentNotifyEnabled()) {
+            NotificationScheduler.showPersistent(this);
+            NotificationScheduler.schedulePersistentRefresh(this);
+        } else {
+            NotificationScheduler.cancelPersistent(this);
+        }
+        EventNotifier.rescheduleAll(this);
+        WidgetSupport.refreshAll(this);
+        GreetingWidgetSupport.refreshAll(this);
+    }
+
+    private void refreshSettings() {
+        resetToToday();
+        refreshEventCalendar();
+    }
+
+    private void refreshAbout() {
+        resetToToday();
+        if (aboutFooter != null) {
+            aboutFooter.setText("Npltz for Android \u00b7 " + appVersion());
+        }
+    }
+
+    private void refreshChangelog() {
+        resetToToday();
+        if (changelogText == null) {
+            return;
+        }
+        CharSequence rendered = Changelog.load(this);
+        if (rendered != null) {
+            changelogText.setText(rendered);
+        } else {
+            changelogText.setText(R.string.changelog_empty);
+        }
     }
 
     private void bindSettingsRows() {
@@ -870,9 +948,26 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private Sheet sheet(int layoutRes) {
         BottomSheetDialog dialog = new BottomSheetDialog(this);
         View content = getLayoutInflater().inflate(layoutRes, null);
-        dialog.setContentView(content);
+        LinearLayout wrapper = new LinearLayout(this);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        View handle = new View(this);
+        LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(
+            dp(36),
+            dp(4)
+        );
+        handleParams.gravity = Gravity.CENTER_HORIZONTAL;
+        handleParams.topMargin = dp(8);
+        handleParams.bottomMargin = dp(2);
+        handle.setLayoutParams(handleParams);
+        handle.setBackgroundResource(R.drawable.bg_sheet_handle);
+        wrapper.addView(handle);
+        wrapper.addView(content, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+        dialog.setContentView(wrapper);
         Ui.applyTypography(content);
-        return new Sheet(dialog, content);
+        return new Sheet(dialog, wrapper);
     }
 
     private void showSheet(Sheet sheet) {
@@ -2196,6 +2291,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         aboutScroll = aboutOverlay.findViewById(R.id.about_scroll);
         aboutList = aboutOverlay.findViewById(R.id.about_list);
         aboutFooter = aboutOverlay.findViewById(R.id.about_footer);
+        aboutRefresh = aboutOverlay.findViewById(R.id.about_refresh);
+        bindRefresh(aboutRefresh, this::refreshAbout);
         Ui.applyTypography(aboutOverlay);
         aboutToolbar.setNavigationOnClickListener(view -> closeAbout());
 
@@ -2306,6 +2403,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         changelogScroll = changelogOverlay.findViewById(R.id.changelog_scroll);
         changelogList = changelogOverlay.findViewById(R.id.changelog_list);
         changelogText = changelogOverlay.findViewById(R.id.changelog_text);
+        changelogRefresh = changelogOverlay.findViewById(R.id.changelog_refresh);
+        bindRefresh(changelogRefresh, this::refreshChangelog);
         Ui.applyTypography(changelogOverlay);
         changelogToolbar.setNavigationOnClickListener(view -> closeChangelog());
 
