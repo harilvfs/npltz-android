@@ -448,6 +448,22 @@ final class WidgetSupport {
         int todayDay = bs != null ? bs.day : -1;
         int start = CalendarLogic.monthStartWeekday(year, month);
         int days = CalendarLogic.daysInMonth(year, month);
+        int prevMonth = month - 1;
+        int prevYear = year;
+        if (prevMonth < 1) {
+            prevMonth = 12;
+            prevYear--;
+        }
+        int prevDays = prevYear >= CalendarLogic.BS_EPOCH_YEAR
+            ? CalendarLogic.daysInMonth(prevYear, prevMonth)
+            : 0;
+        int nextMonth = month + 1;
+        int nextYear = year;
+        if (nextMonth > 12) {
+            nextMonth = 1;
+            nextYear++;
+        }
+        int miniRows = (start + days + 6) / 7;
 
         RemoteViews views = base(context, theme, R.layout.widget_npltz_month);
         views.setTextColor(R.id.widget_month_brand, theme.primary);
@@ -484,13 +500,78 @@ final class WidgetSupport {
 
         for (int row = 0; row < MONTH_ROWS; row++) {
             for (int column = 0; column < 7; column++) {
-                int day = row * 7 + column - start + 1;
+                int cell = row * 7 + column;
+                int day = cell - start + 1;
                 int bsId = MONTH_BS_IDS[row][column];
                 int adId = MONTH_AD_IDS[row][column];
                 int circleId = MONTH_CIRCLE_IDS[row][column];
-                if (day < 1 || day > days) {
+                if (cell >= miniRows * 7) {
                     views.setTextViewText(bsId, "");
                     views.setTextViewText(adId, "");
+                    views.setViewVisibility(circleId, View.GONE);
+                    continue;
+                }
+                if (day < 1) {
+                    if (prevDays <= 0) {
+                        views.setTextViewText(bsId, "");
+                        views.setTextViewText(adId, "");
+                        views.setViewVisibility(circleId, View.GONE);
+                        continue;
+                    }
+                    int cellDay = prevDays + day;
+                    LocalDate ad = CalendarLogic.bsToAd(
+                        prevYear, prevMonth, cellDay
+                    );
+                    views.setTextViewText(
+                        bsId,
+                        CalendarLogic.number(cellDay, nepali)
+                    );
+                    views.setTextViewText(
+                        adId,
+                        ad == null
+                            ? ""
+                            : CalendarLogic.number(ad.getDayOfMonth(), nepali)
+                    );
+                    views.setTextColor(
+                        bsId,
+                        Theme.soft(theme.onSurfaceVariant, 0x80)
+                    );
+                    views.setTextColor(
+                        adId,
+                        Theme.soft(theme.onSurfaceVariant, 0x60)
+                    );
+                    views.setViewVisibility(circleId, View.GONE);
+                    continue;
+                }
+                if (day > days) {
+                    if (nextYear > CalendarLogic.BS_MAX_YEAR) {
+                        views.setTextViewText(bsId, "");
+                        views.setTextViewText(adId, "");
+                        views.setViewVisibility(circleId, View.GONE);
+                        continue;
+                    }
+                    int cellDay = day - days;
+                    LocalDate ad = CalendarLogic.bsToAd(
+                        nextYear, nextMonth, cellDay
+                    );
+                    views.setTextViewText(
+                        bsId,
+                        CalendarLogic.number(cellDay, nepali)
+                    );
+                    views.setTextViewText(
+                        adId,
+                        ad == null
+                            ? ""
+                            : CalendarLogic.number(ad.getDayOfMonth(), nepali)
+                    );
+                    views.setTextColor(
+                        bsId,
+                        Theme.soft(theme.onSurfaceVariant, 0x80)
+                    );
+                    views.setTextColor(
+                        adId,
+                        Theme.soft(theme.onSurfaceVariant, 0x60)
+                    );
                     views.setViewVisibility(circleId, View.GONE);
                     continue;
                 }

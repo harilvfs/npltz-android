@@ -543,7 +543,7 @@ public final class CalendarView extends View {
             return;
         }
         for (DayHit hit : dayHits) {
-            if (hit.rect.contains(x, y)) {
+            if (!hit.adjacent && hit.rect.contains(x, y)) {
                 pressedDay = hit.day;
                 break;
             }
@@ -566,6 +566,13 @@ public final class CalendarView extends View {
             for (DayHit hit : dayHits) {
                 if (hit.rect.contains(x, y)) {
                     performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    if (hit.adjacent) {
+                        goTo(hit.year, hit.month, hit.day);
+                        if (host != null) {
+                            host.onDaySelected(hit.year, hit.month, hit.day);
+                        }
+                        return;
+                    }
                     selectedDay = hit.day;
                     invalidate();
                     notifyChanged();
@@ -620,19 +627,64 @@ public final class CalendarView extends View {
         drawWeekdays(canvas, innerLeft, getPaddingTop(), innerRight - innerLeft);
 
         int rows = rowsFor(viewYear, viewMonth);
+        int prevMonth = viewMonth - 1;
+        int prevYear = viewYear;
+        if (prevMonth < 1) {
+            prevMonth = 12;
+            prevYear--;
+        }
+        int prevDays = prevYear >= CalendarLogic.BS_EPOCH_YEAR
+            ? CalendarLogic.daysInMonth(prevYear, prevMonth)
+            : 0;
+        int nextMonth = viewMonth + 1;
+        int nextYear = viewYear;
+        if (nextMonth > 12) {
+            nextMonth = 1;
+            nextYear++;
+        }
+
         int count = 0;
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < 7; col++) {
                 int day = row * 7 + col - start + 1;
-                if (day < 1 || day > days) {
+                int cellYear = viewYear;
+                int cellMonth = viewMonth;
+                int cellDay = day;
+                boolean adjacent = false;
+                if (day < 1) {
+                    if (prevDays <= 0) {
+                        continue;
+                    }
+                    cellYear = prevYear;
+                    cellMonth = prevMonth;
+                    cellDay = prevDays + day;
+                    adjacent = true;
+                } else if (day > days) {
+                    if (nextYear > CalendarLogic.BS_MAX_YEAR) {
+                        continue;
+                    }
+                    cellYear = nextYear;
+                    cellMonth = nextMonth;
+                    cellDay = day - days;
+                    adjacent = true;
+                }
+                if (cellDay < 1) {
                     continue;
                 }
 
                 float cellLeft = innerLeft + col * cellWidth;
                 float cellTop = gridTop + row * cellHeight;
                 DayHit hit = obtainDayHit(count++);
-                hit.day = day;
+                hit.year = cellYear;
+                hit.month = cellMonth;
+                hit.day = cellDay;
+                hit.adjacent = adjacent;
                 hit.rect.set(cellLeft, cellTop, cellLeft + cellWidth, cellTop + cellHeight);
+
+                if (adjacent) {
+                    drawAdjacentDay(canvas, hit.rect, cellDay, cellYear, cellMonth);
+                    continue;
+                }
 
                 boolean isToday = todayBs != null
                     && todayBs.year == viewYear
@@ -832,6 +884,22 @@ public final class CalendarView extends View {
                 continue;
             }
 
+            int prevMonth = month - 1;
+            int prevYear = viewYear;
+            if (prevMonth < 1) {
+                prevMonth = 12;
+                prevYear--;
+            }
+            int prevDays = prevYear >= CalendarLogic.BS_EPOCH_YEAR
+                ? CalendarLogic.daysInMonth(prevYear, prevMonth)
+                : 0;
+            int nextMonth = month + 1;
+            int nextYear = viewYear;
+            if (nextMonth > 12) {
+                nextMonth = 1;
+                nextYear++;
+            }
+
             int miniRows = (start + days + 6) / 7;
             float cellWidth = (cardWidth - dp(10)) / 7f;
             float gridTop = top + dp(25);
@@ -839,13 +907,39 @@ public final class CalendarView extends View {
             float gridLeft = left + dp(5);
             float daySize = Math.min(7.5f, Math.max(5.5f,
                 cellHeight / density * 0.62f));
+            int cells = miniRows * 7;
 
-            for (int day = 1; day <= days; day++) {
-                int cell = start + day - 1;
+            for (int cell = 0; cell < cells; cell++) {
+                int day = cell - start + 1;
+                int cellDay = day;
+                boolean adjacent = false;
+                if (day < 1) {
+                    if (prevDays <= 0) {
+                        continue;
+                    }
+                    cellDay = prevDays + day;
+                    adjacent = true;
+                } else if (day > days) {
+                    if (nextYear > CalendarLogic.BS_MAX_YEAR) {
+                        continue;
+                    }
+                    cellDay = day - days;
+                    adjacent = true;
+                }
+
                 int cellRow = cell / 7;
                 int cellColumn = cell % 7;
                 float x = gridLeft + (cellColumn + 0.5f) * cellWidth;
                 float y = gridTop + (cellRow + 0.5f) * cellHeight;
+
+                if (adjacent) {
+                    int muted = current
+                        ? Theme.soft(theme.onPrimaryContainer, 0x70)
+                        : Theme.soft(theme.onSurfaceVariant, 0x70);
+                    drawText(canvas, CalendarLogic.number(cellDay, nepali),
+                        x, y, daySize, muted, sans, Paint.Align.CENTER);
+                    continue;
+                }
 
                 boolean today = todayBs != null
                     && todayBs.year == viewYear
@@ -886,6 +980,25 @@ public final class CalendarView extends View {
 
         }
         trimHits(monthHits, 12);
+    }
+
+    private void drawAdjacentDay(Canvas canvas, RectF rect, int day, int year, int month) {
+        float centerX = rect.centerX();
+        float circleY = rect.centerY() - dp(compact ? 2 : 7);
+        float daySize = compact ? 12.5f : 15f;
+        int color = Theme.soft(theme.onSurfaceVariant, compact ? 0x70 : 0x88);
+        drawText(canvas, CalendarLogic.number(day, nepali), centerX, circleY, daySize,
+            color, sansMedium, Paint.Align.CENTER);
+        if (compact) {
+            return;
+        }
+        LocalDate ad = CalendarLogic.bsToAd(year, month, day);
+        if (ad == null) {
+            return;
+        }
+        drawText(canvas, CalendarLogic.number(ad.getDayOfMonth(), nepali),
+            centerX, rect.centerY() + dp(18), 10f,
+            Theme.soft(theme.onSurfaceVariant, 0x60), sans, Paint.Align.CENTER);
     }
 
     private int dp(float value) {
@@ -987,7 +1100,10 @@ public final class CalendarView extends View {
     }
 
     private static final class DayHit {
+        int year;
+        int month;
         int day;
+        boolean adjacent;
         final RectF rect = new RectF();
     }
 

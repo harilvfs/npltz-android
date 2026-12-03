@@ -119,4 +119,27 @@
     <string name="settings_not_found">Settings not found</string>
     <string name="no_browser_available">No browser available</string>
     <string name="no_mail_app_available">No mail app available</string>
+    <string name="upcoming">UPCOMING</string>
+    <string name="nothing_upcoming">Nothing coming up</string>
+    <string name="no_events_today">No events today</string>
+    <string name="one_event_today">1 event today</string>
+    <string name="events_today">%1$s events today</string>
+    <string name="stat_days">days</string>
+    <string name="stat_week">week</string>
+    <string name="stat_left">days left</string>
+    <string name="stat_months">months</string>
+    <string name="stat_weeks">weeks</string>
+    <string name="special_new_year">Nepali New Year</string>
+    <string name="special_ad_new_year">Gregorian New Year</string>
+    <string name="special_birthday">Developer\'s birthday</string>
+    <string name="upcoming_days">NEXT DAYS</string>
+    <string name="special_dates">SPECIAL DATES</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="day_after_tomorrow">Day after tomorrow</string>
+    <string name="in_days">In %1$s days</string>
+    <string name="no_events">No events</string>
+    <string name="event_count_one">1 event</string>
+    <string name="event_count_many">%1$s events</string>
+    <string name="date">DATE</string>
+    <string name="choose_date">Choose date</string>
 </resources>

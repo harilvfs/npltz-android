@@ -19,7 +19,7 @@ HSPLcom/harilvfs/npltz/MainActivity;->restoreState(Landroid/os/Bundle;)V
 HSPLcom/harilvfs/npltz/MainActivity;->bindViews()V
 HSPLcom/harilvfs/npltz/MainActivity;->setupUi()V
 HSPLcom/harilvfs/npltz/MainActivity;->refreshChrome()V
-HSPLcom/harilvfs/npltz/MainActivity;->refreshGreeting()V
+HSPLcom/harilvfs/npltz/MainActivity;->refreshHomeDashboard()V
 HSPLcom/harilvfs/npltz/MainActivity;->refreshSummaries()V
 HSPLcom/harilvfs/npltz/MainActivity;->refreshAutostartRow()V
 HSPLcom/harilvfs/npltz/MainActivity;->applySettingsInsets(Landroidx/core/graphics/Insets;)V
