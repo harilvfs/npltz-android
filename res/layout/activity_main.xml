@@ -70,7 +70,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingStart="18dp"
+                    android:paddingStart="10dp"
                     android:paddingTop="14dp"
                     android:paddingEnd="16dp"
                     android:paddingBottom="14dp">
@@ -126,12 +126,12 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/calendar_card"
-                style="@style/Widget.Npltz.Card"
+                style="@style/Widget.Npltz.Card.Flush"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardCornerRadius="20dp"
-                app:contentPadding="4dp">
+                app:cardCornerRadius="0dp"
+                app:contentPadding="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -293,49 +293,63 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <com.google.android.material.button.MaterialButtonToggleGroup
-                        android:id="@+id/mode_group"
+                    <FrameLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginBottom="4dp"
-                        app:selectionRequired="true"
-                        app:singleSelection="true">
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="6dp">
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/tab_month"
-                            style="@style/Widget.Npltz.Segment"
-                            android:layout_width="92dp"
-                            android:layout_height="38dp"
-                            android:checkable="true"
-                            android:text="@string/month"
-                            app:shapeAppearanceOverlay="@style/ShapeAppearance.Npltz.Segment.Start" />
+                        <com.google.android.material.button.MaterialButtonToggleGroup
+                            android:id="@+id/mode_group"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:selectionRequired="true"
+                            app:singleSelection="true">
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/tab_year"
-                            style="@style/Widget.Npltz.Segment"
-                            android:layout_width="92dp"
-                            android:layout_height="38dp"
-                            android:checkable="true"
-                            android:text="@string/year"
-                            app:shapeAppearanceOverlay="@style/ShapeAppearance.Npltz.Segment.End" />
-                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/tab_month"
+                                style="@style/Widget.Npltz.Segment"
+                                android:layout_width="64dp"
+                                android:layout_height="34dp"
+                                android:checkable="true"
+                                android:text="@string/month" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/tab_year"
+                                style="@style/Widget.Npltz.Segment"
+                                android:layout_width="64dp"
+                                android:layout_height="34dp"
+                                android:checkable="true"
+                                android:text="@string/year" />
+                        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                        <View
+                            android:id="@+id/mode_indicator"
+                            android:layout_width="28dp"
+                            android:layout_height="2dp"
+                            android:layout_gravity="bottom|start"
+                            android:background="@drawable/bg_mode_indicator" />
+                    </FrameLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/upcoming_card"
-                style="@style/Widget.Npltz.Card"
+                style="@style/Widget.Npltz.Card.Flush"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:contentPadding="16dp">
+                app:contentPadding="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="14dp">
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/upcoming_label"

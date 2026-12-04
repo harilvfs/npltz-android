@@ -105,6 +105,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private MaterialButtonToggleGroup modeGroup;
     private MaterialButton monthTab;
     private MaterialButton yearTab;
+    private View modeIndicator;
     private FrameLayout calendarHost;
     private MaterialCardView calendarCard;
     private MaterialCardView todayCard;
@@ -241,6 +242,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         modeGroup = findViewById(R.id.mode_group);
         monthTab = findViewById(R.id.tab_month);
         yearTab = findViewById(R.id.tab_year);
+        modeIndicator = findViewById(R.id.mode_indicator);
         calendarHost = findViewById(R.id.calendar_host);
         calendarCard = findViewById(R.id.calendar_card);
         todayCard = findViewById(R.id.today_card);
@@ -361,10 +363,12 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             if (!isChecked || syncingModeTabs || calendar == null) {
                 return;
             }
+            updateModeIndicator(true);
             calendar.setMode(checkedId == R.id.tab_year
                 ? CalendarView.MODE_YEAR
                 : CalendarView.MODE_MONTH);
         });
+        modeIndicator.post(() -> updateModeIndicator(false));
 
         calendar = new CalendarView(this, prefs, this);
         calendar.setTheme(theme);
@@ -705,10 +709,39 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         lastHeadline = headline;
 
+        int checkedTab = modeGroup.getCheckedButtonId();
+        int targetTab = yearMode ? R.id.tab_year : R.id.tab_month;
         syncingModeTabs = true;
-        modeGroup.check(yearMode ? R.id.tab_year : R.id.tab_month);
+        modeGroup.check(targetTab);
         syncingModeTabs = false;
+        if (checkedTab != View.NO_ID && checkedTab != targetTab) {
+            updateModeIndicator(true);
+        }
         suppressChromeAnimation = false;
+    }
+
+    private void updateModeIndicator(boolean animate) {
+        if (modeIndicator == null || modeGroup == null) {
+            return;
+        }
+        View selected = modeGroup.getCheckedButtonId() == R.id.tab_year
+            ? yearTab
+            : monthTab;
+        if (selected == null) {
+            return;
+        }
+        float target = modeGroup.getLeft() + selected.getLeft()
+            + selected.getWidth() / 2f - modeIndicator.getWidth() / 2f;
+        modeIndicator.animate().cancel();
+        if (animate) {
+            modeIndicator.animate()
+                .translationX(target)
+                .setDuration(180)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
+        } else {
+            modeIndicator.setTranslationX(target);
+        }
     }
 
     private String displayName(String raw) {
