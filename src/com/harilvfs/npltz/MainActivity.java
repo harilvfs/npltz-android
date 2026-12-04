@@ -125,9 +125,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private LinearLayout upcomingDaysList;
     private TextView specialDatesLabel;
     private LinearLayout specialDatesList;
-    private View bottomActions;
     private MaterialButton addEventButton;
-    private MaterialButton searchButton;
     private SwipeRefreshLayout homeRefresh;
 
     private View settingsHost;
@@ -263,9 +261,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         upcomingDaysList = findViewById(R.id.upcoming_days_list);
         specialDatesLabel = findViewById(R.id.special_dates_label);
         specialDatesList = findViewById(R.id.special_dates_list);
-        bottomActions = findViewById(R.id.bottom_actions);
         addEventButton = findViewById(R.id.add_event_button);
-        searchButton = findViewById(R.id.search_button);
 
         settingsOverlay = findViewById(R.id.settings_overlay);
         settingsHost = findViewById(R.id.settings_host);
@@ -333,7 +329,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private void setupUi() {
         Ui.applyTypography(rootView);
 
-        toolbar.setNavigationOnClickListener(view -> openUrl(ANDROID_REPO_URL));
+        toolbar.setNavigationOnClickListener(view -> openSearchSheet());
         toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_settings) {
                 openSettings();
@@ -361,8 +357,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 openEventEditor(today.year, today.month, today.day, null, false);
             }
         });
-        searchButton.setOnClickListener(view -> openSearchSheet());
-
         modeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
             if (!isChecked || syncingModeTabs || calendar == null) {
                 return;
@@ -430,7 +424,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void resetToToday() {
         if (calendar != null) {
-            calendar.jumpToToday(false);
+            calendar.jumpToToday(false, true);
         }
     }
 
@@ -1937,7 +1931,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         settingsOpen = true;
         refreshSummaries();
-        syncChrome();
         // the overlay is opaque and covers the screen; leaving the app bar in
         // place avoids a full reflow (visible jump) of the page.
         settingsHost.setVisibility(View.VISIBLE);
@@ -1975,7 +1968,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 if (settingsHost != null) {
                     settingsHost.setVisibility(View.GONE);
                 }
-                syncChrome();
             })
             .start();
     }
@@ -2643,7 +2635,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             return;
         }
         aboutOpen = true;
-        syncChrome();
         aboutHost.setVisibility(View.VISIBLE);
         aboutOverlay.setVisibility(View.VISIBLE);
         aboutOverlay.bringToFront();
@@ -2679,7 +2670,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 if (aboutHost != null) {
                     aboutHost.setVisibility(View.GONE);
                 }
-                syncChrome();
             })
             .start();
     }
@@ -2732,7 +2722,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             return;
         }
         changelogOpen = true;
-        syncChrome();
         changelogHost.setVisibility(View.VISIBLE);
         changelogOverlay.setVisibility(View.VISIBLE);
         changelogOverlay.bringToFront();
@@ -2768,56 +2757,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 if (changelogHost != null) {
                     changelogHost.setVisibility(View.GONE);
                 }
-                syncChrome();
             })
-            .start();
-    }
-
-    private void syncChrome() {
-        if (bottomActions == null) {
-            return;
-        }
-        if (settingsOpen || aboutOpen || changelogOpen) {
-            hideBottomBar();
-        } else {
-            showBottomBar();
-        }
-    }
-
-    private void hideBottomBar() {
-        if (bottomActions.getVisibility() != View.VISIBLE) {
-            return;
-        }
-        bottomActions.animate().cancel();
-        bottomActions.animate()
-            .alpha(0f)
-            .translationY(dp(20))
-            .withLayer()
-            .setDuration(130)
-            .withEndAction(() -> {
-                if ((settingsOpen || aboutOpen || changelogOpen)
-                    && bottomActions.getVisibility() == View.VISIBLE) {
-                    bottomActions.setVisibility(View.GONE);
-                }
-                bottomActions.setAlpha(1f);
-                bottomActions.setTranslationY(0f);
-            })
-            .start();
-    }
-
-    private void showBottomBar() {
-        if (bottomActions.getVisibility() == View.VISIBLE) {
-            return;
-        }
-        bottomActions.animate().cancel();
-        bottomActions.setAlpha(0f);
-        bottomActions.setTranslationY(dp(20));
-        bottomActions.setVisibility(View.VISIBLE);
-        bottomActions.animate()
-            .alpha(1f)
-            .translationY(0f)
-            .withLayer()
-            .setDuration(160)
             .start();
     }
 
@@ -2977,10 +2917,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             appliedLandscape = landscape;
             int page = dp(landscape ? 16 : 20);
 
-            int baseActionBar = actionBarSize();
             ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
             if (toolbarParams != null) {
-                toolbarParams.height = baseActionBar + bars.top;
+                toolbarParams.height = actionBarSize() + bars.top;
                 toolbar.setLayoutParams(toolbarParams);
             }
             toolbar.setPadding(
@@ -2992,7 +2931,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
             homeContent.setPadding(
                 page + bars.left,
-                dp(landscape ? 2 : 4),
+                0,
                 page + bars.right,
                 0
             );
@@ -3014,13 +2953,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 applyChangelogInsets(bars);
             }
 
-            ViewGroup.LayoutParams raw = bottomActions.getLayoutParams();
+            ViewGroup.LayoutParams raw = addEventButton.getLayoutParams();
             if (raw instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) raw;
-                params.leftMargin = dp(16) + bars.left;
-                params.rightMargin = dp(16) + bars.right;
-                params.bottomMargin = dp(16) + bars.bottom;
-                bottomActions.setLayoutParams(params);
+                params.leftMargin = 0;
+                params.rightMargin = dp(20) + bars.right;
+                params.bottomMargin = dp(20) + bars.bottom;
+                addEventButton.setLayoutParams(params);
             }
             return insets;
         });

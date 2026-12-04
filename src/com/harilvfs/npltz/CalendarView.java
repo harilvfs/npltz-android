@@ -131,7 +131,7 @@ public final class CalendarView extends View {
         if (compact) {
             setPadding(dp(4), dp(2), dp(4), dp(4));
         } else {
-            setPadding(dp(8), dp(6), dp(8), dp(10));
+            setPadding(dp(6), dp(4), dp(6), dp(6));
         }
         requestLayout();
         invalidate();
@@ -141,8 +141,13 @@ public final class CalendarView extends View {
         return dp(compact ? 14 : 30);
     }
 
-    private float cellHeight() {
-        return dp(compact ? 24 : 60);
+    private float cellHeight(float width) {
+        if (compact) {
+            return dp(26);
+        }
+        float inner = width - getPaddingLeft() - getPaddingRight();
+        float cellWidth = inner > 0 ? inner / 7f : dp(44);
+        return Math.max(dp(38), Math.min(dp(54), cellWidth));
     }
 
     public int getMode() {
@@ -151,7 +156,7 @@ public final class CalendarView extends View {
 
     public int getDesiredHeight() {
         int width = getWidth() > 0 ? getWidth() : dp(328);
-        return mode == MODE_YEAR ? yearHeight(width) : monthHeight();
+        return mode == MODE_YEAR ? yearHeight(width) : monthHeight(width);
     }
 
     public int getViewYear() {
@@ -214,12 +219,18 @@ public final class CalendarView extends View {
     }
 
     public void jumpToToday(boolean animate) {
+        jumpToToday(animate, false);
+    }
+
+    public void jumpToToday(boolean animate, boolean keepMode) {
         if (todayBs != null) {
             viewYear = todayBs.year;
             viewMonth = todayBs.month;
             selectedDay = todayBs.day;
         }
-        mode = MODE_MONTH;
+        if (!keepMode) {
+            mode = MODE_MONTH;
+        }
         requestLayout();
         invalidate();
         notifyChanged();
@@ -426,7 +437,7 @@ public final class CalendarView extends View {
         if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED) {
             width = dp(328);
         }
-        int height = mode == MODE_YEAR ? yearHeight(width) : monthHeight();
+        int height = mode == MODE_YEAR ? yearHeight(width) : monthHeight(width);
         setMeasuredDimension(
             resolveSize(width, widthMeasureSpec),
             resolveSize(height, heightMeasureSpec)
@@ -442,9 +453,9 @@ public final class CalendarView extends View {
         return Math.max(5, (start + days + 6) / 7);
     }
 
-    private int monthHeight() {
+    private int monthHeight(int width) {
         return getPaddingTop() + getPaddingBottom() + (int) headerHeight()
-            + rowsFor(viewYear, viewMonth) * (int) cellHeight();
+            + rowsFor(viewYear, viewMonth) * (int) cellHeight(width);
     }
 
     private int yearHeight(int width) {
@@ -622,7 +633,7 @@ public final class CalendarView extends View {
         int innerRight = getWidth() - getPaddingRight();
         int gridTop = getPaddingTop() + (int) headerHeight();
         float cellWidth = (innerRight - innerLeft) / 7f;
-        float cellHeight = cellHeight();
+        float cellHeight = cellHeight(getWidth());
 
         drawWeekdays(canvas, innerLeft, getPaddingTop(), innerRight - innerLeft);
 
@@ -729,8 +740,13 @@ public final class CalendarView extends View {
     private void drawDay(Canvas canvas, RectF rect, int day, int column, boolean isToday,
                          boolean isSelected) {
         float centerX = rect.centerX();
-        float circleY = rect.centerY() - dp(compact ? 2 : 7);
-        float radius = dp(compact ? 10.5f : 19);
+        float size = Math.min(rect.width(), rect.height());
+        float radius = compact ? dp(10.5f) : Math.min(dp(19), size * 0.36f);
+        float radiusDp = radius / density;
+        float scale = radiusDp / 19f;
+        float circleY = compact
+            ? rect.centerY() - dp(2)
+            : rect.centerY() - radius * 0.37f;
 
         boolean newYear = CalendarLogic.isNewYear(viewMonth, day);
         boolean adNewYear = isAdNewYear(day);
@@ -793,17 +809,17 @@ public final class CalendarView extends View {
             adColor = theme.onSurfaceVariant;
         }
 
-        float daySize = compact ? 12.5f : 15f;
+        float daySize = compact ? 13.5f : Math.max(12.5f, 16.5f * scale);
         String dayLabel = CalendarLogic.number(day, nepali);
         drawText(canvas, dayLabel, centerX, circleY, daySize,
             dayColor, isSelected || isToday || special ? sansBold : sansMedium,
             Paint.Align.CENTER);
 
         if (adDay > 0 && !compact) {
-            float adSize = 10f;
+            float adSize = Math.max(8f, 10f * scale);
             String adLabel = CalendarLogic.number(adDay, nepali);
             drawText(canvas, adLabel, centerX,
-                rect.centerY() + dp(18), adSize, adColor, sans,
+                rect.centerY() + radius * 0.95f, adSize, adColor, sans,
                 Paint.Align.CENTER);
         }
 
@@ -820,13 +836,16 @@ public final class CalendarView extends View {
         }
 
         if (special && !compact) {
-            float markY = rect.centerY() + dp(27.5f);
+            float markY = Math.min(
+                rect.centerY() + radius * 1.45f,
+                rect.bottom - dp(3.5f)
+            );
             if (newYear) {
-                drawStar(canvas, centerX, markY, dp(3.8f), accent);
+                drawStar(canvas, centerX, markY, dp(3.8f * scale), accent);
             } else if (adNewYear) {
-                drawSparkle(canvas, centerX, markY, dp(3.6f), accent);
+                drawSparkle(canvas, centerX, markY, dp(3.6f * scale), accent);
             } else {
-                drawHeart(canvas, centerX, markY, dp(2.9f), accent);
+                drawHeart(canvas, centerX, markY, dp(2.9f * scale), accent);
             }
         }
     }
@@ -984,8 +1003,14 @@ public final class CalendarView extends View {
 
     private void drawAdjacentDay(Canvas canvas, RectF rect, int day, int year, int month) {
         float centerX = rect.centerX();
-        float circleY = rect.centerY() - dp(compact ? 2 : 7);
-        float daySize = compact ? 12.5f : 15f;
+        float size = Math.min(rect.width(), rect.height());
+        float radius = compact ? dp(10.5f) : Math.min(dp(19), size * 0.36f);
+        float radiusDp = radius / density;
+        float scale = radiusDp / 19f;
+        float circleY = compact
+            ? rect.centerY() - dp(2)
+            : rect.centerY() - radius * 0.37f;
+        float daySize = compact ? 13.5f : Math.max(12.5f, 16.5f * scale);
         int color = Theme.soft(theme.onSurfaceVariant, compact ? 0x70 : 0x88);
         drawText(canvas, CalendarLogic.number(day, nepali), centerX, circleY, daySize,
             color, sansMedium, Paint.Align.CENTER);
@@ -997,7 +1022,8 @@ public final class CalendarView extends View {
             return;
         }
         drawText(canvas, CalendarLogic.number(ad.getDayOfMonth(), nepali),
-            centerX, rect.centerY() + dp(18), 10f,
+            centerX, rect.centerY() + radius * 0.95f,
+            Math.max(8f, 10f * scale),
             Theme.soft(theme.onSurfaceVariant, 0x60), sans, Paint.Align.CENTER);
     }
 

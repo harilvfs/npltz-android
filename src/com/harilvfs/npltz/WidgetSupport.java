@@ -482,7 +482,10 @@ final class WidgetSupport {
             R.id.widget_month_bs_label,
             nepali ? "वि.सं." : "BS"
         );
-        views.setTextViewText(R.id.widget_month_ad, monthYear(today, nepali));
+        views.setTextViewText(
+            R.id.widget_month_ad,
+            CalendarLogic.monthAdRangeLabel(year, month, nepali)
+        );
 
         for (int column = 0; column < 7; column++) {
             int id = MONTH_WEEKDAY_IDS[column];
@@ -738,13 +741,6 @@ final class WidgetSupport {
                 .append(CalendarLogic.number(date.getYear(), nepali));
         }
         return line.toString();
-    }
-
-    private static String monthYear(LocalDate date, boolean nepali) {
-        String month = nepali
-            ? CalendarLogic.adMonthName(date.getMonthValue(), true)
-            : date.format(DateTimeFormatter.ofPattern("MMMM", Locale.ENGLISH));
-        return month + " " + CalendarLogic.number(date.getYear(), nepali);
     }
 
     private static PendingIntent openIntent(Context context) {
