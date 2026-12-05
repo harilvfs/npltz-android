@@ -66,8 +66,8 @@ final class GreetingWidgetSupport {
         int width = size[0];
         int height = size[1];
         boolean narrow = width < 210;
-        boolean compact = height < 88;
-        boolean showWish = height >= 80;
+        boolean compact = height < 64;
+        boolean showWish = height >= 56;
 
         float baseTitle = compact
             ? (narrow ? 13f : 14f)
@@ -78,7 +78,7 @@ final class GreetingWidgetSupport {
         float wishSize = narrow ? 9f : 10f;
 
         int padH = compact ? 10 : 14;
-        int padV = compact ? 8 : 12;
+        int padV = compact ? 4 : 6;
         views.setViewPadding(
             R.id.widget_greeting_content,
             dp(context, padH),

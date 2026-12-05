@@ -10,7 +10,7 @@
         android:includeFontPadding="false"
         android:singleLine="true"
         android:textColor="?attr/colorOnSurface"
-        android:textSize="18sp"
+        android:textSize="15sp"
         tools:text="01:03:29" />
 
     <com.google.android.material.textview.MaterialTextView

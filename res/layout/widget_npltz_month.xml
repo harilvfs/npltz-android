@@ -182,13 +182,25 @@
                 android:textSize="9sp" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/widget_month_grid"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="2dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/widget_month_grid_lines"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/widget_month_grid_lines" />
+
+            <LinearLayout
+                android:id="@+id/widget_month_grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -196,299 +208,320 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_0"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_0"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_0"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_1"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_1"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_2"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_3"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_3"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_4"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_4"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_5"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_5"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_0_6"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_0_6"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_0_6"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_0_6"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_0_6"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -497,299 +530,320 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_0"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_0"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_0"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_1"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_1"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_2"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_3"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_3"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_4"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_4"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_5"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_5"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_1_6"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_1_6"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_1_6"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_1_6"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_1_6"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -798,299 +852,320 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_0"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_0"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_0"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_1"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_1"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_2"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_3"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_3"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_4"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_4"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_5"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_5"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_2_6"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_2_6"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_2_6"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_2_6"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_2_6"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -1099,299 +1174,320 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_0"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_0"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_0"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_1"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_1"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_2"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_3"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_3"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_4"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_4"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_5"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_5"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_3_6"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_3_6"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_3_6"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_3_6"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_3_6"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -1400,601 +1496,645 @@
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_0"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_0"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_0"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_1"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_1"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_2"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_3"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_3"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_4"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_4"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_5"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_5"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_4_6"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_4_6"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_4_6"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_4_6"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_4_6"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/widget_month_last_row"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_0"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_0"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_0"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_0"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_1"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_1"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_2"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_2"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_3"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_3"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_4"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_4"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_5"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_5"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_margin="1dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_weight="1">
 
-                    <FrameLayout
+                    <ImageView
+                        android:id="@+id/widget_month_c_5_6"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_day_tile"
+                        android:visibility="gone" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="22dp">
-
-                        <ImageView
-                            android:id="@+id/widget_month_c_5_6"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/widget_day_circle"
-                            android:visibility="gone" />
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/widget_month_bs_5_6"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
                             android:textSize="12sp" />
-                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/widget_month_ad_5_6"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_regular"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:textSize="8sp" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/widget_month_ad_5_6"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_regular"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
-        </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
     </LinearLayout>
 </FrameLayout>

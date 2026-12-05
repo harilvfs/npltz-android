@@ -466,6 +466,10 @@ final class WidgetSupport {
         int miniRows = (start + days + 6) / 7;
 
         RemoteViews views = base(context, theme, R.layout.widget_npltz_month);
+        views.setViewVisibility(
+            R.id.widget_month_last_row,
+            miniRows < MONTH_ROWS ? View.GONE : View.VISIBLE
+        );
         views.setTextColor(R.id.widget_month_brand, theme.primary);
         views.setTextColor(R.id.widget_month_title, theme.onSurface);
         views.setTextColor(R.id.widget_month_bs_label, theme.onSurfaceVariant);
@@ -485,6 +489,17 @@ final class WidgetSupport {
         views.setTextViewText(
             R.id.widget_month_ad,
             CalendarLogic.monthAdRangeLabel(year, month, nepali)
+        );
+        views.setImageViewResource(
+            R.id.widget_month_grid_lines,
+            miniRows < MONTH_ROWS
+                ? R.drawable.widget_month_grid_lines_5
+                : R.drawable.widget_month_grid_lines
+        );
+        views.setInt(
+            R.id.widget_month_grid_lines,
+            "setColorFilter",
+            theme.outlineVariant
         );
 
         for (int column = 0; column < 7; column++) {
@@ -590,7 +605,7 @@ final class WidgetSupport {
                 int adColor;
                 if (isToday) {
                     dayColor = theme.onPrimary;
-                    adColor = theme.primary;
+                    adColor = Theme.soft(theme.onPrimary, 0xD0);
                 } else if (column == 6) {
                     dayColor = theme.error;
                     adColor = Theme.soft(theme.error, 0xB0);

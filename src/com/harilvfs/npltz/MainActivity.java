@@ -19,7 +19,13 @@ import android.os.Process;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -64,11 +70,13 @@ import java.lang.reflect.Method;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.TimeZone;
 
 public final class MainActivity extends AppCompatActivity implements CalendarView.Host {
     private static final int REQUEST_NOTIFICATIONS = 2081;
@@ -526,6 +534,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         switchGreeting.setOnCheckedChangeListener((button, checked) -> {
             prefs.setGreetingEnabled(checked);
+            refreshToolbarTitle();
             GreetingWidgetSupport.refreshAll(this);
             Toast.makeText(
                 this,
@@ -758,10 +767,100 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         return Character.toUpperCase(clean.charAt(0)) + clean.substring(1);
     }
 
+    private void refreshToolbarTitle() {
+        if (toolbar == null) {
+            return;
+        }
+        int titleColor = Ui.color(
+            toolbar,
+            com.google.android.material.R.attr.colorOnSurface
+        );
+        if (!prefs.isGreetingEnabled()) {
+            toolbar.setTitleTextAppearance(
+                this,
+                R.style.TextAppearance_Npltz_TitleLarge
+            );
+            toolbar.setTitle(R.string.app_name);
+            toolbar.setTitleTextColor(titleColor);
+            TextView titleView = toolbarTitleView();
+            if (titleView != null) {
+                titleView.setMovementMethod(null);
+                titleView.setClickable(false);
+                titleView.setHighlightColor(Color.TRANSPARENT);
+            }
+            return;
+        }
+
+        String prefix = greetingPrefix();
+        String name = displayName(prefs.getGreetingName(this));
+        SpannableStringBuilder title = new SpannableStringBuilder(prefix)
+            .append(name);
+        title.setSpan(
+            new ClickableSpan() {
+                @Override
+                public void onClick(View widget) {
+                    openNameDialog();
+                }
+
+                @Override
+                public void updateDrawState(TextPaint ds) {
+                    ds.setColor(theme.primary);
+                    ds.setUnderlineText(false);
+                }
+            },
+            prefix.length(),
+            title.length(),
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        );
+        toolbar.setTitleTextAppearance(
+            this,
+            R.style.TextAppearance_Npltz_TitleMedium
+        );
+        toolbar.setTitle(title);
+        toolbar.setTitleTextColor(titleColor);
+        TextView titleView = toolbarTitleView();
+        if (titleView != null) {
+            titleView.setMovementMethod(LinkMovementMethod.getInstance());
+            titleView.setHighlightColor(Color.TRANSPARENT);
+        }
+    }
+
+    private TextView toolbarTitleView() {
+        CharSequence title = toolbar.getTitle();
+        if (title == null) {
+            return null;
+        }
+        for (int i = 0; i < toolbar.getChildCount(); i++) {
+            View child = toolbar.getChildAt(i);
+            if (child instanceof TextView
+                && TextUtils.equals(((TextView) child).getText(), title)) {
+                return (TextView) child;
+            }
+        }
+        return null;
+    }
+
+    private String greetingPrefix() {
+        int hour = Calendar.getInstance(
+            TimeZone.getTimeZone("Asia/Kathmandu")
+        ).get(Calendar.HOUR_OF_DAY);
+        if (hour >= 5 && hour < 12) {
+            return nepali ? "\u0936\u0941\u092d \u092a\u094d\u0930\u092d\u093e\u0924, " : "Good morning, ";
+        }
+        if (hour >= 12 && hour < 17) {
+            return nepali ? "\u0936\u0941\u092d \u0926\u093f\u0909\u0901\u0938\u094b, " : "Good afternoon, ";
+        }
+        if (hour >= 17 && hour < 21) {
+            return nepali ? "\u0936\u0941\u092d \u0938\u093e\u0901\u091d, " : "Good evening, ";
+        }
+        return nepali ? "\u0936\u0941\u092d \u0930\u093e\u0924\u094d\u0930\u0940, " : "Good night, ";
+    }
+
     private void refreshHomeDashboard() {
         refreshTodayCard();
         refreshMonthStats();
         refreshUpcoming();
+        refreshToolbarTitle();
     }
 
     private void refreshTodayCard() {
@@ -1688,11 +1787,15 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         yearPicker.setWrapSelectorWheel(false);
         yearPicker.setFormatter(value -> CalendarLogic.number(value, nepali));
 
+        String[] monthNames = new String[12];
+        for (int i = 0; i < monthNames.length; i++) {
+            monthNames[i] = CalendarLogic.monthName(i + 1, nepali);
+        }
         monthPicker.setMinValue(1);
         monthPicker.setMaxValue(12);
+        monthPicker.setDisplayedValues(monthNames);
         monthPicker.setValue(month);
         monthPicker.setWrapSelectorWheel(true);
-        monthPicker.setFormatter(value -> CalendarLogic.monthName(value, nepali));
 
         dayPicker.setMinValue(1);
         dayPicker.setMaxValue(Math.max(1, CalendarLogic.daysInMonth(year, month)));
@@ -2046,6 +2149,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private void saveGreetingName(EditText input, Sheet sheet) {
         prefs.setGreetingName(input.getText().toString());
         refreshSummaries();
+        refreshToolbarTitle();
         sheet.dialog.dismiss();
         GreetingWidgetSupport.refreshAll(this);
         Toast.makeText(this, R.string.name_updated, Toast.LENGTH_SHORT).show();
