@@ -124,4 +124,27 @@ Npltz को सुरुवात डेस्कटप र Termux का ल�
     <string name="settings_not_found">सेटिङ भेटिएन</string>
     <string name="no_browser_available">कुनै ब्राउजर उपलब्ध छैन</string>
     <string name="no_mail_app_available">कुनै इमेल एप उपलब्ध छैन</string>
+    <string name="upcoming">आउँदै</string>
+    <string name="nothing_upcoming">अहिले केही आउँदैन</string>
+    <string name="no_events_today">आज कुनै घटना छैन</string>
+    <string name="one_event_today">आज १ घटना</string>
+    <string name="events_today">आज %1$s घटना</string>
+    <string name="stat_days">दिन</string>
+    <string name="stat_week">हप्ता</string>
+    <string name="stat_left">दिन बाँकी</string>
+    <string name="stat_months">महिना</string>
+    <string name="stat_weeks">हप्ता</string>
+    <string name="special_new_year">नयाँ वर्ष</string>
+    <string name="special_ad_new_year">अंग्रेजी नयाँ वर्ष</string>
+    <string name="special_birthday">डेभलपरको जन्मदिन</string>
+    <string name="upcoming_days">आउँदा दिन</string>
+    <string name="special_dates">विशेष दिन</string>
+    <string name="tomorrow">भोलि</string>
+    <string name="day_after_tomorrow">पर्सि</string>
+    <string name="in_days">%1$s दिनमा</string>
+    <string name="no_events">कुनै घटना छैन</string>
+    <string name="event_count_one">१ घटना</string>
+    <string name="event_count_many">%1$s घटना</string>
+    <string name="date">मिति</string>
+    <string name="choose_date">मिति छान्नुहोस्</string>
 </resources>

@@ -15,15 +15,14 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.Process;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
-import android.text.Spannable;
 import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
@@ -39,6 +38,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.NumberPicker;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -68,14 +68,15 @@ import com.google.android.material.timepicker.TimeFormat;
 
 import java.lang.reflect.Method;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.TimeZone;
 
 public final class MainActivity extends AppCompatActivity implements CalendarView.Host {
     private static final int REQUEST_NOTIFICATIONS = 2081;
@@ -112,16 +113,28 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private MaterialButtonToggleGroup modeGroup;
     private MaterialButton monthTab;
     private MaterialButton yearTab;
+    private View modeIndicator;
     private FrameLayout calendarHost;
     private MaterialCardView calendarCard;
-    private MaterialCardView greetingCard;
-    private ImageView greetingIcon;
-    private TextView greetingTitle;
-    private TextView greetingWish;
+    private MaterialCardView todayCard;
+    private TextView todayDate;
+    private TextView todayMeta;
+    private TextView todayStatus;
     private NepalClockView clockView;
-    private View bottomActions;
-    private MaterialButton todayButton;
-    private MaterialButton searchButton;
+    private LinearLayout monthStats;
+    private TextView statDaysValue;
+    private TextView statDaysLabel;
+    private TextView statWeekValue;
+    private TextView statWeekLabel;
+    private TextView statLeftValue;
+    private TextView statLeftLabel;
+    private MaterialCardView upcomingCard;
+    private TextView upcomingLabel;
+    private TextView upcomingDaysLabel;
+    private LinearLayout upcomingDaysList;
+    private TextView specialDatesLabel;
+    private LinearLayout specialDatesList;
+    private MaterialButton addEventButton;
     private SwipeRefreshLayout homeRefresh;
 
     private View settingsHost;
@@ -168,16 +181,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private boolean syncingModeTabs;
     private boolean suppressChromeAnimation;
     private String lastHeadline;
-
-    private final Handler greetingHandler = new Handler(Looper.getMainLooper());
-    private final Runnable greetingTicker = new Runnable() {
-        @Override
-        public void run() {
-            refreshGreeting();
-            long now = System.currentTimeMillis();
-            greetingHandler.postDelayed(this, 60000L - (now % 60000L) + 100L);
-        }
-    };
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -247,16 +250,28 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         modeGroup = findViewById(R.id.mode_group);
         monthTab = findViewById(R.id.tab_month);
         yearTab = findViewById(R.id.tab_year);
+        modeIndicator = findViewById(R.id.mode_indicator);
         calendarHost = findViewById(R.id.calendar_host);
         calendarCard = findViewById(R.id.calendar_card);
-        greetingCard = findViewById(R.id.greeting_card);
-        greetingIcon = findViewById(R.id.greeting_icon);
-        greetingTitle = findViewById(R.id.greeting_title);
-        greetingWish = findViewById(R.id.greeting_wish);
+        todayCard = findViewById(R.id.today_card);
+        todayDate = findViewById(R.id.today_date);
+        todayMeta = findViewById(R.id.today_meta);
+        todayStatus = findViewById(R.id.today_status);
         clockView = findViewById(R.id.clock);
-        bottomActions = findViewById(R.id.bottom_actions);
-        todayButton = findViewById(R.id.today_button);
-        searchButton = findViewById(R.id.search_button);
+        monthStats = findViewById(R.id.month_stats);
+        statDaysValue = findViewById(R.id.stat_days_value);
+        statDaysLabel = findViewById(R.id.stat_days_label);
+        statWeekValue = findViewById(R.id.stat_week_value);
+        statWeekLabel = findViewById(R.id.stat_week_label);
+        statLeftValue = findViewById(R.id.stat_left_value);
+        statLeftLabel = findViewById(R.id.stat_left_label);
+        upcomingCard = findViewById(R.id.upcoming_card);
+        upcomingLabel = findViewById(R.id.upcoming_label);
+        upcomingDaysLabel = findViewById(R.id.upcoming_days_label);
+        upcomingDaysList = findViewById(R.id.upcoming_days_list);
+        specialDatesLabel = findViewById(R.id.special_dates_label);
+        specialDatesList = findViewById(R.id.special_dates_list);
+        addEventButton = findViewById(R.id.add_event_button);
 
         settingsOverlay = findViewById(R.id.settings_overlay);
         settingsHost = findViewById(R.id.settings_host);
@@ -324,7 +339,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private void setupUi() {
         Ui.applyTypography(rootView);
 
-        toolbar.setNavigationOnClickListener(view -> openUrl(ANDROID_REPO_URL));
+        toolbar.setNavigationOnClickListener(view -> openSearchSheet());
         toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_settings) {
                 openSettings();
@@ -343,17 +358,25 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         previousMonth.setOnClickListener(view -> calendar.changeStep(-1));
         nextMonth.setOnClickListener(view -> calendar.changeStep(1));
-        todayButton.setOnClickListener(view -> openToday());
-        searchButton.setOnClickListener(view -> openSearchSheet());
-
+        todayCard.setOnClickListener(view -> openToday());
+        addEventButton.setOnClickListener(view -> {
+            NepaliDate today = calendar != null
+                ? calendar.getTodayBs()
+                : CalendarLogic.todayBs();
+            if (today != null) {
+                openEventEditor(today.year, today.month, today.day, null, false);
+            }
+        });
         modeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
             if (!isChecked || syncingModeTabs || calendar == null) {
                 return;
             }
+            updateModeIndicator(true);
             calendar.setMode(checkedId == R.id.tab_year
                 ? CalendarView.MODE_YEAR
                 : CalendarView.MODE_MONTH);
         });
+        modeIndicator.post(() -> updateModeIndicator(false));
 
         calendar = new CalendarView(this, prefs, this);
         calendar.setTheme(theme);
@@ -394,8 +417,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         });
 
         refreshChrome();
-        refreshGreeting();
         refreshSummaries();
+        refreshHomeDashboard();
         bindRefresh(homeRefresh, this::refreshHome);
     }
 
@@ -413,15 +436,15 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void resetToToday() {
         if (calendar != null) {
-            calendar.jumpToToday(false);
+            calendar.jumpToToday(false, true);
         }
     }
 
     private void refreshHome() {
         resetToToday();
         refreshEventCalendar();
-        refreshGreeting();
         refreshChrome();
+        refreshHomeDashboard();
         if (clockView != null) {
             clockView.start();
         }
@@ -511,12 +534,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         switchGreeting.setOnCheckedChangeListener((button, checked) -> {
             prefs.setGreetingEnabled(checked);
-            if (checked) {
-                startGreetingTicker();
-            } else {
-                stopGreetingTicker();
-            }
-            refreshGreeting();
+            refreshToolbarTitle();
             GreetingWidgetSupport.refreshAll(this);
             Toast.makeText(
                 this,
@@ -534,14 +552,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             clockView.start();
         }
         prewarmPages();
-        if (prefs.isGreetingEnabled()) {
-            startGreetingTicker();
-        } else {
-            stopGreetingTicker();
-        }
         if (calendar != null) {
             calendar.refreshToday();
         }
+        refreshHomeDashboard();
         if (prefs.isNotifyEnabled()) {
             NotificationScheduler.scheduleDaily(
                 this,
@@ -564,7 +578,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (clockView != null) {
             clockView.stop();
         }
-        stopGreetingTicker();
     }
 
     @Override
@@ -621,7 +634,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     @Override
     public void onCalendarChanged() {
         refreshChrome();
-        refreshGreeting();
+        refreshHomeDashboard();
     }
 
     @Override
@@ -705,111 +718,39 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         lastHeadline = headline;
 
+        int checkedTab = modeGroup.getCheckedButtonId();
+        int targetTab = yearMode ? R.id.tab_year : R.id.tab_month;
         syncingModeTabs = true;
-        modeGroup.check(yearMode ? R.id.tab_year : R.id.tab_month);
+        modeGroup.check(targetTab);
         syncingModeTabs = false;
+        if (checkedTab != View.NO_ID && checkedTab != targetTab) {
+            updateModeIndicator(true);
+        }
         suppressChromeAnimation = false;
     }
 
-    private void refreshGreeting() {
-        if (greetingCard == null) {
+    private void updateModeIndicator(boolean animate) {
+        if (modeIndicator == null || modeGroup == null) {
             return;
         }
-        boolean enabled = prefs.isGreetingEnabled()
-            && !(isLandscape() && calendar != null
-                && calendar.getMode() == CalendarView.MODE_YEAR);
-        greetingCard.setVisibility(enabled ? View.VISIBLE : View.GONE);
-        if (!enabled) {
+        View selected = modeGroup.getCheckedButtonId() == R.id.tab_year
+            ? yearTab
+            : monthTab;
+        if (selected == null) {
             return;
         }
-
-        int hour = ZonedDateTime.now(ZoneId.of("Asia/Kathmandu")).getHour();
-        String name = displayName(prefs.getGreetingName(this));
-        String title;
-        String wish;
-        int accentAttr;
-        int icon;
-
-        if (hour >= 5 && hour < 12) {
-            title = nepali ? "शुभ प्रभात, " : "Good morning, ";
-            wish = nepali
-                ? "तपाईंको दिन शुभ होस्।"
-                : "Wishing you a happy day.";
-            accentAttr = com.google.android.material.R.attr.colorTertiary;
-            icon = R.drawable.ic_sun;
-        } else if (hour >= 12 && hour < 17) {
-            title = nepali ? "शुभ दिउँसो, " : "Good afternoon, ";
-            wish = nepali
-                ? "तपाईंको दिन राम्रो होस्।"
-                : "Hope your day is going well.";
-            accentAttr = androidx.appcompat.R.attr.colorPrimary;
-            icon = R.drawable.ic_sun;
-        } else if (hour >= 17 && hour < 21) {
-            title = nepali ? "शुभ साँझ, " : "Good evening, ";
-            wish = nepali
-                ? "अब आराम गर्नुहोस्।"
-                : "Time to relax and unwind.";
-            accentAttr = com.google.android.material.R.attr.colorSecondary;
-            icon = R.drawable.ic_sunset;
+        float target = modeGroup.getLeft() + selected.getLeft()
+            + selected.getWidth() / 2f - modeIndicator.getWidth() / 2f;
+        modeIndicator.animate().cancel();
+        if (animate) {
+            modeIndicator.animate()
+                .translationX(target)
+                .setDuration(180)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
         } else {
-            title = nepali ? "शुभ रात्री, " : "Good night, ";
-            wish = nepali
-                ? "मीठो सपना देख्नुहोस्।"
-                : "Have a sweet dream.";
-            accentAttr = androidx.appcompat.R.attr.colorPrimary;
-            icon = R.drawable.widget_greeting_moon;
+            modeIndicator.setTranslationX(target);
         }
-
-        int accent = Ui.color(greetingTitle, accentAttr);
-        SpannableStringBuilder greeting = new SpannableStringBuilder(title + name);
-        greeting.setSpan(
-            new ClickableSpan() {
-                @Override
-                public void onClick(View widget) {
-                    openNameDialog();
-                }
-
-                @Override
-                public void updateDrawState(TextPaint ds) {
-                    super.updateDrawState(ds);
-                    ds.setColor(accent);
-                    ds.setUnderlineText(false);
-                }
-            },
-            title.length(),
-            greeting.length(),
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        );
-
-        greetingTitle.setText(greeting);
-        greetingTitle.setMovementMethod(LinkMovementMethod.getInstance());
-        greetingTitle.setHighlightColor(Color.TRANSPARENT);
-        greetingTitle.setTextColor(Ui.color(
-            greetingTitle,
-            com.google.android.material.R.attr.colorOnSurface
-        ));
-        greetingTitle.setMaxLines(isLandscape() ? 2 : 1);
-
-        greetingWish.setText(wish);
-        greetingWish.setTextColor(Ui.color(
-            greetingWish,
-            com.google.android.material.R.attr.colorOnSurfaceVariant
-        ));
-        greetingIcon.setImageResource(icon);
-        greetingIcon.setImageTintList(ColorStateList.valueOf(accent));
-
-        if (subtitleName != null) {
-            subtitleName.setText(name);
-        }
-    }
-
-    private void startGreetingTicker() {
-        greetingHandler.removeCallbacks(greetingTicker);
-        greetingHandler.post(greetingTicker);
-    }
-
-    private void stopGreetingTicker() {
-        greetingHandler.removeCallbacks(greetingTicker);
     }
 
     private String displayName(String raw) {
@@ -824,6 +765,400 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             return "user";
         }
         return Character.toUpperCase(clean.charAt(0)) + clean.substring(1);
+    }
+
+    private void refreshToolbarTitle() {
+        if (toolbar == null) {
+            return;
+        }
+        int titleColor = Ui.color(
+            toolbar,
+            com.google.android.material.R.attr.colorOnSurface
+        );
+        if (!prefs.isGreetingEnabled()) {
+            toolbar.setTitleTextAppearance(
+                this,
+                R.style.TextAppearance_Npltz_TitleLarge
+            );
+            toolbar.setTitle(R.string.app_name);
+            toolbar.setTitleTextColor(titleColor);
+            TextView titleView = toolbarTitleView();
+            if (titleView != null) {
+                titleView.setMovementMethod(null);
+                titleView.setClickable(false);
+                titleView.setHighlightColor(Color.TRANSPARENT);
+            }
+            return;
+        }
+
+        String prefix = greetingPrefix();
+        String name = displayName(prefs.getGreetingName(this));
+        SpannableStringBuilder title = new SpannableStringBuilder(prefix)
+            .append(name);
+        title.setSpan(
+            new ClickableSpan() {
+                @Override
+                public void onClick(View widget) {
+                    openNameDialog();
+                }
+
+                @Override
+                public void updateDrawState(TextPaint ds) {
+                    ds.setColor(theme.primary);
+                    ds.setUnderlineText(false);
+                }
+            },
+            prefix.length(),
+            title.length(),
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        );
+        toolbar.setTitleTextAppearance(
+            this,
+            R.style.TextAppearance_Npltz_TitleMedium
+        );
+        toolbar.setTitle(title);
+        toolbar.setTitleTextColor(titleColor);
+        TextView titleView = toolbarTitleView();
+        if (titleView != null) {
+            titleView.setMovementMethod(LinkMovementMethod.getInstance());
+            titleView.setHighlightColor(Color.TRANSPARENT);
+        }
+    }
+
+    private TextView toolbarTitleView() {
+        CharSequence title = toolbar.getTitle();
+        if (title == null) {
+            return null;
+        }
+        for (int i = 0; i < toolbar.getChildCount(); i++) {
+            View child = toolbar.getChildAt(i);
+            if (child instanceof TextView
+                && TextUtils.equals(((TextView) child).getText(), title)) {
+                return (TextView) child;
+            }
+        }
+        return null;
+    }
+
+    private String greetingPrefix() {
+        int hour = Calendar.getInstance(
+            TimeZone.getTimeZone("Asia/Kathmandu")
+        ).get(Calendar.HOUR_OF_DAY);
+        if (hour >= 5 && hour < 12) {
+            return nepali ? "\u0936\u0941\u092d \u092a\u094d\u0930\u092d\u093e\u0924, " : "Good morning, ";
+        }
+        if (hour >= 12 && hour < 17) {
+            return nepali ? "\u0936\u0941\u092d \u0926\u093f\u0909\u0901\u0938\u094b, " : "Good afternoon, ";
+        }
+        if (hour >= 17 && hour < 21) {
+            return nepali ? "\u0936\u0941\u092d \u0938\u093e\u0901\u091d, " : "Good evening, ";
+        }
+        return nepali ? "\u0936\u0941\u092d \u0930\u093e\u0924\u094d\u0930\u0940, " : "Good night, ";
+    }
+
+    private void refreshHomeDashboard() {
+        refreshTodayCard();
+        refreshMonthStats();
+        refreshUpcoming();
+        refreshToolbarTitle();
+    }
+
+    private void refreshTodayCard() {
+        if (todayDate == null) {
+            return;
+        }
+        NepaliDate today = calendar != null ? calendar.getTodayBs() : null;
+        if (today == null) {
+            today = CalendarLogic.todayBs();
+        }
+        if (today == null) {
+            return;
+        }
+        boolean ne = nepali;
+        todayDate.setText(
+            CalendarLogic.monthName(today.month, ne) + " "
+                + CalendarLogic.number(today.day, ne) + ", "
+                + CalendarLogic.number(today.year, ne)
+        );
+
+        LocalDate ad = CalendarLogic.bsToAd(today.year, today.month, today.day);
+        String meta = CalendarLogic.dayName(today.weekday, ne);
+        if (ad != null) {
+            meta += " \u00b7 " + CalendarLogic.adShort(ad, ne);
+        }
+        todayMeta.setText(meta);
+
+        List<EventStore.Event> events = EventStore.forDate(
+            this,
+            today.year,
+            today.month,
+            today.day
+        );
+        if (events.isEmpty()) {
+            todayStatus.setText(R.string.no_events_today);
+            return;
+        }
+        if (events.size() == 1) {
+            todayStatus.setText(R.string.one_event_today);
+        } else {
+            todayStatus.setText(getString(
+                R.string.events_today,
+                CalendarLogic.number(events.size(), ne)
+            ));
+        }
+        EventStore.Event next = events.get(0);
+        for (EventStore.Event event : events) {
+            if (event.hour < next.hour
+                || (event.hour == next.hour && event.minute < next.minute)) {
+                next = event;
+            }
+        }
+        todayStatus.setText(
+            todayStatus.getText() + " \u00b7 "
+                + NotificationScheduler.timeLabel(this, next.hour, next.minute)
+        );
+    }
+
+    private void refreshMonthStats() {
+        if (monthStats == null || calendar == null) {
+            return;
+        }
+        boolean ne = nepali;
+        int year = calendar.getViewYear();
+        if (calendar.getMode() == CalendarView.MODE_YEAR) {
+            statDaysValue.setText(CalendarLogic.number(12, ne));
+            statDaysLabel.setText(R.string.stat_months);
+            statWeekValue.setText(
+                CalendarLogic.number(CalendarLogic.yearTotalDays(year), ne)
+            );
+            statWeekLabel.setText(R.string.stat_days);
+            statLeftValue.setText(
+                CalendarLogic.number(CalendarLogic.weeksInYear(year), ne)
+            );
+            statLeftLabel.setText(R.string.stat_weeks);
+            return;
+        }
+
+        int month = calendar.getViewMonth();
+        int days = CalendarLogic.daysInMonth(year, month);
+        int start = CalendarLogic.monthStartWeekday(year, month);
+        int rows = start < 0 ? 0 : (start + days + 6) / 7;
+        NepaliDate today = calendar.getTodayBs();
+        boolean current = today != null
+            && today.year == year
+            && today.month == month;
+        int week = current ? weekOfMonth(year, month, today.day) : 1;
+
+        statDaysValue.setText(CalendarLogic.number(days, ne));
+        statDaysLabel.setText(R.string.stat_days);
+        statWeekValue.setText(weekOrdinal(week));
+        statWeekLabel.setText(R.string.stat_week);
+        if (current) {
+            statLeftValue.setText(
+                CalendarLogic.number(Math.max(0, days - today.day), ne)
+            );
+            statLeftLabel.setText(R.string.stat_left);
+        } else {
+            statLeftValue.setText(CalendarLogic.number(rows, ne));
+            statLeftLabel.setText(R.string.stat_weeks);
+        }
+    }
+
+    private static int weekOfMonth(int year, int month, int day) {
+        int start = CalendarLogic.monthStartWeekday(year, month);
+        return start < 0 ? 0 : (start + day - 1) / 7 + 1;
+    }
+
+    private String weekOrdinal(int week) {
+        if (nepali) {
+            switch (week) {
+                case 1: return "पहिलो";
+                case 2: return "दोस्रो";
+                case 3: return "तेस्रो";
+                case 4: return "चौथो";
+                case 5: return "पाँचौँ";
+                case 6: return "छैटौँ";
+                default: return CalendarLogic.number(week, true) + "औँ";
+            }
+        }
+        switch (week) {
+            case 1: return "1st";
+            case 2: return "2nd";
+            case 3: return "3rd";
+            default: return week + "th";
+        }
+    }
+
+    private void refreshUpcoming() {
+        if (upcomingDaysList == null || specialDatesList == null) {
+            return;
+        }
+        NepaliDate today = calendar != null ? calendar.getTodayBs() : null;
+        if (today == null) {
+            today = CalendarLogic.todayBs();
+        }
+        if (today == null) {
+            return;
+        }
+        boolean ne = nepali;
+        upcomingLabel.setText(R.string.upcoming);
+        upcomingLabel.setLetterSpacing(ne ? 0f : 0.12f);
+        upcomingDaysLabel.setText(R.string.upcoming_days);
+        upcomingDaysLabel.setLetterSpacing(ne ? 0f : 0.08f);
+        specialDatesLabel.setText(R.string.special_dates);
+        specialDatesLabel.setLetterSpacing(ne ? 0f : 0.08f);
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        upcomingDaysList.removeAllViews();
+        for (int offset = 1; offset <= 3; offset++) {
+            NepaliDate day = addDays(today, offset);
+            if (day == null) {
+                continue;
+            }
+            String label;
+            if (offset == 1) {
+                label = getString(R.string.tomorrow);
+            } else if (offset == 2) {
+                label = getString(R.string.day_after_tomorrow);
+            } else {
+                label = getString(
+                    R.string.in_days,
+                    CalendarLogic.number(offset, ne)
+                );
+            }
+            List<EventStore.Event> events = EventStore.forDate(
+                this,
+                day.year,
+                day.month,
+                day.day
+            );
+            String meta;
+            if (events.isEmpty()) {
+                meta = getString(R.string.no_events);
+            } else if (events.size() == 1) {
+                EventStore.Event event = events.get(0);
+                meta = event.title + " \u00b7 "
+                    + NotificationScheduler.timeLabel(this, event.hour, event.minute);
+            } else {
+                meta = getString(
+                    R.string.event_count_many,
+                    CalendarLogic.number(events.size(), ne)
+                );
+            }
+            addUpcomingRow(inflater, upcomingDaysList, day, label, meta);
+        }
+
+        List<UpcomingItem> specials = buildSpecialDates(today);
+        specialDatesList.removeAllViews();
+        for (UpcomingItem item : specials) {
+            addUpcomingRow(
+                inflater,
+                specialDatesList,
+                new NepaliDate(item.year, item.month, item.day,
+                    CalendarLogic.weekdayOfBs(item.year, item.month, item.day)),
+                item.title,
+                item.meta
+            );
+        }
+        int specialVisibility = specials.isEmpty() ? View.GONE : View.VISIBLE;
+        specialDatesLabel.setVisibility(specialVisibility);
+        specialDatesList.setVisibility(specialVisibility);
+    }
+
+    private void addUpcomingRow(LayoutInflater inflater, LinearLayout parent,
+                                NepaliDate day, String title, String meta) {
+        View row = inflater.inflate(R.layout.item_upcoming, parent, false);
+        ((TextView) row.findViewById(R.id.item_upcoming_title)).setText(title);
+        ((TextView) row.findViewById(R.id.item_upcoming_meta)).setText(meta);
+        ((TextView) row.findViewById(R.id.item_upcoming_date)).setText(
+            CalendarLogic.monthName(day.month, nepali) + " "
+                + CalendarLogic.number(day.day, nepali)
+        );
+        row.setOnClickListener(
+            view -> showDaySheet(day.year, day.month, day.day)
+        );
+        parent.addView(row);
+    }
+
+    private NepaliDate addDays(NepaliDate date, int days) {
+        LocalDate ad = CalendarLogic.bsToAd(date.year, date.month, date.day);
+        return ad == null ? null : CalendarLogic.adToBs(ad.plusDays(days));
+    }
+
+    private List<UpcomingItem> buildSpecialDates(NepaliDate today) {
+        List<UpcomingItem> items = new ArrayList<>();
+        boolean ne = nepali;
+
+        addUpcoming(items, today.year + 1, CalendarLogic.NEW_YEAR_MONTH,
+            CalendarLogic.NEW_YEAR_DAY, getString(R.string.special_new_year), ne);
+
+        int birthdayYear = today.year;
+        if (today.month > CalendarLogic.BIRTHDAY_MONTH
+            || (today.month == CalendarLogic.BIRTHDAY_MONTH
+                && today.day >= CalendarLogic.BIRTHDAY_DAY)) {
+            birthdayYear++;
+        }
+        addUpcoming(items, birthdayYear, CalendarLogic.BIRTHDAY_MONTH,
+            CalendarLogic.BIRTHDAY_DAY, getString(R.string.special_birthday), ne);
+
+        LocalDate adNewYear = LocalDate.of(LocalDate.now().getYear() + 1, 1, 1);
+        NepaliDate adNewYearBs = CalendarLogic.adToBs(adNewYear);
+        if (adNewYearBs != null) {
+            addUpcoming(items, adNewYearBs.year, adNewYearBs.month, adNewYearBs.day,
+                getString(R.string.special_ad_new_year), ne);
+        }
+
+        Collections.sort(items, (a, b) -> {
+            int value = Integer.compare(a.year, b.year);
+            if (value != 0) {
+                return value;
+            }
+            value = Integer.compare(a.month, b.month);
+            if (value != 0) {
+                return value;
+            }
+            value = Integer.compare(a.day, b.day);
+            if (value != 0) {
+                return value;
+            }
+            return a.title.compareToIgnoreCase(b.title);
+        });
+        while (items.size() > 3) {
+            items.remove(items.size() - 1);
+        }
+        return items;
+    }
+
+    private void addUpcoming(List<UpcomingItem> items, int year, int month, int day,
+                             String title, boolean ne) {
+        if (year < CalendarLogic.BS_EPOCH_YEAR || year > CalendarLogic.BS_MAX_YEAR) {
+            return;
+        }
+        LocalDate ad = CalendarLogic.bsToAd(year, month, day);
+        String meta = CalendarLogic.dayName(
+            CalendarLogic.weekdayOfBs(year, month, day),
+            ne
+        );
+        if (ad != null) {
+            meta += " \u00b7 " + CalendarLogic.adShort(ad, ne);
+        }
+        items.add(new UpcomingItem(year, month, day, title, meta));
+    }
+
+    private static final class UpcomingItem {
+        final int year;
+        final int month;
+        final int day;
+        final String title;
+        final String meta;
+
+        UpcomingItem(int year, int month, int day, String title, String meta) {
+            this.year = year;
+            this.month = month;
+            this.day = day;
+            this.title = title;
+            this.meta = meta;
+        }
     }
 
     private void refreshSummaries() {
@@ -1260,6 +1595,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         TextView timeLabel = sheet.content.findViewById(R.id.event_time_label);
         MaterialCardView timeRow = sheet.content.findViewById(R.id.event_time_row);
         TextView timeValue = sheet.content.findViewById(R.id.event_time_value);
+        MaterialCardView dateRow = sheet.content.findViewById(R.id.event_date_row);
+        TextView dateValue = sheet.content.findViewById(R.id.event_date_value);
         MaterialButton delete = sheet.content.findViewById(R.id.event_delete);
         MaterialButton cancel = sheet.content.findViewById(R.id.event_cancel);
         MaterialButton save = sheet.content.findViewById(R.id.event_save);
@@ -1274,14 +1611,31 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             ? (ne ? "घटना सम्पादन गर्नुहोस्" : "Edit event")
             : (ne ? "घटना थप्नुहोस्" : "New event"));
 
-        String dateTitle = CalendarLogic.monthName(month, ne) + " "
-            + CalendarLogic.number(day, ne) + ", "
-            + CalendarLogic.number(year, ne);
-        String dateSubtitle = dateTitle;
-        if (ad != null) {
-            dateSubtitle += " \u00b7 " + CalendarLogic.adShort(ad, ne);
-        }
-        subtitle.setText(dateSubtitle);
+        final int[] date = new int[] { year, month, day };
+        Runnable renderDate = () -> {
+            String dateTitle = CalendarLogic.monthName(date[1], ne) + " "
+                + CalendarLogic.number(date[2], ne) + ", "
+                + CalendarLogic.number(date[0], ne);
+            String dateSubtitle = dateTitle;
+            LocalDate selectedAd = CalendarLogic.bsToAd(date[0], date[1], date[2]);
+            if (selectedAd != null) {
+                dateSubtitle += " \u00b7 " + CalendarLogic.adShort(selectedAd, ne);
+            }
+            subtitle.setText(dateSubtitle);
+            dateValue.setText(dateTitle);
+        };
+        renderDate.run();
+        dateRow.setOnClickListener(view -> pickEventDate(
+            date[0],
+            date[1],
+            date[2],
+            (pickedYear, pickedMonth, pickedDay) -> {
+                date[0] = pickedYear;
+                date[1] = pickedMonth;
+                date[2] = pickedDay;
+                renderDate.run();
+            }
+        ));
         timeLabel.setText(ne ? "समय" : "TIME");
 
         titleLayout.setHint(ne ? "शीर्षक" : "Title");
@@ -1342,6 +1696,11 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         cancel.setOnClickListener(view -> sheet.dialog.dismiss());
         save.setOnClickListener(view -> {
+            LocalDate pickedAd = CalendarLogic.bsToAd(date[0], date[1], date[2]);
+            if (!editing && pickedAd != null && pickedAd.isBefore(LocalDate.now())) {
+                showPastDateWarning();
+                return;
+            }
             String eventTitle = titleInput.getText().toString().trim();
             if (eventTitle.isEmpty()) {
                 titleLayout.setError(ne
@@ -1354,13 +1713,17 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             String note = noteInput.getText().toString().trim();
             boolean timeChanged = existing != null
                 && (existing.hour != when[0] || existing.minute != when[1]);
+            boolean dateChanged = existing != null
+                && (existing.year != date[0]
+                    || existing.month != date[1]
+                    || existing.day != date[2]);
             EventStore.Event event = existing;
             if (event == null) {
                 event = new EventStore.Event(
                     0,
-                    year,
-                    month,
-                    day,
+                    date[0],
+                    date[1],
+                    date[2],
                     when[0],
                     when[1],
                     eventTitle,
@@ -1369,10 +1732,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             } else {
                 event.title = eventTitle;
                 event.note = note;
+                event.year = date[0];
+                event.month = date[1];
+                event.day = date[2];
                 event.hour = when[0];
                 event.minute = when[1];
             }
-            if (timeChanged) {
+            if (timeChanged || dateChanged) {
                 event.notified = false;
             }
             EventStore.Event saved = EventStore.save(this, event);
@@ -1402,11 +1768,70 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 Toast.LENGTH_SHORT
             ).show();
             sheet.dialog.dismiss();
-            postAfterSheet(returnToSettings, year, month, day);
+            postAfterSheet(returnToSettings, date[0], date[1], date[2]);
         });
 
         showSheet(sheet);
         showKeyboard(sheet, titleInput);
+    }
+
+    private void pickEventDate(int year, int month, int day, DatePicked callback) {
+        View content = getLayoutInflater().inflate(R.layout.dialog_date_picker, null);
+        NumberPicker yearPicker = content.findViewById(R.id.picker_year);
+        NumberPicker monthPicker = content.findViewById(R.id.picker_month);
+        NumberPicker dayPicker = content.findViewById(R.id.picker_day);
+
+        yearPicker.setMinValue(CalendarLogic.BS_EPOCH_YEAR);
+        yearPicker.setMaxValue(CalendarLogic.BS_MAX_YEAR);
+        yearPicker.setValue(year);
+        yearPicker.setWrapSelectorWheel(false);
+        yearPicker.setFormatter(value -> CalendarLogic.number(value, nepali));
+
+        String[] monthNames = new String[12];
+        for (int i = 0; i < monthNames.length; i++) {
+            monthNames[i] = CalendarLogic.monthName(i + 1, nepali);
+        }
+        monthPicker.setMinValue(1);
+        monthPicker.setMaxValue(12);
+        monthPicker.setDisplayedValues(monthNames);
+        monthPicker.setValue(month);
+        monthPicker.setWrapSelectorWheel(true);
+
+        dayPicker.setMinValue(1);
+        dayPicker.setMaxValue(Math.max(1, CalendarLogic.daysInMonth(year, month)));
+        dayPicker.setValue(Math.min(day, dayPicker.getMaxValue()));
+        dayPicker.setWrapSelectorWheel(true);
+        dayPicker.setFormatter(value -> CalendarLogic.number(value, nepali));
+
+        NumberPicker.OnValueChangeListener listener = (picker, oldValue, newValue) -> {
+            int max = CalendarLogic.daysInMonth(
+                yearPicker.getValue(),
+                monthPicker.getValue()
+            );
+            max = Math.max(1, max);
+            int current = dayPicker.getValue();
+            dayPicker.setMaxValue(max);
+            if (current > max) {
+                dayPicker.setValue(max);
+            }
+        };
+        yearPicker.setOnValueChangedListener(listener);
+        monthPicker.setOnValueChangedListener(listener);
+
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.choose_date)
+            .setView(content)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.done, (dialog, which) -> callback.onDate(
+                yearPicker.getValue(),
+                monthPicker.getValue(),
+                dayPicker.getValue()
+            ))
+            .show();
+    }
+
+    private interface DatePicked {
+        void onDate(int year, int month, int day);
     }
 
     private void postAfterSheet(boolean returnToSettings, int year, int month, int day) {
@@ -1599,6 +2024,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             calendar.invalidate();
         }
         refreshSummaries();
+        refreshHomeDashboard();
     }
 
     private String eventsSummary() {
@@ -1641,7 +2067,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         settingsOpen = true;
         refreshSummaries();
-        syncChrome();
         // the overlay is opaque and covers the screen; leaving the app bar in
         // place avoids a full reflow (visible jump) of the page.
         settingsHost.setVisibility(View.VISIBLE);
@@ -1679,7 +2104,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 if (settingsHost != null) {
                     settingsHost.setVisibility(View.GONE);
                 }
-                syncChrome();
             })
             .start();
     }
@@ -1724,8 +2148,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void saveGreetingName(EditText input, Sheet sheet) {
         prefs.setGreetingName(input.getText().toString());
-        refreshGreeting();
         refreshSummaries();
+        refreshToolbarTitle();
         sheet.dialog.dismiss();
         GreetingWidgetSupport.refreshAll(this);
         Toast.makeText(this, R.string.name_updated, Toast.LENGTH_SHORT).show();
@@ -2348,7 +2772,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             return;
         }
         aboutOpen = true;
-        syncChrome();
         aboutHost.setVisibility(View.VISIBLE);
         aboutOverlay.setVisibility(View.VISIBLE);
         aboutOverlay.bringToFront();
@@ -2384,7 +2807,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 if (aboutHost != null) {
                     aboutHost.setVisibility(View.GONE);
                 }
-                syncChrome();
             })
             .start();
     }
@@ -2437,7 +2859,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             return;
         }
         changelogOpen = true;
-        syncChrome();
         changelogHost.setVisibility(View.VISIBLE);
         changelogOverlay.setVisibility(View.VISIBLE);
         changelogOverlay.bringToFront();
@@ -2473,56 +2894,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 if (changelogHost != null) {
                     changelogHost.setVisibility(View.GONE);
                 }
-                syncChrome();
             })
-            .start();
-    }
-
-    private void syncChrome() {
-        if (bottomActions == null) {
-            return;
-        }
-        if (settingsOpen || aboutOpen || changelogOpen) {
-            hideBottomBar();
-        } else {
-            showBottomBar();
-        }
-    }
-
-    private void hideBottomBar() {
-        if (bottomActions.getVisibility() != View.VISIBLE) {
-            return;
-        }
-        bottomActions.animate().cancel();
-        bottomActions.animate()
-            .alpha(0f)
-            .translationY(dp(20))
-            .withLayer()
-            .setDuration(130)
-            .withEndAction(() -> {
-                if ((settingsOpen || aboutOpen || changelogOpen)
-                    && bottomActions.getVisibility() == View.VISIBLE) {
-                    bottomActions.setVisibility(View.GONE);
-                }
-                bottomActions.setAlpha(1f);
-                bottomActions.setTranslationY(0f);
-            })
-            .start();
-    }
-
-    private void showBottomBar() {
-        if (bottomActions.getVisibility() == View.VISIBLE) {
-            return;
-        }
-        bottomActions.animate().cancel();
-        bottomActions.setAlpha(0f);
-        bottomActions.setTranslationY(dp(20));
-        bottomActions.setVisibility(View.VISIBLE);
-        bottomActions.animate()
-            .alpha(1f)
-            .translationY(0f)
-            .withLayer()
-            .setDuration(160)
             .start();
     }
 
@@ -2682,10 +3054,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             appliedLandscape = landscape;
             int page = dp(landscape ? 16 : 20);
 
-            int baseActionBar = actionBarSize();
             ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
             if (toolbarParams != null) {
-                toolbarParams.height = baseActionBar + bars.top;
+                toolbarParams.height = actionBarSize() + bars.top;
                 toolbar.setLayoutParams(toolbarParams);
             }
             toolbar.setPadding(
@@ -2697,15 +3068,15 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
             homeContent.setPadding(
                 page + bars.left,
-                dp(landscape ? 2 : 4),
+                0,
                 page + bars.right,
                 0
             );
-            homeScroll.setPadding(0, 0, 0, 0);
+            homeScroll.setPadding(0, 0, 0, dp(96) + bars.bottom);
             ViewGroup.LayoutParams scrollParams = homeScroll.getLayoutParams();
             if (scrollParams instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams margin = (ViewGroup.MarginLayoutParams) scrollParams;
-                margin.bottomMargin = dp(landscape ? 76 : 80) + bars.bottom;
+                margin.bottomMargin = 0;
                 homeScroll.setLayoutParams(margin);
             }
 
@@ -2719,13 +3090,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 applyChangelogInsets(bars);
             }
 
-            ViewGroup.LayoutParams raw = bottomActions.getLayoutParams();
+            ViewGroup.LayoutParams raw = addEventButton.getLayoutParams();
             if (raw instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) raw;
-                params.leftMargin = dp(16) + bars.left;
-                params.rightMargin = dp(16) + bars.right;
-                params.bottomMargin = dp(16) + bars.bottom;
-                bottomActions.setLayoutParams(params);
+                params.leftMargin = 0;
+                params.rightMargin = dp(20) + bars.right;
+                params.bottomMargin = dp(20) + bars.bottom;
+                addEventButton.setLayoutParams(params);
             }
             return insets;
         });
