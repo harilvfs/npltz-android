@@ -26,6 +26,11 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.transition.ChangeBounds;
+import android.transition.Fade;
+import android.transition.Slide;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -33,6 +38,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.animation.PathInterpolator;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -1390,13 +1396,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (ne) {
             eventsLabel.setLetterSpacing(0f);
         }
-        eventCount.setText(dayEvents.isEmpty()
-            ? (ne ? "अझै केही थप्नुहोस्" : "Nothing planned yet")
-            : (ne
-                ? CalendarLogic.number(dayEvents.size(), true) + " सञ्चित"
-                : dayEvents.size() + (dayEvents.size() == 1
-                    ? " saved item"
-                    : " saved items")));
+        eventCount.setText(dayEventCountLabel(dayEvents.size(), ne));
 
         addEvent.setOnClickListener(view -> {
             if (isPast) {
@@ -1445,9 +1445,25 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                         ne ? "घटना मेटियो" : "Event deleted",
                         Toast.LENGTH_SHORT
                     ).show();
-                    sheet.dialog.dismiss();
-                    if (rootView != null) {
-                        rootView.post(() -> showDaySheet(eventYear, eventMonth, eventDay));
+
+                    List<EventStore.Event> left = EventStore.forDate(
+                        this,
+                        eventYear,
+                        eventMonth,
+                        eventDay
+                    );
+                    eventCount.setText(dayEventCountLabel(left.size(), ne));
+                    TransitionManager.beginDelayedTransition(
+                        (ViewGroup) sheet.content,
+                        deleteTransition(row)
+                    );
+                    events.removeView(row);
+                    if (left.isEmpty()) {
+                        emptyText.setText(ne
+                            ? "त्यो दिनको लागि घटना वा टिप्पणी थप्न + थिच्नुहोस्।"
+                            : "Tap + to add an event or a note for this date.");
+                        events.setVisibility(View.GONE);
+                        empty.setVisibility(View.VISIBLE);
                     }
                 });
 
@@ -1572,6 +1588,33 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                     + "They work only for today and upcoming days.")
             .setPositiveButton(ne ? "ठीक छ" : "OK", null)
             .show();
+    }
+
+    private TransitionSet deleteTransition(View row) {
+        Fade fade = new Fade(Fade.OUT);
+        fade.setDuration(320);
+        Slide slide = new Slide(Gravity.END);
+        slide.addTarget(row);
+        slide.setDuration(440);
+        ChangeBounds bounds = new ChangeBounds();
+        bounds.setDuration(440);
+        TransitionSet set = new TransitionSet()
+            .addTransition(fade)
+            .addTransition(slide)
+            .addTransition(bounds)
+            .setOrdering(TransitionSet.ORDERING_TOGETHER);
+        set.setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
+        return set;
+    }
+
+    private String dayEventCountLabel(int count, boolean ne) {
+        if (count == 0) {
+            return ne ? "अझै केही थप्नुहोस्" : "Nothing planned yet";
+        }
+        if (ne) {
+            return CalendarLogic.number(count, true) + " सञ्चित";
+        }
+        return count + (count == 1 ? " saved item" : " saved items");
     }
 
     private void openEventEditor(int year, int month, int day, EventStore.Event existing,
@@ -1872,16 +1915,24 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void openEventsSheet() {
-        boolean ne = nepali;
         Sheet sheet = sheet(R.layout.sheet_events);
-        TextView title = sheet.content.findViewById(R.id.events_title);
+        ((TextView) sheet.content.findViewById(R.id.events_title)).setText(
+            nepali ? "घटना र टिप्पणी" : "Events & notes"
+        );
+        MaterialButton done = sheet.content.findViewById(R.id.events_done);
+        done.setOnClickListener(view -> sheet.dialog.dismiss());
+        bindEventsSheet(sheet);
+        showSheet(sheet);
+    }
+
+    private void bindEventsSheet(Sheet sheet) {
+        boolean ne = nepali;
         TextView summary = sheet.content.findViewById(R.id.events_summary);
         MaterialCardView empty = sheet.content.findViewById(R.id.events_empty);
         TextView emptyText = sheet.content.findViewById(R.id.events_empty_text);
         LinearLayout list = sheet.content.findViewById(R.id.events_list);
-        MaterialButton done = sheet.content.findViewById(R.id.events_done);
 
-        title.setText(ne ? "घटना र टिप्पणी" : "Events & notes");
+        list.removeAllViews();
 
         List<EventStore.Event> all = EventStore.all(this);
         long now = System.currentTimeMillis();
@@ -1927,9 +1978,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 addEventGroup(sheet, ne ? "पहिले" : "PAST", past);
             }
         }
-
-        done.setOnClickListener(view -> sheet.dialog.dismiss());
-        showSheet(sheet);
     }
 
     private void addEventGroup(Sheet sheet, String label, List<EventStore.Event> events) {
@@ -2002,17 +2050,19 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                     ne ? "घटना मेटियो" : "Event deleted",
                     Toast.LENGTH_SHORT
                 ).show();
-                sheet.dialog.dismiss();
-                if (rootView != null) {
-                    rootView.post(this::openEventsSheet);
-                }
+                TransitionManager.beginDelayedTransition(
+                    list,
+                    deleteTransition(row)
+                );
+                list.removeView(row);
+                list.postDelayed(() -> bindEventsSheet(sheet), 480);
             });
 
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             );
-            rowParams.topMargin = dp(8);
+            rowParams.topMargin = dp(10);
             list.addView(row, rowParams);
         }
     }

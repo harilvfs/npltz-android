@@ -429,7 +429,8 @@
         android:layout_marginBottom="20dp"
         android:contentDescription="@string/add_event"
         app:icon="@drawable/ic_add"
-        app:iconSize="22dp" />
+        app:iconSize="22dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Npltz.Squircle" />
 
     <FrameLayout
         android:id="@+id/settings_host"

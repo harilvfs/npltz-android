@@ -795,8 +795,10 @@ public final class CalendarView extends View {
             : adNewYear ? theme.secondary : theme.error;
 
         if (special && !isSelected && !isToday) {
-            fillCircle(canvas, centerX, circleY, radius, Theme.soft(accent, 0x12));
-            strokeCircle(canvas, centerX, circleY, radius, Theme.soft(accent, 0x8A), 1.2f);
+            fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
+                tileBottom, tileCorner, Theme.soft(accent, 0x12));
+            strokeDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
+                tileBottom, tileCorner, Theme.soft(accent, 0x8A), 1.2f);
         }
 
         if (isSelected) {
@@ -872,28 +874,30 @@ public final class CalendarView extends View {
 
         boolean hasEvent = host != null && host.hasEvents(viewYear, viewMonth, day);
         if (hasEvent) {
-
-            float offset = radius + dp(compact ? 3f : 3.5f);
-            float dotX = centerX + offset * 0.7071f;
-            float dotY = Math.max(
-                dp(compact ? 3f : 5f),
-                circleY - offset * 0.7071f
-            );
-            fillCircle(canvas, dotX, dotY, dp(compact ? 1.7f : 2.2f),
-                isSelected ? theme.onPrimary : theme.primary);
+            float dotRadius = dp(compact ? 1.8f : 2.4f);
+            float dotX;
+            float dotY;
+            if (compact) {
+                float offset = radius + dp(3f);
+                dotX = centerX + offset * 0.7071f;
+                dotY = Math.max(dp(3f), circleY - offset * 0.7071f);
+            } else {
+                dotX = tileRight - dp(6f);
+                dotY = tileTop + dp(6f);
+            }
+            fillCircle(canvas, dotX, dotY, dotRadius,
+                isSelected ? theme.onPrimary : theme.warning);
         }
 
         if (special && !compact) {
-            float markY = Math.min(
-                rect.centerY() + radius * 1.45f,
-                rect.bottom - dp(3.5f)
-            );
+            float markX = tileLeft + dp(5f);
+            float markY = tileTop + dp(5f);
             if (newYear) {
-                drawStar(canvas, centerX, markY, dp(3.8f * scale), accent);
+                drawStar(canvas, markX, markY, dp(3.8f * scale), accent);
             } else if (adNewYear) {
-                drawSparkle(canvas, centerX, markY, dp(3.6f * scale), accent);
+                drawSparkle(canvas, markX, markY, dp(3.6f * scale), accent);
             } else {
-                drawHeart(canvas, centerX, markY, dp(2.9f * scale), accent);
+                drawHeart(canvas, markX, markY, dp(2.9f * scale), accent);
             }
         }
     }

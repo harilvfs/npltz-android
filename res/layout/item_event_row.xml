@@ -73,7 +73,7 @@
             android:layout_height="18dp"
             android:layout_marginEnd="4dp"
             android:contentDescription="@string/reminder_sent"
-            android:src="@drawable/ic_check"
+            android:src="@drawable/ic_check_circle"
             android:visibility="gone"
             app:tint="?attr/colorPrimary"
             tools:visibility="visible" />
@@ -86,7 +86,7 @@
             android:contentDescription="@string/delete"
             app:icon="@drawable/ic_delete"
             app:iconPadding="0dp"
-            app:iconSize="18dp"
+            app:iconSize="20dp"
             app:iconTint="?attr/colorError" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
