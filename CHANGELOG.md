@@ -1,4 +1,42 @@
 
+## [1.6.0](https://github.com/harilvfs/npltz-android/compare/v1.5.0...v1.6.0) - 2026-12-07
+
+
+### 🚀 Features
+
+
+- [ae55f73](https://github.com/harilvfs/npltz-android/commit/ae55f7334fe1e6ee215232715d84b4a3f8ddfaf8) Add pull to refresh and polish calendar (#22) by @harilvfs in [#22](https://github.com/harilvfs/npltz-android/pull/22)
+
+- [af9e8b3](https://github.com/harilvfs/npltz-android/commit/af9e8b34bad7c984be63c452276bf7562d6940bc) Refactor whole homepage ui/ux (#23) by @harilvfs in [#23](https://github.com/harilvfs/npltz-android/pull/23)
+
+- [b8d6dad](https://github.com/harilvfs/npltz-android/commit/b8d6dadba67222e077459e516c9fffeb6035fa4c) Polish calendar markers and event actions by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [fd6e929](https://github.com/harilvfs/npltz-android/commit/fd6e929ea8353f777f4b5e1a80b821d783565ab9)  *(i18n)* Translate remaining settings strings by @harilvfs
+
+- [5567060](https://github.com/harilvfs/npltz-android/commit/556706093a55eb460d608cdd49302cb634028790) Match daily reminder label size to permanent notification by @harilvfs
+
+
+
+### 📚 Documentation
+
+
+- [228ea45](https://github.com/harilvfs/npltz-android/commit/228ea4599ba7f2a2ba9c15f9dd6d1c6b49e526e1) Add zapstore badge (#21) by @harilvfs in [#21](https://github.com/harilvfs/npltz-android/pull/21)
+
+- [fa2bbd7](https://github.com/harilvfs/npltz-android/commit/fa2bbd7359205bdbba19415b4e15d20e13f56f5a)  *(readme)* Increase obtainium badge size by @harilvfs
+
+- [6e50a9a](https://github.com/harilvfs/npltz-android/commit/6e50a9a4963588d1324b6992c7d8ea1e70ea317b)  *(site)* Increase obtainium badge size by @harilvfs
+
+- [ed06018](https://github.com/harilvfs/npltz-android/commit/ed0601847daeefabfdcc585ca4c686cd472d770d) Match obtainium badge size to zapstore by @harilvfs
+
+- [b04b829](https://github.com/harilvfs/npltz-android/commit/b04b8295bd2ad6ff422b3df6f05e614aa8b0a2dd) Refresh screenshots for the new design (#27) by @harilvfs in [#27](https://github.com/harilvfs/npltz-android/pull/27)
+
+
+
 ## [1.5.0](https://github.com/harilvfs/npltz-android/compare/v1.4.0...v1.5.0) - 2026-11-30
 
 

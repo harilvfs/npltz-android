@@ -1,0 +1,10 @@
+Add pull to refresh and polish calendar (#22)
+Refactor whole homepage ui/ux (#23)
+Polish calendar markers and event actions
+Translate remaining settings strings
+Match daily reminder label size to permanent notification
+Add zapstore badge (#21)
+Increase obtainium badge size
+Increase obtainium badge size
+Match obtainium badge size to zapstore
+Refresh screenshots for the new design (#27)
