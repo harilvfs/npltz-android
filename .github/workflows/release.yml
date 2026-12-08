@@ -126,6 +126,12 @@ jobs:
           sed -i '/^## \[unreleased\]/d' BODY.md
           printf "## What's Changed\n\n%s\n" "$(cat BODY.md)" > BODY.md
 
+      - name: Sync store screenshots
+        if: ${{ github.event.inputs.update_version == 'true' }}
+        run: |
+          python3 -m pip install --user --break-system-packages --quiet pillow
+          ./tools/sync-store-screenshots.py
+
       - name: Write fastlane changelog
         if: ${{ github.event.inputs.update_version == 'true' }}
         run: |
