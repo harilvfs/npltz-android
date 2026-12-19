@@ -14,7 +14,6 @@ import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -161,7 +160,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private androidx.core.widget.NestedScrollView settingsScroll;
     private LinearLayout settingsList;
     private TextView subtitleTheme;
-    private TextView subtitleFont;
     private TextView subtitleTextSize;
     private TextView subtitleLanguage;
     private TextView subtitleName;
@@ -241,11 +239,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         setTheme(theme.light ? R.style.AppTheme_Light : R.style.AppTheme);
         getTheme().applyStyle(theme.styleRes, true);
         getTheme().applyStyle(R.style.ThemeOverlay_Npltz_Typography, true);
-        getTheme().applyStyle(fontOverlay(prefs.getFont()), true);
         super.onCreate(savedInstanceState);
 
         Ui.initFonts(this);
-        Ui.setFont(prefs.getFont());
         nepali = prefs.isNepali();
         applyWindowStyle();
         setContentView(R.layout.activity_main);
@@ -261,17 +257,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         EventNotifier.ensureChannel(this);
         EventNotifier.rescheduleAll(this);
         handleEventIntent(getIntent());
-    }
-
-    private int fontOverlay(String key) {
-        String normalized = Ui.normalizeFont(key);
-        if (Ui.FONT_SYSTEM.equals(normalized)) {
-            return R.style.ThemeOverlay_Npltz_Font_System;
-        }
-        if (Ui.FONT_MONO.equals(normalized)) {
-            return R.style.ThemeOverlay_Npltz_Font_Mono;
-        }
-        return R.style.ThemeOverlay_Npltz_Font_Inter;
     }
 
     private void bindViews() {
@@ -358,7 +343,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         settingsScroll = settingsOverlay.findViewById(R.id.settings_scroll);
         settingsList = settingsOverlay.findViewById(R.id.settings_list);
         subtitleTheme = settingsOverlay.findViewById(R.id.subtitle_theme);
-        subtitleFont = settingsOverlay.findViewById(R.id.subtitle_font);
         subtitleTextSize = settingsOverlay.findViewById(R.id.subtitle_text_size);
         subtitleLanguage = settingsOverlay.findViewById(R.id.subtitle_language);
         subtitleName = settingsOverlay.findViewById(R.id.subtitle_name);
@@ -531,7 +515,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void bindSettingsRows() {
         settingsRow(R.id.row_theme, this::openThemeSheet);
-        settingsRow(R.id.row_font, this::openFontSheet);
         settingsRow(R.id.row_text_size, this::openTextSizeSheet);
         settingsRow(R.id.row_language, this::openLanguageSheet);
         settingsRow(R.id.row_name, this::openNameDialog);
@@ -864,6 +847,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 titleView.setClickable(false);
                 titleView.setHighlightColor(Color.TRANSPARENT);
             }
+            Ui.applyTypography(toolbar);
             return;
         }
 
@@ -899,6 +883,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             titleView.setMovementMethod(LinkMovementMethod.getInstance());
             titleView.setHighlightColor(Color.TRANSPARENT);
         }
+        Ui.applyTypography(toolbar);
     }
 
     private TextView toolbarTitleView() {
@@ -937,6 +922,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         refreshMonthStats();
         refreshUpcoming();
         refreshToolbarTitle();
+        Ui.applyTypography(todayCard);
+        Ui.applyTypography(upcomingCard);
     }
 
     private void refreshTodayCard() {
@@ -1154,6 +1141,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             view -> showDaySheet(day.year, day.month, day.day)
         );
         parent.addView(row);
+        Ui.applyTypography(row);
     }
 
     private NepaliDate addDays(NepaliDate date, int days) {
@@ -1240,9 +1228,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private void refreshSummaries() {
         if (subtitleTheme != null) {
             subtitleTheme.setText(theme.displayName);
-        }
-        if (subtitleFont != null) {
-            subtitleFont.setText(fontLabel(prefs.getFont()));
         }
         if (subtitleTextSize != null) {
             subtitleTextSize.setText(textScaleLabel(prefs.getTextScale()));
@@ -1378,8 +1363,35 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             ViewGroup.LayoutParams.WRAP_CONTENT
         ));
         dialog.setContentView(wrapper);
-        Ui.applyTypography(content);
+        Ui.applyTypography(wrapper);
         return new Sheet(dialog, wrapper);
+    }
+
+    private void applyDialogTypography(android.app.Dialog dialog) {
+        if (dialog == null || dialog.getWindow() == null) {
+            return;
+        }
+        Ui.applyTypography(dialog.getWindow().getDecorView());
+    }
+
+    private android.app.Dialog showDialog(
+        com.google.android.material.dialog.MaterialAlertDialogBuilder builder
+    ) {
+        android.app.Dialog dialog = builder.show();
+        applyDialogTypography(dialog);
+        return dialog;
+    }
+
+    private void showTimePicker(MaterialTimePicker picker, String tag) {
+        picker.show(getSupportFragmentManager(), tag);
+        getSupportFragmentManager().executePendingTransactions();
+        android.app.Dialog dialog = picker.getDialog();
+        if (dialog == null || dialog.getWindow() == null) {
+            return;
+        }
+        View decor = dialog.getWindow().getDecorView();
+        Ui.applyTypography(decor);
+        decor.post(() -> Ui.applyTypography(decor));
     }
 
     private void showSheet(Sheet sheet) {
@@ -1650,15 +1662,14 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void showPastDateWarning() {
         boolean ne = nepali;
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(ne ? "यहाँ घटना थप्न सकिँदैन" : "Can't add events here")
             .setMessage(ne
                 ? "बितिसकेका दिनहरूमा घटना थप्न सकिँदैन। यो आज र आउँदो दिनहरूको "
                     + "लागि मात्र काम गर्छ।"
                 : "Events can't be added to a day that has already passed. "
                     + "They work only for today and upcoming days.")
-            .setPositiveButton(ne ? "ठीक छ" : "OK", null)
-            .show();
+            .setPositiveButton(ne ? "ठीक छ" : "OK", null));
     }
 
     private TransitionSet deleteTransition(View row) {
@@ -1791,7 +1802,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                     when[1]
                 ));
             });
-            picker.show(getSupportFragmentManager(), "event-time");
+            showTimePicker(picker, "event-time");
         });
 
         delete.setVisibility(editing ? View.VISIBLE : View.GONE);
@@ -1932,7 +1943,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         yearPicker.setOnValueChangedListener(listener);
         monthPicker.setOnValueChangedListener(listener);
 
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(R.string.choose_date)
             .setView(content)
             .setNegativeButton(R.string.cancel, null)
@@ -1940,8 +1951,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 yearPicker.getValue(),
                 monthPicker.getValue(),
                 dayPicker.getValue()
-            ))
-            .show();
+            )));
     }
 
     private interface DatePicked {
@@ -2457,7 +2467,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
     }
 
-    // ---------------------------------------------------- theme / font / size
+    // ---------------------------------------------------- theme / size
 
     private Sheet openOptionsSheet(String overline, String title, String subtitle) {
         Sheet sheet = sheet(R.layout.sheet_options);
@@ -2511,37 +2521,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         ViewCompat.setBackgroundTintList(view, ColorStateList.valueOf(color));
     }
 
-    private void openFontSheet() {
-        Sheet sheet = openOptionsSheet(
-            getString(R.string.appearance),
-            getString(R.string.font),
-            getString(R.string.font_subtitle)
-        );
-        LinearLayout list = sheet.content.findViewById(R.id.options_list);
-        String current = Ui.getFont();
-
-        addOptionRow(list, "Aa", getString(R.string.font_inter),
-            getString(R.string.font_inter_subtitle),
-            Ui.FONT_INTER.equals(current),
-            Ui.typefaceFor(this, Ui.FONT_INTER, Ui.MEDIUM),
-            17f,
-            () -> applyFont(Ui.FONT_INTER));
-        addOptionRow(list, "Aa", getString(R.string.font_system),
-            getString(R.string.font_system_subtitle),
-            Ui.FONT_SYSTEM.equals(current),
-            Ui.typefaceFor(this, Ui.FONT_SYSTEM, Ui.MEDIUM),
-            17f,
-            () -> applyFont(Ui.FONT_SYSTEM));
-        addOptionRow(list, "Aa", getString(R.string.font_mono),
-            getString(R.string.font_mono_subtitle),
-            Ui.FONT_MONO.equals(current),
-            Ui.typefaceFor(this, Ui.FONT_MONO, Ui.MEDIUM),
-            17f,
-            () -> applyFont(Ui.FONT_MONO));
-
-        showSheet(sheet);
-    }
-
     private void openTextSizeSheet() {
         Sheet sheet = openOptionsSheet(
             getString(R.string.appearance),
@@ -2553,22 +2532,18 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         addOptionRow(list, "Aa", getString(R.string.size_small), "90%",
             Math.abs(current - 0.90f) < 0.001f,
-            Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f * 0.90f,
             () -> applyTextScale(0.90f));
         addOptionRow(list, "Aa", getString(R.string.size_default), "100%",
             Math.abs(current - 1.00f) < 0.001f,
-            Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f,
             () -> applyTextScale(1.00f));
         addOptionRow(list, "Aa", getString(R.string.size_large), "110%",
             Math.abs(current - 1.10f) < 0.001f,
-            Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f * 1.10f,
             () -> applyTextScale(1.10f));
         addOptionRow(list, "Aa", getString(R.string.size_extra_large), "120%",
             Math.abs(current - 1.20f) < 0.001f,
-            Ui.typefaceFor(this, Ui.getFont(), Ui.MEDIUM),
             18f * 1.20f,
             () -> applyTextScale(1.20f));
 
@@ -2586,12 +2561,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         addOptionRow(list, "A", "English (US)", null,
             "en".equals(current),
-            Ui.typefaceFor(this, Ui.FONT_INTER, Ui.MEDIUM),
             17f,
             () -> applyScript("en"));
         addOptionRow(list, "\u0905", "नेपाली (देवनागरी)", null,
             "ne".equals(current),
-            Ui.typefaceFor(this, Ui.FONT_SYSTEM, Ui.MEDIUM),
             17f,
             () -> applyScript("ne"));
 
@@ -2599,15 +2572,12 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void addOptionRow(LinearLayout list, CharSequence preview, String name,
-                              String subtitle, boolean active, Typeface typeface,
+                              String subtitle, boolean active,
                               float previewSizeSp, Runnable pick) {
         View row = LayoutInflater.from(this)
             .inflate(R.layout.item_option_row, list, false);
         TextView previewView = row.findViewById(R.id.option_preview);
         previewView.setText(preview);
-        if (typeface != null) {
-            previewView.setTypeface(typeface);
-        }
         if (previewSizeSp > 0f) {
             previewView.setTextSize(TypedValue.COMPLEX_UNIT_SP, previewSizeSp);
         }
@@ -2624,17 +2594,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         );
         row.setOnClickListener(view -> pick.run());
         list.addView(row);
-    }
-
-    private String fontLabel(String key) {
-        String normalized = Ui.normalizeFont(key);
-        if (Ui.FONT_SYSTEM.equals(normalized)) {
-            return getString(R.string.font_system);
-        }
-        if (Ui.FONT_MONO.equals(normalized)) {
-            return getString(R.string.font_mono);
-        }
-        return getString(R.string.font_inter);
+        Ui.applyTypography(row);
     }
 
     private String textScaleLabel(float scale) {
@@ -2657,16 +2617,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         prefs.setTheme(option.key);
         NotificationScheduler.refresh(this);
         WidgetSupport.refreshAll(this);
-        recreate();
-    }
-
-    private void applyFont(String key) {
-        String normalized = Ui.normalizeFont(key);
-        if (normalized.equals(Ui.getFont())) {
-            return;
-        }
-        prefs.setFont(normalized);
-        Ui.setFont(normalized);
         recreate();
     }
 
@@ -2754,7 +2704,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 status.setText(reminderStatus());
                 refreshSummaries();
             });
-            picker.show(getSupportFragmentManager(), "reminder-time");
+            showTimePicker(picker, "reminder-time");
         };
         change.setOnClickListener(pickTime);
         timeCard.setOnClickListener(pickTime);
@@ -2937,11 +2887,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (!UpdateChecker.isNewer(release.version, current)) {
             updateSubtitle = getString(R.string.update_up_to_date_subtitle, current);
             refreshUpdateSubtitle();
-            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.update_up_to_date_title)
                 .setMessage(getString(R.string.update_up_to_date_message, current))
-                .setPositiveButton(R.string.ok, null)
-                .show();
+                .setPositiveButton(R.string.ok, null));
             return;
         }
         updateSubtitle = getString(R.string.update_available_subtitle, release.version);
@@ -2950,7 +2899,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (downloaded) {
             updatePrefs().edit().putString(KEY_DOWNLOADED_TAG, release.tag).apply();
         }
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(R.string.update_available_title)
             .setMessage(getString(
                 R.string.update_available_message,
@@ -2967,14 +2916,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                         beginUpdate(release);
                     }
                 }
-            )
-            .show();
+            ));
     }
 
     private void beginUpdate(UpdateChecker.Release release) {
         if (!UpdateInstaller.canInstall(this)) {
             pendingInstallPermission = release;
-            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.update_permission_title)
                 .setMessage(R.string.update_permission_message)
                 .setNegativeButton(R.string.cancel, (dialog, which) ->
@@ -2990,8 +2938,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                         ).show();
                     }
                 })
-                .setOnCancelListener(dialog -> pendingInstallPermission = null)
-                .show();
+                .setOnCancelListener(dialog -> pendingInstallPermission = null));
             return;
         }
         startUpdateDownload(release);
@@ -3094,7 +3041,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         if (!UpdateInstaller.canInstall(this)) {
             awaitingInstallPermission = true;
-            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.update_permission_title)
                 .setMessage(R.string.update_permission_message)
                 .setNegativeButton(R.string.cancel, (dialog, which) ->
@@ -3110,8 +3057,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                         ).show();
                     }
                 })
-                .setOnCancelListener(dialog -> awaitingInstallPermission = false)
-                .show();
+                .setOnCancelListener(dialog -> awaitingInstallPermission = false));
             return;
         }
         launchInstaller(tag);
@@ -3126,11 +3072,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void showUpdateError(int title, int message) {
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(title)
             .setMessage(message)
-            .setPositiveButton(R.string.ok, null)
-            .show();
+            .setPositiveButton(R.string.ok, null));
     }
 
     // ---------------------------------------------------------------- about

@@ -21,6 +21,7 @@ import android.service.notification.StatusBarNotification;
 import android.widget.RemoteViews;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.res.ResourcesCompat;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -417,7 +418,10 @@ public final class NotificationScheduler {
         canvas.drawRoundRect(new RectF(1, 1, size - 1, size - 1), 47, 47, paint);
 
         paint.setStyle(Paint.Style.FILL);
-        paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        Typeface tileTypeface = ResourcesCompat.getFont(context, R.font.inter_medium);
+        paint.setTypeface(tileTypeface != null
+            ? tileTypeface
+            : Typeface.create("sans-serif-medium", Typeface.NORMAL));
         paint.setTextAlign(Paint.Align.CENTER);
 
         paint.setColor(Theme.soft(theme.onPrimary, 0xC2));

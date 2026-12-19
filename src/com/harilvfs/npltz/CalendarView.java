@@ -94,15 +94,9 @@ public final class CalendarView extends View {
         this.density = getResources().getDisplayMetrics().density;
         this.scaledDensity = getResources().getDisplayMetrics().scaledDensity;
 
-        if (nepali) {
-            sans = Typeface.create("sans-serif", Typeface.NORMAL);
-            sansMedium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-            sansBold = Typeface.create("sans-serif", Typeface.BOLD);
-        } else {
-            sans = Ui.typeface(Ui.NORMAL);
-            sansMedium = Ui.typeface(Ui.MEDIUM);
-            sansBold = Ui.typeface(Ui.BOLD);
-        }
+        sans = Ui.typeface(Ui.NORMAL);
+        sansMedium = Ui.typeface(Ui.MEDIUM);
+        sansBold = Ui.typeface(Ui.BOLD);
         todayAd = LocalDate.now();
         todayBs = CalendarLogic.adToBs(todayAd);
         if (todayBs != null) {
@@ -176,7 +170,7 @@ public final class CalendarView extends View {
     }
 
     // restores the view to a saved position without playing the entry
-    // animations. used after an activity recreation (theme, font, text size,
+    // animations. used after an activity recreation (theme, text size,
     // language or rotation).
     public void restoreState(int year, int month, int day, int newMode) {
         if (year >= CalendarLogic.BS_EPOCH_YEAR && year <= CalendarLogic.BS_MAX_YEAR

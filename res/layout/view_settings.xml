@@ -118,56 +118,6 @@
                         <View style="@style/Widget.Npltz.Divider" />
 
                         <LinearLayout
-                            android:id="@+id/row_font"
-                            style="@style/Widget.Npltz.SettingsRow">
-
-                            <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:background="@drawable/bg_icon_circle">
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_gravity="center"
-                                    android:contentDescription="@null"
-                                    android:src="@drawable/ic_font"
-                                    app:tint="?attr/colorOnPrimaryContainer" />
-                            </FrameLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="14dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <com.google.android.material.textview.MaterialTextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/font"
-                                    android:textAppearance="?attr/textAppearanceBodyLarge"
-                                    android:textColor="?attr/colorOnSurface" />
-
-                                <com.google.android.material.textview.MaterialTextView
-                                    android:id="@+id/subtitle_font"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:textAppearance="@style/TextAppearance.Npltz.Meta"
-                                    tools:text="Inter" />
-                            </LinearLayout>
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_chevron_right"
-                                app:tint="?attr/colorOnSurfaceVariant" />
-                        </LinearLayout>
-
-                        <View style="@style/Widget.Npltz.Divider" />
-
-                        <LinearLayout
                             android:id="@+id/row_text_size"
                             style="@style/Widget.Npltz.SettingsRow">
 
