@@ -17,11 +17,6 @@ public final class Ui {
     public static final int MEDIUM = 1;
     public static final int BOLD = 2;
 
-    public static final String FONT_INTER = "inter";
-    public static final String FONT_SYSTEM = "system";
-    public static final String FONT_MONO = "mono";
-
-    private static String fontKey = FONT_INTER;
     private static Typeface interNormal;
     private static Typeface interMedium;
     private static Typeface interBold;
@@ -41,32 +36,6 @@ public final class Ui {
         ensureInter(context);
     }
 
-    public static void setFont(String key) {
-        fontKey = normalizeFont(key);
-    }
-
-    public static String getFont() {
-        return fontKey;
-    }
-
-    public static String normalizeFont(String key) {
-        if (FONT_SYSTEM.equals(key) || FONT_MONO.equals(key) || FONT_INTER.equals(key)) {
-            return key;
-        }
-        return FONT_INTER;
-    }
-
-    public static String fontLabel(String key) {
-        String normalized = normalizeFont(key);
-        if (FONT_SYSTEM.equals(normalized)) {
-            return "System";
-        }
-        if (FONT_MONO.equals(normalized)) {
-            return "Mono";
-        }
-        return "Inter";
-    }
-
     private static void ensureInter(Context context) {
         if (interNormal != null || context == null) {
             return;
@@ -83,24 +52,10 @@ public final class Ui {
     }
 
     public static Typeface typeface(int weight) {
-        return typefaceFor(null, fontKey, weight);
-    }
-
-    public static Typeface typefaceFor(Context context, String key, int weight) {
-        String normalized = normalizeFont(key);
-        if (FONT_SYSTEM.equals(normalized)) {
-            return systemTypeface(weight);
-        }
-        if (FONT_MONO.equals(normalized)) {
-            return monoTypeface(weight);
-        }
-        ensureInter(context);
-        Typeface typeface = weight == BOLD ? interBold : weight == MEDIUM ? interMedium : interNormal;
+        Typeface typeface = weight == BOLD
+            ? interBold
+            : weight == MEDIUM ? interMedium : interNormal;
         return typeface != null ? typeface : systemTypeface(weight);
-    }
-
-    public static Typeface mono(int style) {
-        return Typeface.create(Typeface.MONOSPACE, style);
     }
 
     private static Typeface systemTypeface(int weight) {
@@ -113,10 +68,6 @@ public final class Ui {
         return Typeface.create("sans-serif", Typeface.NORMAL);
     }
 
-    private static Typeface monoTypeface(int weight) {
-        return Typeface.create("monospace", weight == NORMAL ? Typeface.NORMAL : Typeface.BOLD);
-    }
-
     public static float sp(Context context, float value) {
         return TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_SP,
@@ -125,37 +76,38 @@ public final class Ui {
         );
     }
 
-    // the bundled inter faces are wired through the material type roles; when
-    // the user picks system or mono, walk the inflated tree once and swap the
-    // typeface. no per-frame work, no global rebuilds.
-    public static void applyTypography(View root) {
-        if (FONT_INTER.equals(fontKey)) {
+    // keep every text view on the bundled inter faces.
+    public static void applyTypography(View view) {
+        if (view == null) {
             return;
         }
-        applyTypography(root, root.getContext());
-    }
-
-    private static void applyTypography(View view, Context context) {
         if (view instanceof TextView) {
             TextView text = (TextView) view;
-            Typeface current = text.getTypeface();
-            int weight = NORMAL;
-            if (current != null) {
-                if (current.equals(interBold) || current.isBold()) {
-                    weight = BOLD;
-                } else if (current.equals(interMedium)) {
-                    weight = MEDIUM;
-                }
-            }
-            text.setTypeface(typefaceFor(context, fontKey, weight));
+            text.setTypeface(typeface(weightOf(text.getTypeface())));
             return;
         }
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
-                applyTypography(group.getChildAt(i), context);
+                applyTypography(group.getChildAt(i));
             }
         }
+    }
+
+    private static int weightOf(Typeface current) {
+        if (current == null) {
+            return NORMAL;
+        }
+        if (current.isBold()
+            || current.equals(interBold)
+            || current.equals(systemTypeface(BOLD))) {
+            return BOLD;
+        }
+        if (current.equals(interMedium)
+            || current.equals(systemTypeface(MEDIUM))) {
+            return MEDIUM;
+        }
+        return NORMAL;
     }
 
     public static boolean isLightTheme(Context context) {

@@ -13,6 +13,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
         <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
@@ -28,6 +29,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
@@ -36,19 +38,6 @@
     </style>
 
     <style name="AppTheme.Light" parent="AppThemeLightBase" />
-
-    <!-- fonts are still user selectable. the helper applies these to text. -->
-    <style name="ThemeOverlay.Npltz.Font.Inter" parent="">
-        <item name="android:fontFamily">@font/inter_regular</item>
-    </style>
-
-    <style name="ThemeOverlay.Npltz.Font.System" parent="">
-        <item name="android:fontFamily">sans-serif</item>
-    </style>
-
-    <style name="ThemeOverlay.Npltz.Font.Mono" parent="">
-        <item name="android:fontFamily">monospace</item>
-    </style>
 
     <style name="ThemeOverlay.Npltz.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Npltz.BottomSheet.Modal</item>
@@ -113,7 +102,7 @@
         <item name="android:focusable">true</item>
     </style>
 
-    <style name="TextAppearance.Npltz.Overline" parent="TextAppearance.Material3.LabelSmall">
+    <style name="TextAppearance.Npltz.Overline" parent="TextAppearance.Npltz.LabelSmall">
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textColor">?attr/colorPrimary</item>
         <item name="android:textSize">11sp</item>
@@ -185,21 +174,21 @@
         <item name="textAppearanceLabelSmall">@style/TextAppearance.Npltz.LabelSmall</item>
     </style>
 
-    <style name="TextAppearance.Npltz.SheetTitle" parent="TextAppearance.Material3.HeadlineSmall">
+    <style name="TextAppearance.Npltz.SheetTitle" parent="TextAppearance.Npltz.HeadlineSmall">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="TextAppearance.Npltz.SheetSubtitle" parent="TextAppearance.Material3.BodyMedium">
+    <style name="TextAppearance.Npltz.SheetSubtitle" parent="TextAppearance.Npltz.BodyMedium">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="TextAppearance.Npltz.Section" parent="TextAppearance.Material3.LabelMedium">
+    <style name="TextAppearance.Npltz.Section" parent="TextAppearance.Npltz.LabelMedium">
         <item name="android:letterSpacing">0.06</item>
         <item name="android:textColor">?attr/colorPrimary</item>
         <item name="textAllCaps">false</item>
     </style>
 
-    <style name="TextAppearance.Npltz.Meta" parent="TextAppearance.Material3.BodySmall">
+    <style name="TextAppearance.Npltz.Meta" parent="TextAppearance.Npltz.BodySmall">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 

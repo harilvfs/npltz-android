@@ -44,7 +44,7 @@ No ads, no tracking, and network access only for the optional update check.
 - Date, month and greeting widgets that resize to fit the launcher.
 - Material 3 interface with nine themes: Catppuccin Mocha (default), Dracula,
   Everforest, Gruvbox, Light, Nord, Plain dark, Rosé Pine and Warm reading.
-  Three fonts, four text sizes and English/Nepali scripts.
+  Four text sizes and English/Nepali scripts.
 - Report bugs from Settings with a GitHub issue or a pre-filled bug report mail.
 - Check for updates in Settings, download the new APK and open the installer
   directly from the app.

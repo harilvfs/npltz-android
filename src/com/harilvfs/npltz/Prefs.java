@@ -9,7 +9,6 @@ import android.os.UserManager;
 public final class Prefs {
     private static final String FILE = "npltz";
     private static final String KEY_THEME = "theme";
-    private static final String KEY_FONT = "font";
     private static final String KEY_SCRIPT = "script";
     private static final String KEY_TEXT_SCALE = "text_scale";
     private static final float DEFAULT_TEXT_SCALE = 1f;
@@ -35,14 +34,6 @@ public final class Prefs {
 
     public void setTheme(String key) {
         prefs.edit().putString(KEY_THEME, key).apply();
-    }
-
-    public String getFont() {
-        return prefs.getString(KEY_FONT, Ui.FONT_INTER);
-    }
-
-    public void setFont(String key) {
-        prefs.edit().putString(KEY_FONT, key).apply();
     }
 
     public String getScript() {

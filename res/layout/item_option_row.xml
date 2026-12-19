@@ -40,7 +40,7 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurface"
-                tools:text="Inter" />
+                tools:text="Label" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/option_subtitle"

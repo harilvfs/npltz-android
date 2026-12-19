@@ -59,6 +59,7 @@ public final class NepalClockView extends LinearLayout {
     public void configure(boolean is24Hour, boolean nepali) {
         this.is24Hour = is24Hour;
         this.nepali = nepali;
+        applyTypefaces();
         render();
     }
 
