@@ -96,45 +96,39 @@ final class GreetingWidgetSupport {
             showWish ? View.VISIBLE : View.GONE
         );
 
-        if (prefs.isGreetingEnabled()) {
-            Greeting greeting = greeting(context, prefs, nepali, theme);
-            String titleText = greeting.prefix + greeting.name;
-            int textWidthDp = Math.max(
-                72,
-                (int) (width * 0.8f) - padH * 2 - 38
-            );
-            views.setTextViewTextSize(
-                R.id.widget_greeting_title,
-                TypedValue.COMPLEX_UNIT_SP,
-                fitTitleSize(context, titleText, baseTitle, textWidthDp)
-            );
-            SpannableStringBuilder title = new SpannableStringBuilder(titleText);
-            title.setSpan(
-                new ForegroundColorSpan(greeting.accent),
-                greeting.prefix.length(),
-                title.length(),
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            );
-            views.setTextViewText(R.id.widget_greeting_title, title);
-            views.setTextColor(R.id.widget_greeting_title, theme.onSurface);
-            views.setTextViewText(R.id.widget_greeting_wish, greeting.wish);
-            views.setTextColor(R.id.widget_greeting_wish, theme.onSurfaceVariant);
-            views.setImageViewResource(
-                R.id.widget_greeting_icon,
-                greeting.iconRes
-            );
-            views.setInt(
-                R.id.widget_greeting_icon,
-                "setColorFilter",
-                greeting.accent
-            );
-            views.setViewVisibility(R.id.widget_greeting_icon, View.VISIBLE);
-        } else {
-            views.setTextViewText(R.id.widget_greeting_title, "Npltz");
-            views.setTextColor(R.id.widget_greeting_title, theme.primary);
-            views.setViewVisibility(R.id.widget_greeting_wish, View.GONE);
-            views.setViewVisibility(R.id.widget_greeting_icon, View.GONE);
-        }
+        // the greeting toggle only controls the app; the widget always greets.
+        Greeting greeting = greeting(context, prefs, nepali, theme);
+        String titleText = greeting.prefix + greeting.name;
+        int textWidthDp = Math.max(
+            72,
+            (int) (width * 0.8f) - padH * 2 - 38
+        );
+        views.setTextViewTextSize(
+            R.id.widget_greeting_title,
+            TypedValue.COMPLEX_UNIT_SP,
+            fitTitleSize(context, titleText, baseTitle, textWidthDp)
+        );
+        SpannableStringBuilder title = new SpannableStringBuilder(titleText);
+        title.setSpan(
+            new ForegroundColorSpan(greeting.accent),
+            greeting.prefix.length(),
+            title.length(),
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        );
+        views.setTextViewText(R.id.widget_greeting_title, title);
+        views.setTextColor(R.id.widget_greeting_title, theme.onSurface);
+        views.setTextViewText(R.id.widget_greeting_wish, greeting.wish);
+        views.setTextColor(R.id.widget_greeting_wish, theme.onSurfaceVariant);
+        views.setImageViewResource(
+            R.id.widget_greeting_icon,
+            greeting.iconRes
+        );
+        views.setInt(
+            R.id.widget_greeting_icon,
+            "setColorFilter",
+            greeting.accent
+        );
+        views.setViewVisibility(R.id.widget_greeting_icon, View.VISIBLE);
 
         manager.updateAppWidget(appWidgetId, views);
     }
