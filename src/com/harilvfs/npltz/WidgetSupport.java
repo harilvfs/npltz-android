@@ -596,6 +596,15 @@ final class WidgetSupport {
 
                 boolean isToday = day == todayDay;
                 LocalDate ad = CalendarLogic.bsToAd(year, month, day);
+                boolean newYear = CalendarLogic.isNewYear(month, day);
+                boolean adNewYear = ad != null
+                    && ad.getMonthValue() == 1
+                    && ad.getDayOfMonth() == 1;
+                boolean birthday = CalendarLogic.isBirthday(month, day);
+                boolean special = newYear || adNewYear || birthday;
+                int specialAccent = newYear
+                    ? theme.warning
+                    : adNewYear ? theme.secondary : theme.error;
                 String bsText = CalendarLogic.number(day, nepali);
                 String adText = ad == null
                     ? ""
@@ -606,6 +615,13 @@ final class WidgetSupport {
                 if (isToday) {
                     dayColor = theme.onPrimary;
                     adColor = Theme.soft(theme.onPrimary, 0xD0);
+                } else if (special) {
+                    dayColor = specialAccent;
+                    adColor = column == 6
+                        ? Theme.soft(theme.error, 0xB0)
+                        : column == 0
+                            ? Theme.soft(theme.yellow, 0xB0)
+                            : theme.onSurfaceVariant;
                 } else if (column == 6) {
                     dayColor = theme.error;
                     adColor = Theme.soft(theme.error, 0xB0);
@@ -621,12 +637,26 @@ final class WidgetSupport {
                 views.setTextViewText(adId, adText);
                 views.setTextColor(bsId, dayColor);
                 views.setTextColor(adId, adColor);
-                views.setViewVisibility(
-                    circleId,
-                    isToday ? View.VISIBLE : View.GONE
-                );
                 if (isToday) {
+                    views.setImageViewResource(
+                        circleId,
+                        R.drawable.widget_day_tile
+                    );
                     views.setInt(circleId, "setColorFilter", theme.primary);
+                    views.setViewVisibility(circleId, View.VISIBLE);
+                } else if (special) {
+                    views.setImageViewResource(
+                        circleId,
+                        R.drawable.widget_day_special
+                    );
+                    views.setInt(
+                        circleId,
+                        "setColorFilter",
+                        specialAccent
+                    );
+                    views.setViewVisibility(circleId, View.VISIBLE);
+                } else {
+                    views.setViewVisibility(circleId, View.GONE);
                 }
             }
         }

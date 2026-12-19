@@ -154,7 +154,7 @@
                         style="@style/Widget.Npltz.Card.Flush"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1.45"
+                        android:layout_weight="1.6"
                         app:cardCornerRadius="0dp"
                         app:contentPadding="0dp">
 
@@ -169,10 +169,10 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
-                                android:paddingStart="10dp"
-                                android:paddingTop="6dp"
-                                android:paddingEnd="2dp"
-                                android:paddingBottom="4dp">
+                                android:paddingStart="12dp"
+                                android:paddingTop="8dp"
+                                android:paddingEnd="6dp"
+                                android:paddingBottom="6dp">
 
                                 <LinearLayout
                                     android:layout_width="0dp"
@@ -188,7 +188,7 @@
                                         android:fontFeatureSettings="tnum"
                                         android:letterSpacing="-0.01"
                                         android:maxLines="1"
-                                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                                        android:textAppearance="?attr/textAppearanceTitleLarge"
                                         android:textColor="?attr/colorOnSurface"
                                         tools:text="Kartik 2083" />
 
@@ -198,7 +198,7 @@
                                         android:layout_height="wrap_content"
                                         android:ellipsize="end"
                                         android:maxLines="1"
-                                        android:textAppearance="?attr/textAppearanceBodySmall"
+                                        android:textAppearance="?attr/textAppearanceBodyMedium"
                                         android:textColor="?attr/colorOnSurfaceVariant"
                                         tools:text="Oct 18 - Nov 16, 2026" />
                                 </LinearLayout>
@@ -206,26 +206,26 @@
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/previous_month"
                                     style="@style/Widget.Npltz.IconButton.Filled"
-                                    android:layout_width="36dp"
-                                    android:layout_height="36dp"
+                                    android:layout_width="34dp"
+                                    android:layout_height="34dp"
                                     android:contentDescription="@string/previous_month"
                                     app:icon="@drawable/ic_chevron_left"
                                     app:iconGravity="textStart"
                                     app:iconPadding="0dp"
-                                    app:iconSize="18dp"
+                                    app:iconSize="17dp"
                                     app:rippleColor="@android:color/transparent" />
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/next_month"
                                     style="@style/Widget.Npltz.IconButton.Filled"
-                                    android:layout_width="36dp"
-                                    android:layout_height="36dp"
+                                    android:layout_width="34dp"
+                                    android:layout_height="34dp"
                                     android:layout_marginStart="2dp"
                                     android:contentDescription="@string/next_month"
                                     app:icon="@drawable/ic_chevron_right"
                                     app:iconGravity="textStart"
                                     app:iconPadding="0dp"
-                                    app:iconSize="18dp"
+                                    app:iconSize="17dp"
                                     app:rippleColor="@android:color/transparent" />
                             </LinearLayout>
 
@@ -239,10 +239,10 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="horizontal"
-                                android:paddingStart="10dp"
-                                android:paddingTop="2dp"
-                                android:paddingEnd="6dp"
-                                android:paddingBottom="6dp">
+                                android:paddingStart="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="8dp">
 
                                 <LinearLayout
                                     android:layout_width="0dp"
@@ -335,16 +335,16 @@
                                     <com.google.android.material.button.MaterialButton
                                         android:id="@+id/tab_month"
                                         style="@style/Widget.Npltz.Segment"
-                                        android:layout_width="60dp"
-                                        android:layout_height="32dp"
+                                        android:layout_width="68dp"
+                                        android:layout_height="36dp"
                                         android:checkable="true"
                                         android:text="@string/month" />
 
                                     <com.google.android.material.button.MaterialButton
                                         android:id="@+id/tab_year"
                                         style="@style/Widget.Npltz.Segment"
-                                        android:layout_width="60dp"
-                                        android:layout_height="32dp"
+                                        android:layout_width="68dp"
+                                        android:layout_height="36dp"
                                         android:checkable="true"
                                         android:text="@string/year" />
                                 </com.google.android.material.button.MaterialButtonToggleGroup>

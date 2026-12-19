@@ -161,10 +161,10 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingStart="10dp"
-                        android:paddingTop="8dp"
-                        android:paddingEnd="4dp"
-                        android:paddingBottom="6dp">
+                        android:paddingStart="14dp"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="8dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -180,7 +180,7 @@
                                 android:fontFeatureSettings="tnum"
                                 android:letterSpacing="-0.01"
                                 android:maxLines="1"
-                                android:textAppearance="?attr/textAppearanceTitleLarge"
+                                android:textAppearance="?attr/textAppearanceHeadlineSmall"
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="Kartik 2083" />
 
@@ -190,7 +190,7 @@
                                 android:layout_height="wrap_content"
                                 android:ellipsize="end"
                                 android:maxLines="1"
-                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:textColor="?attr/colorOnSurfaceVariant"
                                 tools:text="Oct 18 - Nov 16, 2026" />
                         </LinearLayout>
@@ -198,26 +198,26 @@
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/previous_month"
                             style="@style/Widget.Npltz.IconButton.Filled"
-                            android:layout_width="38dp"
-                            android:layout_height="38dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:contentDescription="@string/previous_month"
                             app:icon="@drawable/ic_chevron_left"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
-                            app:iconSize="20dp"
+                            app:iconSize="18dp"
                             app:rippleColor="@android:color/transparent" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/next_month"
                             style="@style/Widget.Npltz.IconButton.Filled"
-                            android:layout_width="38dp"
-                            android:layout_height="38dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_marginStart="4dp"
                             android:contentDescription="@string/next_month"
                             app:icon="@drawable/ic_chevron_right"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
-                            app:iconSize="20dp"
+                            app:iconSize="18dp"
                             app:rippleColor="@android:color/transparent" />
                     </LinearLayout>
 
@@ -231,10 +231,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingStart="10dp"
-                        android:paddingTop="2dp"
-                        android:paddingEnd="10dp"
-                        android:paddingBottom="8dp">
+                        android:paddingStart="14dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="10dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -314,8 +314,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
-                        android:layout_marginTop="4dp"
-                        android:layout_marginBottom="6dp">
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="10dp">
 
                         <com.google.android.material.button.MaterialButtonToggleGroup
                             android:id="@+id/mode_group"
@@ -327,16 +327,16 @@
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/tab_month"
                                 style="@style/Widget.Npltz.Segment"
-                                android:layout_width="64dp"
-                                android:layout_height="34dp"
+                                android:layout_width="72dp"
+                                android:layout_height="38dp"
                                 android:checkable="true"
                                 android:text="@string/month" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/tab_year"
                                 style="@style/Widget.Npltz.Segment"
-                                android:layout_width="64dp"
-                                android:layout_height="34dp"
+                                android:layout_width="72dp"
+                                android:layout_height="38dp"
                                 android:checkable="true"
                                 android:text="@string/year" />
                         </com.google.android.material.button.MaterialButtonToggleGroup>
