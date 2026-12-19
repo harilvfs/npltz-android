@@ -18,7 +18,7 @@ it to a phone with an offline, simple interface.
 
 This is a full native rebuild in Java around Material 3: a custom calendar
 grid, Material You colour and type, and a small set of focused custom views.
-No ads, no tracking and no network permission.
+No ads, no tracking, and network access only for the optional update check.
 
 <div align="center">
 
@@ -46,6 +46,8 @@ No ads, no tracking and no network permission.
   Everforest, Gruvbox, Light, Nord, Plain dark, Rosé Pine and Warm reading.
   Three fonts, four text sizes and English/Nepali scripts.
 - Report bugs from Settings with a GitHub issue or a pre-filled bug report mail.
+- Check for updates in Settings, download the new APK and open the installer
+  directly from the app.
 - Portrait and landscape layouts.
 
 ## Download
@@ -77,7 +79,9 @@ manager.
 - Minimum Android 5.0 (API 21); targets and compiles against API 35. The app
   uses Material Components 1.13 (which supports API 21+) and Java API
   desugaring for `java.time` on older Android versions.
-- Fully offline: no network permission, ads, analytics or tracking.
+- Offline calendar: no ads, analytics or tracking. Network access is only used
+  when you tap Check for updates, to read GitHub Releases and download a new
+  APK. The app has no account and no GitHub API calls.
 - Events, notes and settings are stored on the device. Clearing app data removes
   them.
 - Android 12+ may ask for notification and exact alarm permission for reminders.

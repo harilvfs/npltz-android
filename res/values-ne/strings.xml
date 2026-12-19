@@ -58,6 +58,35 @@
     <string name="changelog">परिवर्तन सूची</string>
     <string name="changelog_empty">अहिलेसम्म कुनै परिवर्तन सूची उपलब्ध छैन।</string>
     <string name="changelog_source">GitHub मा पूरा परिवर्तन सूची हेर्नुहोस्</string>
+    <string name="check_updates">अद्यावधिक जाँच्नुहोस्</string>
+    <string name="update_version_subtitle">संस्करण %1$s</string>
+    <string name="update_checking">अद्यावधिक जाँचिँदैछ...</string>
+    <string name="update_up_to_date_subtitle">अद्यावधिक छ \u00b7 %1$s</string>
+    <string name="update_available_subtitle">अद्यावधिक उपलब्ध छ \u00b7 %1$s</string>
+    <string name="update_downloading_subtitle">अद्यावधिक डाउनलोड हुँदैछ...</string>
+    <string name="update_ready_subtitle">स्थापना गर्न तयार</string>
+    <string name="update_available_title">अद्यावधिक उपलब्ध छ</string>
+    <string name="update_available_message">Npltz %1$s उपलब्ध छ। तपाईंसँग %2$s छ।</string>
+    <string name="update_now">अद्यावधिक गर्नुहोस्</string>
+    <string name="update_install">स्थापना गर्नुहोस्</string>
+    <string name="later">पछि</string>
+    <string name="ok">ठीक छ</string>
+    <string name="update_up_to_date_title">तपाईं नवीनतम संस्करणमा हुनुहुन्छ</string>
+    <string name="update_up_to_date_message">Npltz %1$s अद्यावधिक छ।</string>
+    <string name="update_check_failed_title">अद्यावधिक जाँच्न सकिएन</string>
+    <string name="update_check_failed_message">इन्टरनेट जडान जाँच्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
+    <string name="update_downloading">अद्यावधिक डाउनलोड हुँदैछ...</string>
+    <string name="update_download_title">Npltz %1$s अद्यावधिक</string>
+    <string name="update_download_description">नयाँ APK डाउनलोड हुँदैछ</string>
+    <string name="update_download_start_failed">डाउनलोड सुरु गर्न सकिएन।</string>
+    <string name="update_downloaded">अद्यावधिक डाउनलोड भयो</string>
+    <string name="update_download_failed_title">डाउनलोड असफल भयो</string>
+    <string name="update_download_failed_message">अद्यावधिक डाउनलोड गर्न सकिएन। जडान जाँच्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
+    <string name="update_file_missing">डाउनलोड भएको अद्यावधिक भेटिएन। फेरि अद्यावधिक जाँच्नुहोस्।</string>
+    <string name="update_permission_title">एप स्थापना गर्न अनुमति दिनुहोस्</string>
+    <string name="update_permission_message">Npltz बाट अद्यावधिक स्थापना गर्न Android लाई तपाईंको अनुमति चाहिन्छ। Npltz का लागि \"अज्ञात एप स्थापना गर्नुहोस्\" अनुमति दिनुहोस् र फर्केर आउनुहोस्।</string>
+    <string name="update_open_settings">सेटिङ खोल्नुहोस्</string>
+    <string name="update_installer_failed">इन्स्टलर खोल्न सकिएन।</string>
     <string name="tui_app">TUI एप</string>
     <string name="android_app">Android एप</string>
     <string name="star_note">Npltz तपाईंलाई उपयोगी लागेमा, रिपोजिटरीलाई स्टार गरेर सहयोग गर्न सक्नुहुन्छ।</string>
@@ -84,7 +113,7 @@
 
 Npltz को सुरुवात डेस्कटप र Termux का लागि TUI एपबाट भएको हो। यो Android एप Material 3 र Material You रङ प्रणालीमा आधारित मौलिक पुनर्निर्माण हो।
 
-सबै कुरा अफलाइन चल्छ। पात्रोको डेटा एपमै समावेश छ, त्यसैले API, खाता, विज्ञापन, विश्लेषण वा ट्र्याकिङ छैन।
+सबै कुरा अफलाइन चल्छ। पात्रोको डेटा एपमै समावेश छ, त्यसैले खाता, विज्ञापन, विश्लेषण वा ट्र्याकिङ छैन। अद्यावधिक जाँच्नुहोस् थिच्दा मात्र GitHub Releases बाट नयाँ संस्करण जाँचिन्छ।
 
 विक्रम संवत् डेटा २०९० सम्म समावेश छ। त्यसपछिको भरपर्दो डेटा उपलब्ध भएपछि एप अद्यावधिक गरिनेछ।</string>
 

@@ -3,9 +3,13 @@ package com.harilvfs.npltz;
 
 import android.Manifest;
 import android.app.AppOpsManager;
+import android.app.DownloadManager;
+import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -50,6 +54,7 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -102,6 +107,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private static final String KEY_SETTINGS = "settings_open";
     private static final String KEY_ABOUT = "about_open";
     private static final String KEY_CHANGELOG = "changelog_open";
+    private static final String UPDATE_PREFS = "update_state";
+    private static final String KEY_DOWNLOAD_ID = "download_id";
+    private static final String KEY_DOWNLOAD_TAG = "download_tag";
+    private static final String KEY_DOWNLOADED_TAG = "downloaded_tag";
+    private static final String STATE_UPDATE_PENDING_TAG = "update_pending_tag";
+    private static final String STATE_UPDATE_AWAITING_PERMISSION = "update_awaiting_permission";
+    private static final long NO_DOWNLOAD = -1L;
 
     private Prefs prefs;
     private Theme theme;
@@ -156,6 +168,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private TextView subtitleEvents;
     private TextView subtitleReminder;
     private TextView subtitleAutostart;
+    private TextView subtitleUpdate;
     private View autostartHeader;
     private View autostartCard;
     private TextView settingsFooter;
@@ -187,6 +200,24 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private boolean syncingModeTabs;
     private boolean suppressChromeAnimation;
     private String lastHeadline;
+    private boolean checkingUpdate;
+    private String updateSubtitle;
+    private UpdateChecker.Release pendingInstallPermission;
+    private boolean awaitingInstallPermission;
+    private boolean updateReceiverRegistered;
+    private final BroadcastReceiver updateDownloadReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent == null || !DownloadManager.ACTION_DOWNLOAD_COMPLETE.equals(
+                intent.getAction())) {
+                return;
+            }
+            long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, NO_DOWNLOAD);
+            if (id > 0) {
+                handleDownloadResult(id, UpdateInstaller.status(MainActivity.this, id));
+            }
+        }
+    };
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -334,6 +365,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         subtitleEvents = settingsOverlay.findViewById(R.id.subtitle_events);
         subtitleReminder = settingsOverlay.findViewById(R.id.subtitle_reminder);
         subtitleAutostart = settingsOverlay.findViewById(R.id.subtitle_autostart);
+        subtitleUpdate = settingsOverlay.findViewById(R.id.subtitle_update);
         autostartHeader = settingsOverlay.findViewById(R.id.autostart_header);
         autostartCard = settingsOverlay.findViewById(R.id.autostart_card);
         settingsFooter = settingsOverlay.findViewById(R.id.settings_footer);
@@ -506,6 +538,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         settingsRow(R.id.row_events, this::openEventsSheet);
         settingsRow(R.id.row_reminder, this::openReminderDialog);
         settingsRow(R.id.row_autostart, this::openAutostartSettings);
+        settingsRow(R.id.row_update, this::checkForUpdates);
         settingsRow(R.id.row_about, this::openAbout);
         settingsRow(R.id.row_changelog, this::openChangelog);
         settingsRow(R.id.row_tui_repo, () -> openUrl(TUI_REPO_URL));
@@ -551,9 +584,25 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        if (!updateReceiverRegistered) {
+            IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            ContextCompat.registerReceiver(
+                this,
+                updateDownloadReceiver,
+                filter,
+                ContextCompat.RECEIVER_EXPORTED
+            );
+            updateReceiverRegistered = true;
+        }
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         refreshAutostartRow();
+        syncUpdateState();
         if (clockView != null) {
             clockView.start();
         }
@@ -587,6 +636,15 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        if (updateReceiverRegistered) {
+            unregisterReceiver(updateDownloadReceiver);
+            updateReceiverRegistered = false;
+        }
+    }
+
+    @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
@@ -611,12 +669,24 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         outState.putBoolean(KEY_SETTINGS, settingsOpen);
         outState.putBoolean(KEY_ABOUT, aboutOpen);
         outState.putBoolean(KEY_CHANGELOG, changelogOpen);
+        if (pendingInstallPermission != null) {
+            outState.putString(STATE_UPDATE_PENDING_TAG, pendingInstallPermission.tag);
+        }
+        outState.putBoolean(STATE_UPDATE_AWAITING_PERMISSION, awaitingInstallPermission);
     }
 
     private void restoreState(Bundle state) {
         if (state == null || calendar == null) {
             return;
         }
+        String pendingUpdateTag = state.getString(STATE_UPDATE_PENDING_TAG);
+        if (pendingUpdateTag != null) {
+            pendingInstallPermission = UpdateChecker.fromTag(pendingUpdateTag);
+        }
+        awaitingInstallPermission = state.getBoolean(
+            STATE_UPDATE_AWAITING_PERMISSION,
+            false
+        );
         int year = state.getInt(KEY_YEAR, -1);
         if (year > 0) {
             calendar.restoreState(
@@ -1191,6 +1261,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (subtitleReminder != null) {
             subtitleReminder.setText(reminderSummary());
         }
+        refreshUpdateSubtitle();
         refreshAutostartRow();
         if (settingsFooter != null) {
             settingsFooter.setText("Npltz for Android \u00b7 " + appVersion());
@@ -2749,6 +2820,317 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             prefs.getNotifyHour(),
             prefs.getNotifyMinute()
         );
+    }
+
+    // --------------------------------------------------------------- updates
+
+    private SharedPreferences updatePrefs() {
+        return getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE);
+    }
+
+    private String downloadedTag() {
+        SharedPreferences prefs = updatePrefs();
+        String tag = prefs.getString(KEY_DOWNLOADED_TAG, null);
+        if (tag == null) {
+            return null;
+        }
+        if (!UpdateInstaller.updateFile(this, tag).isFile()) {
+            prefs.edit().remove(KEY_DOWNLOADED_TAG).apply();
+            return null;
+        }
+        if (!UpdateChecker.isNewer(tag, appVersion())) {
+            UpdateInstaller.updateFile(this, tag).delete();
+            prefs.edit().remove(KEY_DOWNLOADED_TAG).apply();
+            return null;
+        }
+        return tag;
+    }
+
+    private void refreshUpdateSubtitle() {
+        if (subtitleUpdate == null) {
+            return;
+        }
+        if (checkingUpdate) {
+            subtitleUpdate.setText(R.string.update_checking);
+            return;
+        }
+        if (updateSubtitle != null) {
+            subtitleUpdate.setText(updateSubtitle);
+            return;
+        }
+        SharedPreferences prefs = updatePrefs();
+        if (prefs.getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD) > 0) {
+            subtitleUpdate.setText(R.string.update_downloading_subtitle);
+            return;
+        }
+        if (downloadedTag() != null) {
+            subtitleUpdate.setText(R.string.update_ready_subtitle);
+            return;
+        }
+        subtitleUpdate.setText(getString(R.string.update_version_subtitle, appVersion()));
+    }
+
+    private void syncUpdateState() {
+        if (pendingInstallPermission != null
+            && UpdateInstaller.canInstall(this)) {
+            UpdateChecker.Release release = pendingInstallPermission;
+            pendingInstallPermission = null;
+            startUpdateDownload(release);
+        }
+        if (awaitingInstallPermission && UpdateInstaller.canInstall(this)) {
+            awaitingInstallPermission = false;
+            String tag = downloadedTag();
+            if (tag != null) {
+                launchInstaller(tag);
+            }
+        }
+        SharedPreferences prefs = updatePrefs();
+        long id = prefs.getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD);
+        if (id > 0) {
+            int status = UpdateInstaller.status(this, id);
+            if (status == DownloadManager.STATUS_SUCCESSFUL
+                || status == DownloadManager.STATUS_FAILED
+                || status == -1) {
+                handleDownloadResult(id, status);
+            }
+        }
+        refreshUpdateSubtitle();
+    }
+
+    private void checkForUpdates() {
+        if (checkingUpdate) {
+            return;
+        }
+        checkingUpdate = true;
+        updateSubtitle = null;
+        refreshUpdateSubtitle();
+        final String current = appVersion();
+        new Thread(() -> {
+            UpdateChecker.Release release = null;
+            boolean failed = false;
+            try {
+                release = UpdateChecker.fetchLatest(current);
+            } catch (Exception exception) {
+                failed = true;
+            }
+            final UpdateChecker.Release found = release;
+            final boolean error = failed;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                checkingUpdate = false;
+                if (error || found == null) {
+                    refreshUpdateSubtitle();
+                    showUpdateError(
+                        R.string.update_check_failed_title,
+                        R.string.update_check_failed_message
+                    );
+                    return;
+                }
+                showUpdateResult(found, current);
+            });
+        }, "update-check").start();
+    }
+
+    private void showUpdateResult(UpdateChecker.Release release, String current) {
+        if (!UpdateChecker.isNewer(release.version, current)) {
+            updateSubtitle = getString(R.string.update_up_to_date_subtitle, current);
+            refreshUpdateSubtitle();
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.update_up_to_date_title)
+                .setMessage(getString(R.string.update_up_to_date_message, current))
+                .setPositiveButton(R.string.ok, null)
+                .show();
+            return;
+        }
+        updateSubtitle = getString(R.string.update_available_subtitle, release.version);
+        refreshUpdateSubtitle();
+        final boolean downloaded = UpdateInstaller.updateFile(this, release.tag).isFile();
+        if (downloaded) {
+            updatePrefs().edit().putString(KEY_DOWNLOADED_TAG, release.tag).apply();
+        }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.update_available_title)
+            .setMessage(getString(
+                R.string.update_available_message,
+                release.version,
+                current
+            ))
+            .setNegativeButton(R.string.later, null)
+            .setPositiveButton(
+                downloaded ? R.string.update_install : R.string.update_now,
+                (dialog, which) -> {
+                    if (downloaded) {
+                        installDownloadedUpdate(release.tag);
+                    } else {
+                        beginUpdate(release);
+                    }
+                }
+            )
+            .show();
+    }
+
+    private void beginUpdate(UpdateChecker.Release release) {
+        if (!UpdateInstaller.canInstall(this)) {
+            pendingInstallPermission = release;
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.update_permission_title)
+                .setMessage(R.string.update_permission_message)
+                .setNegativeButton(R.string.cancel, (dialog, which) ->
+                    pendingInstallPermission = null
+                )
+                .setPositiveButton(R.string.update_open_settings, (dialog, which) -> {
+                    if (!UpdateInstaller.openInstallPermissionSettings(this)) {
+                        pendingInstallPermission = null;
+                        Toast.makeText(
+                            this,
+                            R.string.settings_not_found,
+                            Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                })
+                .setOnCancelListener(dialog -> pendingInstallPermission = null)
+                .show();
+            return;
+        }
+        startUpdateDownload(release);
+    }
+
+    private void startUpdateDownload(UpdateChecker.Release release) {
+        SharedPreferences prefs = updatePrefs();
+        long pendingId = prefs.getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD);
+        if (pendingId > 0) {
+            int status = UpdateInstaller.status(this, pendingId);
+            if (status == DownloadManager.STATUS_RUNNING
+                || status == DownloadManager.STATUS_PENDING
+                || status == DownloadManager.STATUS_PAUSED) {
+                Toast.makeText(this, R.string.update_downloading, Toast.LENGTH_SHORT).show();
+                refreshUpdateSubtitle();
+                return;
+            }
+        }
+        try {
+            long id = UpdateInstaller.enqueue(
+                this,
+                release,
+                getString(R.string.update_download_title, release.version),
+                getString(R.string.update_download_description)
+            );
+            prefs.edit()
+                .putLong(KEY_DOWNLOAD_ID, id)
+                .putString(KEY_DOWNLOAD_TAG, release.tag)
+                .remove(KEY_DOWNLOADED_TAG)
+                .apply();
+            UpdateInstaller.cleanupOtherUpdates(this, release.tag);
+            updateSubtitle = null;
+            refreshUpdateSubtitle();
+            Toast.makeText(this, R.string.update_downloading, Toast.LENGTH_SHORT).show();
+        } catch (RuntimeException exception) {
+            Toast.makeText(
+                this,
+                R.string.update_download_start_failed,
+                Toast.LENGTH_SHORT
+            ).show();
+        }
+    }
+
+    private void handleDownloadResult(long id, int status) {
+        SharedPreferences prefs = updatePrefs();
+        long pendingId = prefs.getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD);
+        if (id != pendingId) {
+            return;
+        }
+        String tag = prefs.getString(KEY_DOWNLOAD_TAG, null);
+        if (status == DownloadManager.STATUS_SUCCESSFUL) {
+            SharedPreferences.Editor editor = prefs.edit()
+                .remove(KEY_DOWNLOAD_ID)
+                .remove(KEY_DOWNLOAD_TAG);
+            boolean present = tag != null
+                && UpdateInstaller.updateFile(this, tag).isFile();
+            if (present) {
+                editor.putString(KEY_DOWNLOADED_TAG, tag);
+            }
+            editor.apply();
+            updateSubtitle = null;
+            refreshUpdateSubtitle();
+            if (present) {
+                Toast.makeText(this, R.string.update_downloaded, Toast.LENGTH_SHORT).show();
+                installDownloadedUpdate(tag);
+            } else {
+                showUpdateError(
+                    R.string.update_download_failed_title,
+                    R.string.update_download_failed_message
+                );
+            }
+            return;
+        }
+        if (status == DownloadManager.STATUS_FAILED || status == -1) {
+            prefs.edit()
+                .remove(KEY_DOWNLOAD_ID)
+                .remove(KEY_DOWNLOAD_TAG)
+                .apply();
+            UpdateInstaller.removeDownload(this, id);
+            updateSubtitle = null;
+            refreshUpdateSubtitle();
+            showUpdateError(
+                R.string.update_download_failed_title,
+                R.string.update_download_failed_message
+            );
+        }
+    }
+
+    private void installDownloadedUpdate(String tag) {
+        if (tag == null) {
+            return;
+        }
+        if (!UpdateInstaller.updateFile(this, tag).isFile()) {
+            if (tag.equals(updatePrefs().getString(KEY_DOWNLOADED_TAG, null))) {
+                updatePrefs().edit().remove(KEY_DOWNLOADED_TAG).apply();
+            }
+            refreshUpdateSubtitle();
+            Toast.makeText(this, R.string.update_file_missing, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!UpdateInstaller.canInstall(this)) {
+            awaitingInstallPermission = true;
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.update_permission_title)
+                .setMessage(R.string.update_permission_message)
+                .setNegativeButton(R.string.cancel, (dialog, which) ->
+                    awaitingInstallPermission = false
+                )
+                .setPositiveButton(R.string.update_open_settings, (dialog, which) -> {
+                    if (!UpdateInstaller.openInstallPermissionSettings(this)) {
+                        awaitingInstallPermission = false;
+                        Toast.makeText(
+                            this,
+                            R.string.settings_not_found,
+                            Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                })
+                .setOnCancelListener(dialog -> awaitingInstallPermission = false)
+                .show();
+            return;
+        }
+        launchInstaller(tag);
+    }
+
+    private void launchInstaller(String tag) {
+        try {
+            UpdateInstaller.install(this, tag);
+        } catch (RuntimeException exception) {
+            Toast.makeText(this, R.string.update_installer_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void showUpdateError(int title, int message) {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(R.string.ok, null)
+            .show();
     }
 
     // ---------------------------------------------------------------- about

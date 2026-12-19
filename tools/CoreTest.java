@@ -1,6 +1,7 @@
 // checks calendar conversion and month boundaries on the jvm.
 import com.harilvfs.npltz.CalendarLogic;
 import com.harilvfs.npltz.NepaliDate;
+import com.harilvfs.npltz.UpdateChecker;
 
 import java.time.LocalDate;
 
@@ -37,6 +38,7 @@ public final class CoreTest {
         eq("weeks in year", 53, CalendarLogic.weeksInYear(2083));
         eq("ad range label", "Apr 13 - May 13, 2024",
             CalendarLogic.monthAdRangeLabel(2081, 1));
+        checkUpdates();
 
         for (int year = CalendarLogic.BS_EPOCH_YEAR; year <= CalendarLogic.BS_MAX_YEAR; year++) {
             for (int month = 1; month <= 12; month++) {
@@ -51,6 +53,44 @@ public final class CoreTest {
             System.exit(1);
         }
         System.out.println("calendar core ok (" + checks + " checks)");
+    }
+
+    private static void checkUpdates() {
+        eq("same version with v prefix", 0,
+            UpdateChecker.compareVersions("v1.6.0", "1.6.0"));
+        eq("minor version like 5.0", 0,
+            UpdateChecker.compareVersions("5.0", "5.0.0"));
+        eq("major update 5.0", true, UpdateChecker.isNewer("5.0", "1.6.0"));
+        eq("numeric version compare", true,
+            UpdateChecker.isNewer("1.10.0", "1.9.9"));
+        eq("older release ignored", false,
+            UpdateChecker.isNewer("1.5.0", "1.6.0"));
+        eq("prerelease is older", false,
+            UpdateChecker.isNewer("1.7.0-beta.1", "1.7.0"));
+        eq("invalid version ignored", false,
+            UpdateChecker.isNewer("release", "1.6.0"));
+
+        String atom = "<feed>"
+            + "<entry><link rel=\"alternate\" href=\"https://github.com/"
+            + "harilvfs/npltz-android/releases/tag/v1.6.0\"/>"
+            + "<title>v1.6.0@2026-12-07</title></entry>"
+            + "<entry><link rel=\"alternate\" href=\"https://github.com/"
+            + "harilvfs/npltz-android/releases/tag/v1.5.0\"/></entry>"
+            + "</feed>";
+        UpdateChecker.Release release = UpdateChecker.parseLatest(atom);
+        eq("atom tag", "v1.6.0", release == null ? null : release.tag);
+        eq("atom version", "1.6.0", release == null ? null : release.version);
+        eq("atom download url",
+            "https://github.com/harilvfs/npltz-android/releases/download/"
+                + "v1.6.0/npltz-android.apk",
+            release == null ? null : release.downloadUrl);
+
+        String shortTag = "<feed><entry><link rel=\"alternate\" "
+            + "href=\"https://github.com/harilvfs/npltz-android/releases/tag/v5.0\"/>"
+            + "</entry></feed>";
+        UpdateChecker.Release shortRelease = UpdateChecker.parseLatest(shortTag);
+        eq("short tag parses", "5.0",
+            shortRelease == null ? null : shortRelease.version);
     }
 
     private static void checkRoundtrip(int year, int month, int day) {
