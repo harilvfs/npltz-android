@@ -1,0 +1,16 @@
+Add in-app update checker
+Refine home calendar and widget highlights
+Make greeting widget transparent
+Make date widget transparent
+Remove month widget icon
+Keep greeting widget independent of app toggle
+Remove font selection (#29)
+Refresh widget and events screenshots
+Update readme events preview
+Move README details to website guide
+Bump metadata to 1.6.0
+Sync store screenshots and add publish helper
+Round store screenshots and sync on release
+Show dependency bumps in changelog
+Bump gradle-wrapper from 9.9.3 to 9.9.4 (#28)[bot]
+Refresh widget previews

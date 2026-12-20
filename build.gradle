@@ -17,8 +17,8 @@ android {
         applicationId "com.harilvfs.npltz"
         minSdk 21
         targetSdk 35
-        versionCode 8
-        versionName "1.6.0"
+        versionCode 9
+        versionName "1.7.0"
 
         // strip every locale the material libraries bundle except english
         // and nepali, the app translates strings itself at runtime.

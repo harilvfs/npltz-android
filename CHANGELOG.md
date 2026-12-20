@@ -1,4 +1,64 @@
 
+## [1.7.0](https://github.com/harilvfs/npltz-android/compare/v1.6.0...v1.7.0) - 2026-12-20
+
+
+### 🚀 Features
+
+
+- [e371d71](https://github.com/harilvfs/npltz-android/commit/e371d71dc70d6ca8f765bba92b047dd345aac8b7) Add in-app update checker by @harilvfs
+
+- [2a9e224](https://github.com/harilvfs/npltz-android/commit/2a9e2240336fb5380f27dff476133f95b5d5cc8c) Refine home calendar and widget highlights by @harilvfs
+
+- [0e18cdc](https://github.com/harilvfs/npltz-android/commit/0e18cdc92275b9f03df54556f3dc413ffc7cdc29) Make greeting widget transparent by @harilvfs
+
+- [ea46dc6](https://github.com/harilvfs/npltz-android/commit/ea46dc629eb63f2778c4835c3c1e9ec37ea5d8c0) Make date widget transparent by @harilvfs
+
+- [856a41c](https://github.com/harilvfs/npltz-android/commit/856a41cf9585bda2c3a6dd5f87f09d08aa781912) Remove month widget icon by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [bbe8637](https://github.com/harilvfs/npltz-android/commit/bbe863718d733f95d5125fc0a3b505288a30ecb1) Keep greeting widget independent of app toggle by @harilvfs
+
+
+
+### 🚜 Refactor
+
+
+- [665e9df](https://github.com/harilvfs/npltz-android/commit/665e9dfb9dbd2e0c3c9bdd076a6e2ef528eb3ef1) Remove font selection (#29) by @harilvfs in [#29](https://github.com/harilvfs/npltz-android/pull/29)
+
+
+
+### 📚 Documentation
+
+
+- [805264f](https://github.com/harilvfs/npltz-android/commit/805264fe8190795d685dd4bd696d642c462b3305) Refresh widget and events screenshots by @harilvfs
+
+- [f3c5c5d](https://github.com/harilvfs/npltz-android/commit/f3c5c5d77f37b534efed242c7023383979cb8a1c) Update readme events preview by @harilvfs
+
+- [49796d0](https://github.com/harilvfs/npltz-android/commit/49796d0496954bd6c5e2cba55841c456f6f93020)  *(site)* Move README details to website guide by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [8cda260](https://github.com/harilvfs/npltz-android/commit/8cda2609841a4194979e2306fa777baa21b92517)  *(fdroid)* Bump metadata to 1.6.0 by @harilvfs
+
+- [cf59ce8](https://github.com/harilvfs/npltz-android/commit/cf59ce8324f006be4e5002d4083fde3790c0f015) Sync store screenshots and add publish helper by @harilvfs
+
+- [963202e](https://github.com/harilvfs/npltz-android/commit/963202eb3eab1ee7c65a8f255dad09a5031cb77c) Round store screenshots and sync on release by @harilvfs
+
+- [d40976a](https://github.com/harilvfs/npltz-android/commit/d40976a2072c7b7730ea6537dae1173758f33def) Show dependency bumps in changelog by @harilvfs
+
+- [45b4877](https://github.com/harilvfs/npltz-android/commit/45b487741028d350a8ae46528e903d60a3508ad9)  *(deps)* Bump gradle-wrapper from 9.9.3 to 9.9.4 (#28) by @dependabot[bot] in [#28](https://github.com/harilvfs/npltz-android/pull/28)
+
+- [f0855dc](https://github.com/harilvfs/npltz-android/commit/f0855dc61f82ac78af1d1a58b73f35b6b475ab48) Refresh widget previews by @harilvfs
+
+
+
 ## [1.6.0](https://github.com/harilvfs/npltz-android/compare/v1.5.0...v1.6.0) - 2026-12-07
 
 
@@ -37,6 +97,17 @@
 
 
 
+### ⚙️ Miscellaneous Tasks
+
+
+- [fc9f4a5](https://github.com/harilvfs/npltz-android/commit/fc9f4a523cd076b34d0278bec3ebb52b8e38a8bd)  *(deps)* Bump crate-ci/typos from 1.52.2 to 1.53.0 (#24) by @dependabot[bot] in [#24](https://github.com/harilvfs/npltz-android/pull/24)
+
+- [e4682de](https://github.com/harilvfs/npltz-android/commit/e4682deb24328eebba666486938b5ea7627a86fb)  *(deps)* Bump gradle-wrapper from 9.9.2 to 9.9.3 (#25) by @dependabot[bot] in [#25](https://github.com/harilvfs/npltz-android/pull/25)
+
+- [7e99f7b](https://github.com/harilvfs/npltz-android/commit/7e99f7b1fc0d8d8ab06016142c932af135a8b3ae)  *(deps)* Bump androidx.swiperefreshlayout:swiperefreshlayout (#26) by @dependabot[bot] in [#26](https://github.com/harilvfs/npltz-android/pull/26)
+
+
+
 ## [1.5.0](https://github.com/harilvfs/npltz-android/compare/v1.4.0...v1.5.0) - 2026-11-30
 
 
@@ -53,6 +124,10 @@
 - [68b3e47](https://github.com/harilvfs/npltz-android/commit/68b3e47228a43fa4354c3c554791774f81087441)  *(fdroid)* Bump metadata to 1.4.0 by @harilvfs
 
 - [83d25f0](https://github.com/harilvfs/npltz-android/commit/83d25f085e8559f9c90c477a7701c99d81f86dd0) Sign release builds and add distribution links (#19) by @harilvfs in [#19](https://github.com/harilvfs/npltz-android/pull/19)
+
+- [7b3845d](https://github.com/harilvfs/npltz-android/commit/7b3845d72e13f42926a9ce27150a3b10e1d5af4b)  *(deps)* Bump gradle-wrapper from 9.9.1 to 9.9.2 (#18) by @dependabot[bot] in [#18](https://github.com/harilvfs/npltz-android/pull/18)
+
+- [e596907](https://github.com/harilvfs/npltz-android/commit/e59690747b2361cfd233cac3b02d6fa98face7e4)  *(deps)* Bump com.android.application from 9.5.2 to 9.5.3 (#17) by @dependabot[bot] in [#17](https://github.com/harilvfs/npltz-android/pull/17)
 
 
 
@@ -150,6 +225,8 @@
 
 - [555efe7](https://github.com/harilvfs/npltz-android/commit/555efe7e09c1899ccb43028091d84ba0266239f6)  *(github)* List docs languages explicitly in gitattributes by @harilvfs
 
+- [f30cc63](https://github.com/harilvfs/npltz-android/commit/f30cc63ea1cc88e92d2048a141309e09cb5daf4c)  *(deps)* Bump com.android.application from 9.5.1 to 9.5.2 (#15) by @dependabot[bot] in [#15](https://github.com/harilvfs/npltz-android/pull/15)
+
 
 
 ## [1.2.0](https://github.com/harilvfs/npltz-android/compare/v1.1.0...v1.2.0) - 2026-11-17
@@ -235,7 +312,11 @@
 
 - [ca236f0](https://github.com/harilvfs/npltz-android/commit/ca236f0a57f9cc8423113e4365b166031b161971) Add dependabot for gradle and action bumps by @harilvfs
 
+- [449f253](https://github.com/harilvfs/npltz-android/commit/449f2530fbf5b076841b440dd0770fbdacc5ded2)  *(deps)* Gradle 9.9.1, agp 9.5.1 and build-tools 36 by @harilvfs
+
 - [9ff7cd8](https://github.com/harilvfs/npltz-android/commit/9ff7cd8e1f45d5c22071a9f674a742247273caf6)  *(ci)* Follow npltz/carch release pattern and reset version to 1.0.0 by @harilvfs
+
+- [37d3057](https://github.com/harilvfs/npltz-android/commit/37d30571c2d43ee3805f82c9003056655900e5df)  *(deps)* Bump actions/upload-artifact from 5 to 7 (#4) by @dependabot[bot] in [#4](https://github.com/harilvfs/npltz-android/pull/4)
 
 
 
