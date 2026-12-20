@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/harilvfs/npltz-android/main/docs/icon.png">
   <link rel="preload" href="assets/fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/inter-medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script>
     // Older browsers do not support gap in flex layouts.
     try {
@@ -114,6 +114,13 @@
   <symbol id="i-up" viewBox="0 0 24 24">
     <path d="M12 19V6m0 0-6 6m6-6 6 6"/>
   </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+    <path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m5 12.5 4.5 4.5L19 7"/>
+  </symbol>
 </svg>
 
 <header class="site-header">
@@ -126,6 +133,7 @@
       <a href="#features" data-i18n="nav_features">Features</a>
       <a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a>
       <a href="#themes" data-i18n="nav_themes">Themes</a>
+      <a href="#guide" data-i18n="nav_guide">Guide</a>
       <a href="https://github.com/harilvfs/npltz-android/blob/main/CHANGELOG.md">
         <span data-i18n="nav_changelog">Changelog</span>
         <svg class="ext" aria-hidden="true"><use href="#i-external"/></svg>
@@ -226,6 +234,18 @@
         <h3 data-i18n="card6_t">Themes and type</h3>
         <p data-i18n="card6_d">Nine color themes, four text sizes, English and Nepali scripts.</p>
       </article>
+    </div>
+
+    <div class="also">
+      <h3 data-i18n="also_title">Also included</h3>
+      <ul>
+        <li data-i18n="also_search">Search by BS year, month or full date: 2083, 2083-07 or 2083-07-16.</li>
+        <li data-i18n="also_colors">Saturdays in red, Sundays in yellow, and a clear mark for today.</li>
+        <li data-i18n="also_newyear">Calendar marks, greetings and notifications for both New Years: Baisakh 1 (Nepali) and January 1 (Gregorian).</li>
+        <li data-i18n="also_clock">A live Nepal Standard Time clock and a personal greeting on the home screen.</li>
+        <li data-i18n="also_past">Past dates cannot receive new events, but existing past events can still be edited.</li>
+        <li data-i18n="also_more">Portrait and landscape layouts, plus update checks in Settings that download the new APK and open the installer directly.</li>
+      </ul>
     </div>
 
     <div class="privacy">
@@ -358,6 +378,166 @@
     </div>
   </section>
 
+  <section class="section wrap" id="guide">
+    <p class="eyebrow" data-i18n="guide_eyebrow">Guide</p>
+    <h2 data-i18n="guide_h2">Everything else you might need.</h2>
+    <p class="section-lede" data-i18n="guide_lede">Controls, device notes, how to build the app and where the calendar data comes from.</p>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <h3 data-i18n="controls_t">Controls</h3>
+        <table class="controls">
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="ctl_month_a">Change month</th>
+              <td data-i18n="ctl_month_b">Swipe left or right, or tap the arrows</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="ctl_view_a">Month or year view</th>
+              <td data-i18n="ctl_view_b">Tap the Month or Year tab</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="ctl_day_a">Open a day</th>
+              <td data-i18n="ctl_day_b">Tap a date</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="ctl_today_a">Go to today</th>
+              <td data-i18n="ctl_today_b">Tap Today</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="ctl_search_a">Find a BS date</th>
+              <td data-i18n="ctl_search_b">Tap Search</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="ctl_settings_a">Settings, about and links</th>
+              <td data-i18n="ctl_settings_b">Tap the gear button</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="ctl_back_a">Back from year view</th>
+              <td data-i18n="ctl_back_b">Android back, or the Month tab</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="guide-card">
+        <h3 data-i18n="notes_t">Good to know</h3>
+        <ul class="notes">
+          <li data-i18n="note_android">Minimum Android 5.0 (API 21); targets and compiles against API 35. The app uses Material Components 1.13 and Java API desugaring for java.time on older Android versions.</li>
+          <li data-i18n="note_storage">Events, notes and settings are stored on the device. Clearing app data removes them.</li>
+          <li data-i18n="note_perms">Android 12 and newer may ask for notification and exact alarm permission for reminders.</li>
+          <li data-i18n="note_widgets">Widgets refresh at midnight (the greeting widget every hour) and after settings change. Some launchers need a resize or re-add after an app update.</li>
+          <li data-i18n="note_battery">On phones with aggressive battery managers (MIUI, HyperOS, ColorOS, OxygenOS, Vivo, Realme, Samsung and others), enable Autostart for Npltz, usually under Settings, Apps or Permissions. Without it, the system blocks widget updates and reminder alarms in the background, so widgets and reminders may not resume after a reboot until you open the app.</li>
+          <li>
+            <span data-i18n="note_font">Typeset in</span>
+            <a href="https://rsms.me/inter/">Inter</a>,
+            <span data-i18n="note_font2">under the SIL Open Font License; the license text ships with the app in assets/fonts/Inter-OFL.txt.</span>
+          </li>
+          <li data-i18n="note_signing">APKs from Releases are debug-signed. Build with your own release key if you distribute a modified build.</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="guide-card build-card" id="build">
+      <h3 data-i18n="build_t">Build from source</h3>
+      <p data-i18n="build_lead">The build script works on Linux, macOS and Windows. You only need the dependencies installed on your system:</p>
+
+      <h4 data-i18n="build_req_t">Requirements</h4>
+      <ul class="build-list">
+        <li data-i18n="req_jdk">JDK 17 or newer</li>
+        <li data-i18n="req_sdk">Android SDK: platform 35, build-tools 36.0.0 and platform-tools</li>
+        <li data-i18n="req_py">python3</li>
+        <li data-i18n="req_adb">adb (platform-tools) only if you want to install with build.py --install</li>
+      </ul>
+
+      <h4 data-i18n="build_sdk_t">Where to get the SDK</h4>
+      <ul class="build-list">
+        <li>
+          <strong>Arch Linux:</strong>
+          <span data-i18n="sdk_arch">run sudo pacman -S jdk17-openjdk python android-tools, then install the SDK from the AUR (android-sdk, android-sdk-build-tools, android-sdk-platform-tools) or with Android Studio's SDK Manager.</span>
+        </li>
+        <li>
+          <strong data-i18n="sdk_other_t">Other Linux distributions:</strong>
+          <span data-i18n="sdk_other">install the same packages from your distribution's repositories, or use Android Studio.</span>
+        </li>
+        <li>
+          <strong>Windows and macOS:</strong>
+          <span data-i18n="sdk_winmac">the easiest path is Android Studio's SDK Manager. The SDK usually lands in %LOCALAPPDATA%\Android\Sdk (Windows) or ~/Library/Android/sdk (macOS), which build.py checks by default.</span>
+        </li>
+      </ul>
+      <p data-i18n="sdk_env">If your SDK lives somewhere else, point ANDROID_HOME at the SDK root (the folder containing platforms/ and build-tools/):</p>
+      <div class="code-block">
+        <pre><code><span class="cmd-line">export ANDROID_HOME="$HOME/Android/Sdk"</span>
+<span class="cmd-line">export JAVA_HOME=/path/to/jdk-17</span></code></pre>
+        <button class="copy-btn" type="button" aria-label="Copy commands" title="Copy">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+        </button>
+      </div>
+
+      <h4 data-i18n="build_apk_t">Build the APK</h4>
+      <div class="code-block">
+        <pre><code><span class="cmd-line">python3 build.py              # build the apk to dist/npltz-android.apk</span>
+<span class="cmd-line">python3 build.py --install    # build and install on the connected phone via adb</span>
+<span class="cmd-line">python3 build.py --test       # run the calendar checks only</span></code></pre>
+        <button class="copy-btn" type="button" aria-label="Copy build commands" title="Copy">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+        </button>
+      </div>
+      <p data-i18n="build_after">The first build downloads Gradle 8.13 and the Material dependency, generates the calendar table, runs the JVM tests, and builds the debug APK. The APK is debug-signed and ready for sideloading.</p>
+      <p data-i18n="build_gradle">You can also call Gradle directly:</p>
+      <div class="code-block">
+        <pre><code><span class="cmd-line">./gradlew coreTest apk</span></code></pre>
+        <button class="copy-btn" type="button" aria-label="Copy Gradle command" title="Copy">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+        </button>
+      </div>
+      <p data-i18n="build_expected">Expected test output:</p>
+      <pre><code>calendar core ok (3043 checks)</code></pre>
+    </article>
+
+    <div class="guide-grid">
+      <article class="guide-card" id="data">
+        <h3 data-i18n="data_t">Data and logic</h3>
+        <p>
+          <code>data/calendar_data.json</code>
+          <span data-i18n="data_p1a">is copied from the</span>
+          <a href="https://github.com/harilvfs/npltz/blob/main/calendar_data.json">npltz calendar data</a>
+          <span data-i18n="data_p1b">in the Rust project. tools/gen_calendar_data.py turns it into the generated CalendarData.java table at build time.</span>
+        </p>
+        <p>
+          <span data-i18n="data_p2a">The conversion code in CalendarLogic.java is ported from</span>
+          <a href="https://github.com/harilvfs/npltz/blob/main/src/calendar.rs">npltz/src/calendar.rs</a>
+          <span data-i18n="data_p2b">and uses the same AD epoch (1918-04-13) and bidirectional month-table walk.</span>
+        </p>
+        <p data-i18n="data_p3">Npltz for Android is the phone side of the project. It uses Java views, Material 3 components and the generated table, so the app never parses JSON and does not need the Rust binary at runtime.</p>
+        <p>
+          <span data-i18n="data_p4a">The table covers 1975 to 2100 BS. The 1975 to 2090 years come from the Rust project's data; 2091 to 2100 extend it from the public</span>
+          <a href="https://github.com/amitgaru/nepali-datetime">nepali-datetime</a>
+          <span data-i18n="data_p4b">dataset and are provisional projections rather than officially published patro dates. tools/CoreTest.java checks the reference dates from the Rust tests and round-trips the first and last day of every month.</span>
+        </p>
+      </article>
+
+      <article class="guide-card" id="contribute">
+        <h3 data-i18n="contribute_t">Report a bug or contribute</h3>
+        <p>
+          <span data-i18n="contribute_p1a">This is my first Android app, so if you find any bugs, please report them. Open an issue in the</span>
+          <a href="https://github.com/harilvfs/npltz-android/issues">issue tracker</a>,
+          <span data-i18n="contribute_p1b">or use Settings, Report a bug: the mail option opens your mail app with a bug report template and your device details already filled in.</span>
+        </p>
+        <p data-i18n="contribute_p2">You can contribute to Npltz for Android, but be sure you know what you are contributing. Keep pull requests clear and concise: explain what changed, why it changed, and how you tested it. Avoid unrelated changes in the same PR, and open an issue first for larger changes. Run python3 build.py before opening a PR; include a screenshot or short recording for UI changes.</p>
+        <p>
+          <span data-i18n="contribute_p3">By taking part, you agree to follow the</span>
+          <a href="https://github.com/harilvfs/npltz-android/blob/main/.github/CODE_OF_CONDUCT.md">Code of Conduct</a><span data-i18n="contribute_p3b">.</span>
+        </p>
+        <p>
+          <span data-i18n="contribute_p4">Release notes are generated with git-cliff from conventional commits. See the</span>
+          <a href="https://github.com/harilvfs/npltz-android/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+          <span data-i18n="contribute_p5">for the full history, and use conventional commit messages (feat:, fix:, perf: and so on) so your changes land in the changelog.</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
   <section class="section wrap" id="download">
     <div class="download-band">
       <div class="download-copy">
@@ -426,6 +606,8 @@
         <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a>
         <a href="#themes" data-i18n="nav_themes">Themes</a>
+        <a href="#guide" data-i18n="nav_guide">Guide</a>
+        <a href="#build" data-i18n="foot_build">Build from source</a>
         <a href="https://github.com/harilvfs/npltz/blob/main/calendar_data.json">
           <span data-i18n="foot_calendar">Calendar data</span>
           <svg class="ext" aria-hidden="true"><use href="#i-external"/></svg>
@@ -479,6 +661,6 @@
   <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
 </button>
 
-<script src="script.js?v=8"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>

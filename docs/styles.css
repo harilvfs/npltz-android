@@ -908,6 +908,253 @@ img {
   width: min(305px, 100%);
 }
 
+.also {
+  margin-top: 16px;
+  padding: 24px 26px 26px;
+  border-radius: 20px;
+  background: var(--surface-high);
+}
+
+.also h3 {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.also ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 38px;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: var(--surface-high);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 88px;
+}
+
+.guide-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.guide-card h4 {
+  margin: 24px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.guide-card p {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--on-surface-variant);
+}
+
+.guide-card p:last-child,
+.guide-card ul:last-child,
+.guide-card pre:last-child {
+  margin-bottom: 0;
+}
+
+.guide-card a {
+  color: var(--primary);
+  text-decoration-color: var(--outline);
+  text-underline-offset: 3px;
+}
+
+.guide-card code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-container);
+  font-family: inherit;
+  font-size: 0.88em;
+}
+
+.guide-card pre {
+  margin: 0 0 14px;
+  padding: 16px 46px 16px 18px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--surface-container);
+}
+
+.guide-card pre code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.code-block {
+  position: relative;
+  margin: 0 0 14px;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block code {
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+}
+
+.cmd-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: pre;
+}
+
+.cmd-line::before {
+  content: "$";
+  flex: none;
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.copy-btn:hover {
+  color: var(--on-surface);
+  background: var(--surface-highest);
+}
+
+.copy-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.copy-btn.copied {
+  color: var(--secondary);
+  background: var(--surface-high);
+}
+
+.build-card {
+  margin-top: 16px;
+}
+
+.build-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
+
+.build-list li + li {
+  margin-top: 6px;
+}
+
+.build-list strong {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.controls {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.controls th,
+.controls td {
+  padding: 9px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.controls tr:last-child th,
+.controls tr:last-child td {
+  border-bottom: 0;
+}
+
+.controls th {
+  padding-right: 16px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.controls td {
+  color: var(--on-surface-variant);
+}
+
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
+
+.notes li + li {
+  margin-top: 9px;
+}
+
+.notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.notes a {
+  color: var(--primary);
+  text-decoration-color: var(--outline);
+  text-underline-offset: 3px;
+}
+
 .download-band {
   display: flex;
   flex-wrap: wrap;
@@ -1082,6 +1329,10 @@ img {
     order: -1;
   }
 
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
   .foot-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 28px;
@@ -1125,6 +1376,10 @@ img {
   }
 
   .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .also ul {
     grid-template-columns: 1fr;
   }
 
