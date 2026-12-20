@@ -262,8 +262,6 @@ final class WidgetSupport {
         layout.showMonth = true;
         layout.showWeekday = height >= 62;
         layout.showHeader = height >= 62;
-        layout.showLogo = height >= 62 && width >= 170;
-        layout.compactLogo = height < 118;
         layout.showAccent = height >= SIMPLE_ACCENT_HEIGHT_DP;
 
         layout.showAd = height >= 60;
@@ -393,18 +391,6 @@ final class WidgetSupport {
             R.id.widget_ad,
             layout.showAd ? View.VISIBLE : View.GONE
         );
-        views.setViewVisibility(
-            R.id.widget_logo,
-            layout.showLogo && !layout.compactLogo
-                ? View.VISIBLE
-                : View.GONE
-        );
-        views.setViewVisibility(
-            R.id.widget_logo_compact,
-            layout.showLogo && layout.compactLogo
-                ? View.VISIBLE
-                : View.GONE
-        );
 
         views.setViewPadding(
             R.id.widget_content,
@@ -424,8 +410,6 @@ final class WidgetSupport {
         boolean showMonth;
         boolean showWeekday;
         boolean showHeader;
-        boolean showLogo;
-        boolean compactLogo;
         boolean showAccent;
         boolean showAd;
         boolean showAdYear;
@@ -752,11 +736,13 @@ final class WidgetSupport {
 
     private static RemoteViews base(Context context, Theme theme, int layout) {
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
-        views.setInt(
-            R.id.widget_background,
-            "setColorFilter",
-            theme.surfaceContainer
-        );
+        if (layout == R.layout.widget_npltz_month) {
+            views.setInt(
+                R.id.widget_background,
+                "setColorFilter",
+                theme.surfaceContainer
+            );
+        }
         views.setInt(R.id.widget_accent_line, "setBackgroundColor", theme.primary);
         views.setOnClickPendingIntent(R.id.widget_root, openIntent(context));
         return views;
