@@ -52,11 +52,6 @@ final class GreetingWidgetSupport {
             context.getPackageName(),
             R.layout.widget_npltz_greeting
         );
-        views.setInt(
-            R.id.widget_greeting_background,
-            "setColorFilter",
-            theme.surfaceContainer
-        );
         views.setOnClickPendingIntent(
             R.id.widget_greeting_root,
             openIntent(context)
