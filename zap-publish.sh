@@ -68,9 +68,6 @@ if [[ -z "${GITHUB_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
     fi
 fi
 
-echo "==> syncing store screenshots"
-./tools/sync-store-screenshots.py
-
 echo "==> checking release"
 "$ZSP" check --no-color
 
