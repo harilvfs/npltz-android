@@ -36,7 +36,7 @@ manager.
 
 <p align="center">
   <a href="https://github.com/harilvfs/npltz-android/releases/latest/download/npltz-android.apk">
-    <img src="docs/assets/qr-scan.gif" width="230" alt="Animated phone scanning a QR code to download the latest Npltz APK">
+    <img src="docs/assets/qr-webp.gif" width="230" alt="Animated phone scanning a QR code to download the latest Npltz APK">
   </a>
 </p>
 <p align="center"><sub>Scan with your phone to download the latest APK.</sub></p>
