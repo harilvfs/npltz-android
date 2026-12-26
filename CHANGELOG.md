@@ -1,4 +1,57 @@
 
+## [2.0.0](https://github.com/harilvfs/npltz-android/compare/v1.7.0...v2.0.0) - 2026-12-26
+
+
+### 🚀 Features
+
+
+- [5c7467e](https://github.com/harilvfs/npltz-android/commit/5c7467e84799578c5f87aed96891c77a0acde3bc)  *(update)* Show in-app download progress bar by @harilvfs
+
+- [374b14a](https://github.com/harilvfs/npltz-android/commit/374b14abc743d0e84fdf45fa8abd5beb96ed69a4)  *(day-sheet)* Animate year progress on open by @harilvfs
+
+- [6b7de9b](https://github.com/harilvfs/npltz-android/commit/6b7de9b19b4c4dfb9e420f5e6a8261f772042dfe)  *(backup)* Add data backup and restore in settings by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [562d8f3](https://github.com/harilvfs/npltz-android/commit/562d8f35341cc1be6c9481e99aff3365f524d02c)  *(store)* Remove double run of sync-ss by @harilvfs
+
+- [2f142d2](https://github.com/harilvfs/npltz-android/commit/2f142d299172b1562131b21a0b49c80f9b7e745d)  *(settings)* Make pull-to-refresh match home refresh by @harilvfs
+
+- [24b8526](https://github.com/harilvfs/npltz-android/commit/24b8526d21a8e7be2a25c478a354640411c4b5ba)  *(events)* Use fade and collapse for row deletion by @harilvfs
+
+- [0bc024c](https://github.com/harilvfs/npltz-android/commit/0bc024c6164b5a1cb58c6c482c1231463b5fb744)  *(home)* Hide developer birthday from upcoming special dates by @harilvfs
+
+
+
+### 📚 Documentation
+
+
+- [03bf6bc](https://github.com/harilvfs/npltz-android/commit/03bf6bca5f5f751874b69331d8c9ab5888d28336) Refresh widgets screenshot by @harilvfs
+
+- [280e363](https://github.com/harilvfs/npltz-android/commit/280e3636c6fd9711368c21aef9d77a2f9ff90c10) Correct release signing note by @harilvfs
+
+- [4f2ce87](https://github.com/harilvfs/npltz-android/commit/4f2ce877dc27b0e5bd326fa907e072224a987319)  *(fdroid)* Mention backup and restore feature by @harilvfs
+
+- [8555655](https://github.com/harilvfs/npltz-android/commit/85556555d46aa255d0856a2a5678364bdf03b918) Add animated scan QR and update guidance by @harilvfs
+
+- [490db10](https://github.com/harilvfs/npltz-android/commit/490db108241980c2c3871885520544643dd2c256)  *(readme)* Use webp fir qr-scan gif by @harilvfs
+
+- [bf9cbfd](https://github.com/harilvfs/npltz-android/commit/bf9cbfd80fdd933b5109c4724316fad18b375076)  *(readme)* Correct name for qr webp by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [56da814](https://github.com/harilvfs/npltz-android/commit/56da81403abdb07a9d6e5f6bc0cba369ac922642) Add fdroid metadata updater by @harilvfs
+
+- [a97edca](https://github.com/harilvfs/npltz-android/commit/a97edca0997eda90c3bf86c0070139ca23bf6671)  *(fdroid)* Bump metadata to 1.7.0 by @actions-user
+
+
+
 ## [1.7.0](https://github.com/harilvfs/npltz-android/compare/v1.6.0...v1.7.0) - 2026-12-20
 
 

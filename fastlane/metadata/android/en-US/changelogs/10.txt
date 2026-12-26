@@ -1,0 +1,15 @@
+Show in-app download progress bar
+Animate year progress on open
+Add data backup and restore in settings
+Remove double run of sync-ss
+Make pull-to-refresh match home refresh
+Use fade and collapse for row deletion
+Hide developer birthday from upcoming special dates
+Refresh widgets screenshot
+Correct release signing note
+Mention backup and restore feature
+Add animated scan QR and update guidance
+Use webp fir qr-scan gif
+Correct name for qr webp
+Add fdroid metadata updater
+Bump metadata to 1.7.0
