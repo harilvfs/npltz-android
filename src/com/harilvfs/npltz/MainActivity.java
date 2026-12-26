@@ -1,6 +1,7 @@
 // main screen, sheets, settings and app wiring.
 package com.harilvfs.npltz;
 
+import android.animation.ValueAnimator;
 import android.Manifest;
 import android.app.AppOpsManager;
 import android.app.DownloadManager;
@@ -1617,9 +1618,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             : daysLeft + (daysLeft == 1 ? " day" : " days")
                 + " left in " + CalendarLogic.monthName(month));
         percentView.setText(ne
-            ? CalendarLogic.number(percent, true) + "%"
-            : percent + "%");
-        progress.setProgressCompat(percent, true);
+            ? CalendarLogic.number(0, true) + "%"
+            : "0%");
+        progress.setMax(1000);
+        progress.setProgressCompat(0, false);
 
         int week = CalendarLogic.weekOfYear(year, month, day);
         int weeks = CalendarLogic.weeksInYear(year);
@@ -1643,6 +1645,26 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         done.setOnClickListener(view -> sheet.dialog.dismiss());
 
         showSheet(sheet);
+        animateDayProgress(progress, percentView, percent, ne);
+    }
+
+    private void animateDayProgress(LinearProgressIndicator progress,
+                                    TextView percentView, int targetPercent,
+                                    boolean nepaliDigits) {
+        progress.postOnAnimation(() -> {
+            ValueAnimator animator = ValueAnimator.ofInt(0, targetPercent * 10);
+            animator.setDuration(900L);
+            animator.setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
+            animator.addUpdateListener(animation -> {
+                int value = (int) animation.getAnimatedValue();
+                progress.setProgressCompat(value, false);
+                int shown = Math.round(value / 10f);
+                percentView.setText(nepaliDigits
+                    ? CalendarLogic.number(shown, true) + "%"
+                    : shown + "%");
+            });
+            animator.start();
+        });
     }
 
     private void bindSpecialDay(View content, int month, int day,
