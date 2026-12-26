@@ -1198,15 +1198,6 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         addUpcoming(items, today.year + 1, CalendarLogic.NEW_YEAR_MONTH,
             CalendarLogic.NEW_YEAR_DAY, getString(R.string.special_new_year), ne);
 
-        int birthdayYear = today.year;
-        if (today.month > CalendarLogic.BIRTHDAY_MONTH
-            || (today.month == CalendarLogic.BIRTHDAY_MONTH
-                && today.day >= CalendarLogic.BIRTHDAY_DAY)) {
-            birthdayYear++;
-        }
-        addUpcoming(items, birthdayYear, CalendarLogic.BIRTHDAY_MONTH,
-            CalendarLogic.BIRTHDAY_DAY, getString(R.string.special_birthday), ne);
-
         LocalDate adNewYear = LocalDate.of(LocalDate.now().getYear() + 1, 1, 1);
         NepaliDate adNewYearBs = CalendarLogic.adToBs(adNewYear);
         if (adNewYearBs != null) {
