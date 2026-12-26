@@ -97,6 +97,48 @@ final class UpdateInstaller {
         return manager.enqueue(request);
     }
 
+    static final class Progress {
+        final int status;
+        final long downloaded;
+        final long total;
+
+        Progress(int status, long downloaded, long total) {
+            this.status = status;
+            this.downloaded = downloaded;
+            this.total = total;
+        }
+    }
+
+    static Progress progress(Context context, long downloadId) {
+        DownloadManager manager = (DownloadManager) context.getSystemService(
+            Context.DOWNLOAD_SERVICE
+        );
+        if (manager == null) {
+            return new Progress(-1, 0, -1);
+        }
+        try (Cursor cursor = manager.query(
+            new DownloadManager.Query().setFilterById(downloadId))) {
+            if (cursor == null || !cursor.moveToFirst()) {
+                return new Progress(-1, 0, -1);
+            }
+            int statusIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS);
+            int downloadedIndex = cursor.getColumnIndex(
+                DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR
+            );
+            int totalIndex = cursor.getColumnIndex(
+                DownloadManager.COLUMN_TOTAL_SIZE_BYTES
+            );
+            int status = statusIndex >= 0 ? cursor.getInt(statusIndex) : -1;
+            long downloaded = downloadedIndex >= 0
+                ? Math.max(0L, cursor.getLong(downloadedIndex))
+                : 0L;
+            long total = totalIndex >= 0 ? cursor.getLong(totalIndex) : -1L;
+            return new Progress(status, downloaded, total);
+        } catch (RuntimeException exception) {
+            return new Progress(-1, 0, -1);
+        }
+    }
+
     static int status(Context context, long downloadId) {
         DownloadManager manager = (DownloadManager) context.getSystemService(
             Context.DOWNLOAD_SERVICE

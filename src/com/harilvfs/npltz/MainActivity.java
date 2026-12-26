@@ -18,6 +18,8 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Process;
 import android.provider.Settings;
 import android.text.Editable;
@@ -203,6 +205,36 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private UpdateChecker.Release pendingInstallPermission;
     private boolean awaitingInstallPermission;
     private boolean updateReceiverRegistered;
+    private LinearProgressIndicator updateProgress;
+    private final Handler updateProgressHandler = new Handler(Looper.getMainLooper());
+    private boolean updateProgressPolling;
+    private final Runnable updateProgressTicker = new Runnable() {
+        @Override
+        public void run() {
+            if (!updateProgressPolling) {
+                return;
+            }
+            long id = updatePrefs().getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD);
+            if (id <= 0) {
+                updateProgressPolling = false;
+                setUpdateProgressVisible(false);
+                refreshUpdateSubtitle();
+                return;
+            }
+            UpdateInstaller.Progress progress = UpdateInstaller.progress(
+                MainActivity.this,
+                id
+            );
+            if (isDownloadActive(progress.status)) {
+                applyDownloadProgress(progress);
+                updateProgressHandler.postDelayed(this, 500L);
+            } else {
+                updateProgressPolling = false;
+                setUpdateProgressVisible(false);
+                handleDownloadResult(id, progress.status);
+            }
+        }
+    };
     private final BroadcastReceiver updateDownloadReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -350,6 +382,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         subtitleReminder = settingsOverlay.findViewById(R.id.subtitle_reminder);
         subtitleAutostart = settingsOverlay.findViewById(R.id.subtitle_autostart);
         subtitleUpdate = settingsOverlay.findViewById(R.id.subtitle_update);
+        updateProgress = settingsOverlay.findViewById(R.id.update_progress);
         autostartHeader = settingsOverlay.findViewById(R.id.autostart_header);
         autostartCard = settingsOverlay.findViewById(R.id.autostart_card);
         settingsFooter = settingsOverlay.findViewById(R.id.settings_footer);
@@ -595,6 +628,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         super.onResume();
         refreshAutostartRow();
         syncUpdateState();
+        startUpdateProgressPolling();
         if (clockView != null) {
             clockView.start();
         }
@@ -622,6 +656,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     @Override
     protected void onPause() {
         super.onPause();
+        stopUpdateProgressPolling();
         if (clockView != null) {
             clockView.stop();
         }
@@ -2805,23 +2840,96 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         return tag;
     }
 
+    private static boolean isDownloadActive(int status) {
+        return status == DownloadManager.STATUS_RUNNING
+            || status == DownloadManager.STATUS_PENDING
+            || status == DownloadManager.STATUS_PAUSED;
+    }
+
+    private void applyDownloadProgress(UpdateInstaller.Progress progress) {
+        if (updateProgress != null) {
+            updateProgress.setVisibility(View.VISIBLE);
+        }
+        boolean showText = !checkingUpdate && updateSubtitle == null;
+        if (progress.total > 0) {
+            int percent = (int) Math.max(0L, Math.min(100L,
+                Math.round(progress.downloaded * 100.0 / progress.total)
+            ));
+            if (updateProgress != null) {
+                updateProgress.setIndeterminate(false);
+                updateProgress.setProgressCompat(percent, true);
+            }
+            if (showText && subtitleUpdate != null) {
+                subtitleUpdate.setText(getString(
+                    R.string.update_downloading_percent,
+                    percent
+                ));
+            }
+        } else {
+            if (updateProgress != null) {
+                updateProgress.setIndeterminate(true);
+            }
+            if (showText && subtitleUpdate != null) {
+                subtitleUpdate.setText(R.string.update_downloading_subtitle);
+            }
+        }
+    }
+
+    private void setUpdateProgressVisible(boolean visible) {
+        if (updateProgress == null) {
+            return;
+        }
+        updateProgress.setVisibility(visible ? View.VISIBLE : View.GONE);
+        if (!visible) {
+            updateProgress.setIndeterminate(false);
+        }
+    }
+
+    private void startUpdateProgressPolling() {
+        if (updatePrefs().getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD) <= 0) {
+            setUpdateProgressVisible(false);
+            return;
+        }
+        if (updateProgressPolling) {
+            return;
+        }
+        updateProgressPolling = true;
+        updateProgressHandler.removeCallbacks(updateProgressTicker);
+        updateProgressHandler.post(updateProgressTicker);
+    }
+
+    private void stopUpdateProgressPolling() {
+        updateProgressPolling = false;
+        updateProgressHandler.removeCallbacks(updateProgressTicker);
+    }
+
     private void refreshUpdateSubtitle() {
         if (subtitleUpdate == null) {
             return;
         }
         if (checkingUpdate) {
             subtitleUpdate.setText(R.string.update_checking);
+            setUpdateProgressVisible(false);
             return;
         }
         if (updateSubtitle != null) {
             subtitleUpdate.setText(updateSubtitle);
+            setUpdateProgressVisible(false);
             return;
         }
         SharedPreferences prefs = updatePrefs();
-        if (prefs.getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD) > 0) {
-            subtitleUpdate.setText(R.string.update_downloading_subtitle);
+        long id = prefs.getLong(KEY_DOWNLOAD_ID, NO_DOWNLOAD);
+        if (id > 0) {
+            UpdateInstaller.Progress progress = UpdateInstaller.progress(this, id);
+            if (isDownloadActive(progress.status)) {
+                applyDownloadProgress(progress);
+            } else {
+                setUpdateProgressVisible(false);
+                subtitleUpdate.setText(R.string.update_downloading_subtitle);
+            }
             return;
         }
+        setUpdateProgressVisible(false);
         if (downloadedTag() != null) {
             subtitleUpdate.setText(R.string.update_ready_subtitle);
             return;
@@ -2854,6 +2962,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             }
         }
         refreshUpdateSubtitle();
+        startUpdateProgressPolling();
     }
 
     private void checkForUpdates() {
@@ -2963,6 +3072,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 || status == DownloadManager.STATUS_PAUSED) {
                 Toast.makeText(this, R.string.update_downloading, Toast.LENGTH_SHORT).show();
                 refreshUpdateSubtitle();
+                startUpdateProgressPolling();
                 return;
             }
         }
@@ -2981,6 +3091,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             UpdateInstaller.cleanupOtherUpdates(this, release.tag);
             updateSubtitle = null;
             refreshUpdateSubtitle();
+            startUpdateProgressPolling();
             Toast.makeText(this, R.string.update_downloading, Toast.LENGTH_SHORT).show();
         } catch (RuntimeException exception) {
             Toast.makeText(
@@ -2997,6 +3108,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (id != pendingId) {
             return;
         }
+        stopUpdateProgressPolling();
+        setUpdateProgressVisible(false);
         String tag = prefs.getString(KEY_DOWNLOAD_TAG, null);
         if (status == DownloadManager.STATUS_SUCCESSFUL) {
             SharedPreferences.Editor editor = prefs.edit()

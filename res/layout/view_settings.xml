@@ -621,6 +621,18 @@
                                     android:layout_height="wrap_content"
                                     android:textAppearance="@style/TextAppearance.Npltz.Meta"
                                     tools:text="Version 1.6.0" />
+
+                                <com.google.android.material.progressindicator.LinearProgressIndicator
+                                    android:id="@+id/update_progress"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:max="100"
+                                    android:visibility="gone"
+                                    app:trackCornerRadius="2dp"
+                                    app:trackThickness="4dp"
+                                    tools:progress="42"
+                                    tools:visibility="visible" />
                             </LinearLayout>
 
                             <ImageView

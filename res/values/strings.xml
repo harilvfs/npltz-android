@@ -57,6 +57,7 @@
     <string name="update_up_to_date_subtitle">Up to date \u00b7 %1$s</string>
     <string name="update_available_subtitle">Update available \u00b7 %1$s</string>
     <string name="update_downloading_subtitle">Downloading update...</string>
+    <string name="update_downloading_percent">Downloading update... %1$d%%</string>
     <string name="update_ready_subtitle">Ready to install</string>
     <string name="update_available_title">Update available</string>
     <string name="update_available_message">Npltz %1$s is available. You have %2$s.</string>

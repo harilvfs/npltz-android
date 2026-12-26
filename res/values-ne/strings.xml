@@ -56,6 +56,7 @@
     <string name="update_up_to_date_subtitle">अद्यावधिक छ \u00b7 %1$s</string>
     <string name="update_available_subtitle">अद्यावधिक उपलब्ध छ \u00b7 %1$s</string>
     <string name="update_downloading_subtitle">अद्यावधिक डाउनलोड हुँदैछ...</string>
+    <string name="update_downloading_percent">अद्यावधिक डाउनलोड हुँदैछ... %1$d%%</string>
     <string name="update_ready_subtitle">स्थापना गर्न तयार</string>
     <string name="update_available_title">अद्यावधिक उपलब्ध छ</string>
     <string name="update_available_message">Npltz %1$s उपलब्ध छ। तपाईंसँग %2$s छ।</string>
