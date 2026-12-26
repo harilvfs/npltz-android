@@ -1,6 +1,8 @@
 // main screen, sheets, settings and app wiring.
 package com.harilvfs.npltz;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.Manifest;
 import android.app.AppOpsManager;
@@ -32,11 +34,6 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
-import android.transition.ChangeBounds;
-import android.transition.Fade;
-import android.transition.Slide;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -1581,18 +1578,15 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                         eventDay
                     );
                     eventCount.setText(dayEventCountLabel(left.size(), ne));
-                    TransitionManager.beginDelayedTransition(
-                        (ViewGroup) sheet.content,
-                        deleteTransition(row)
-                    );
-                    events.removeView(row);
-                    if (left.isEmpty()) {
-                        emptyText.setText(ne
-                            ? "त्यो दिनको लागि घटना वा टिप्पणी थप्न + थिच्नुहोस्।"
-                            : "Tap + to add an event or a note for this date.");
-                        events.setVisibility(View.GONE);
-                        empty.setVisibility(View.VISIBLE);
-                    }
+                    removeEventRow(events, row, () -> {
+                        if (left.isEmpty()) {
+                            emptyText.setText(ne
+                                ? "त्यो दिनको लागि घटना वा टिप्पणी थप्न + थिच्नुहोस्।"
+                                : "Tap + to add an event or a note for this date.");
+                            events.setVisibility(View.GONE);
+                            empty.setVisibility(View.VISIBLE);
+                        }
+                    });
                 });
 
                 events.addView(row);
@@ -1738,21 +1732,58 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             .setPositiveButton(ne ? "ठीक छ" : "OK", null));
     }
 
-    private TransitionSet deleteTransition(View row) {
-        Fade fade = new Fade(Fade.OUT);
-        fade.setDuration(320);
-        Slide slide = new Slide(Gravity.END);
-        slide.addTarget(row);
-        slide.setDuration(440);
-        ChangeBounds bounds = new ChangeBounds();
-        bounds.setDuration(440);
-        TransitionSet set = new TransitionSet()
-            .addTransition(fade)
-            .addTransition(slide)
-            .addTransition(bounds)
-            .setOrdering(TransitionSet.ORDERING_TOGETHER);
-        set.setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
-        return set;
+    private void removeEventRow(LinearLayout container, View row, Runnable afterRemoved) {
+        if (row.getParent() != container) {
+            return;
+        }
+        View delete = row.findViewById(R.id.item_event_delete);
+        if (delete != null) {
+            delete.setEnabled(false);
+        }
+        row.setEnabled(false);
+        row.setClickable(false);
+        row.animate()
+            .alpha(0f)
+            .setDuration(160L)
+            .setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f))
+            .withEndAction(() -> collapseEventRow(container, row, afterRemoved))
+            .start();
+    }
+
+    private void collapseEventRow(LinearLayout container, View row, Runnable afterRemoved) {
+        ViewGroup.LayoutParams current = row.getLayoutParams();
+        if (!(current instanceof LinearLayout.LayoutParams) || row.getHeight() <= 0) {
+            finishEventRowRemoval(container, row, afterRemoved);
+            return;
+        }
+        LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) current;
+        int startHeight = row.getHeight();
+        int startTop = params.topMargin;
+        int startBottom = params.bottomMargin;
+        ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+        animator.setDuration(220L);
+        animator.setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
+        animator.addUpdateListener(animation -> {
+            float remain = 1f - (float) animation.getAnimatedValue();
+            params.height = Math.round(startHeight * remain);
+            params.topMargin = Math.round(startTop * remain);
+            params.bottomMargin = Math.round(startBottom * remain);
+            row.setLayoutParams(params);
+        });
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                finishEventRowRemoval(container, row, afterRemoved);
+            }
+        });
+        animator.start();
+    }
+
+    private void finishEventRowRemoval(LinearLayout container, View row, Runnable afterRemoved) {
+        container.removeView(row);
+        if (afterRemoved != null) {
+            afterRemoved.run();
+        }
     }
 
     private String dayEventCountLabel(int count, boolean ne) {
@@ -2197,12 +2228,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                     ne ? "घटना मेटियो" : "Event deleted",
                     Toast.LENGTH_SHORT
                 ).show();
-                TransitionManager.beginDelayedTransition(
-                    list,
-                    deleteTransition(row)
-                );
-                list.removeView(row);
-                list.postDelayed(() -> bindEventsSheet(sheet), 480);
+                removeEventRow(list, row, () -> bindEventsSheet(sheet));
             });
 
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
