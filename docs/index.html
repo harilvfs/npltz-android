@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/harilvfs/npltz-android/main/docs/icon.png">
   <link rel="preload" href="assets/fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/inter-medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
   <script>
     // Older browsers do not support gap in flex layouts.
     try {
@@ -426,6 +426,7 @@
         <ul class="notes">
           <li data-i18n="note_android">Minimum Android 5.0 (API 21); targets and compiles against API 35. The app uses Material Components 1.13 and Java API desugaring for java.time on older Android versions.</li>
           <li data-i18n="note_storage">Events, notes and settings are stored on the device. On Android 10+, Npltz also auto-saves a backup in Downloads/Npltz so you can restore them in Settings after an uninstall or on another phone. Clearing app data removes the live app data.</li>
+          <li data-i18n="note_updates">After installing, Npltz checks for a new version and installs updates directly from Settings, Check for updates. The APK it installs is signed with the same release key, so updates keep your events and settings.</li>
           <li data-i18n="note_perms">Android 12 and newer may ask for notification and exact alarm permission for reminders.</li>
           <li data-i18n="note_widgets">Widgets refresh at midnight (the greeting widget every hour) and after settings change. Some launchers need a resize or re-add after an app update.</li>
           <li data-i18n="note_battery">On phones with aggressive battery managers (MIUI, HyperOS, ColorOS, OxygenOS, Vivo, Realme, Samsung and others), enable Autostart for Npltz, usually under Settings, Apps or Permissions. Without it, the system blocks widget updates and reminder alarms in the background, so widgets and reminders may not resume after a reboot until you open the app.</li>
@@ -547,9 +548,16 @@
           <h2 data-i18n="dl_h2">Get Npltz</h2>
           <p data-i18n="dl_p">
             For Android 5.0 and up. Download the signed APK from GitHub Releases
-            and verify it with the SHA-256 checksum.
+            and verify it with the SHA-256 checksum. After installing, update
+            directly from Settings, Check for updates.
           </p>
         </div>
+        <figure class="download-qr">
+          <a href="https://github.com/harilvfs/npltz-android/releases/latest/download/npltz-android.apk" aria-label="Download the latest Npltz APK">
+            <img src="assets/qr-apk.svg" width="112" height="112" alt="QR code to download the latest Npltz APK">
+          </a>
+          <figcaption data-i18n="qr_caption">Scan to download</figcaption>
+        </figure>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/harilvfs/npltz-android/releases/latest/download/npltz-android.apk">
@@ -662,6 +670,6 @@
   <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
 </button>
 
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>

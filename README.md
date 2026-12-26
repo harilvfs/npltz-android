@@ -34,6 +34,17 @@ Get the latest signed APK from the
 open it on your phone. You may need to allow installs from your browser or file
 manager.
 
+<p align="center">
+  <a href="https://github.com/harilvfs/npltz-android/releases/latest/download/npltz-android.apk">
+    <img src="docs/assets/qr-scan.gif" width="230" alt="Animated phone scanning a QR code to download the latest Npltz APK">
+  </a>
+</p>
+<p align="center"><sub>Scan with your phone to download the latest APK.</sub></p>
+
+After installing, Npltz updates itself in place: open **Settings → Check for
+updates**, and it downloads the new signed APK and opens the installer directly.
+Release APKs use the same signing key, so updates keep your events and settings.
+
 <p>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.harilvfs.npltz%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fharilvfs%252Fnpltz-android%2522%252C%2522author%2522%253A%2522harilvfs%2522%252C%2522name%2522%253A%2522Npltz%2522%257D"><img src="docs/assets/badge_obtainium.png" alt="Get it on Obtainium" height="56"></a>
 <a href="https://zapstore.dev/apps/com.harilvfs.npltz"><img src="docs/assets/badge_zapstore.png" alt="Get it on Zapstore" height="56"></a>
