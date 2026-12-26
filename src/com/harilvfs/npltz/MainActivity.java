@@ -463,6 +463,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void refreshHome() {
+        refreshAll();
+    }
+
+    private void refreshAll() {
         resetToToday();
         refreshEventCalendar();
         refreshChrome();
@@ -489,8 +493,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void refreshSettings() {
-        resetToToday();
-        refreshEventCalendar();
+        refreshAll();
+        if (switchClock24h != null) {
+            switchClock24h.setChecked(prefs.isClock24Hour());
+        }
+        if (switchGreeting != null) {
+            switchGreeting.setChecked(prefs.isGreetingEnabled());
+        }
     }
 
     private void refreshAbout() {
