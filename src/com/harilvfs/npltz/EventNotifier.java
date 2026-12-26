@@ -130,6 +130,12 @@ public final class EventNotifier {
         }
     }
 
+    public static void cancelAll(Context context) {
+        for (EventStore.Event event : EventStore.all(context)) {
+            cancel(context, event);
+        }
+    }
+
     public static void rescheduleAll(Context context) {
         ensureChannel(context);
         long now = System.currentTimeMillis();

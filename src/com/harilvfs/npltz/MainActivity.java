@@ -52,6 +52,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
@@ -77,6 +79,8 @@ import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 
 import java.lang.reflect.Method;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
@@ -233,6 +237,24 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             }
         }
     };
+    private final ActivityResultLauncher<String> backupLauncher =
+        registerForActivityResult(
+            new ActivityResultContracts.CreateDocument("application/json"),
+            uri -> {
+                if (uri != null) {
+                    writeBackup(uri);
+                }
+            }
+        );
+    private final ActivityResultLauncher<String[]> restoreLauncher =
+        registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(),
+            uri -> {
+                if (uri != null) {
+                    readBackupForRestore(uri);
+                }
+            }
+        );
     private final BroadcastReceiver updateDownloadReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -282,10 +304,12 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         applyInsets();
         restoreState(savedInstanceState);
 
+        // mirror the current state so existing installs get an auto-backup too.
         NotificationScheduler.createChannel(this);
         NotificationScheduler.scheduleSpecialDays(this);
         EventNotifier.ensureChannel(this);
         EventNotifier.rescheduleAll(this);
+        BackupManager.scheduleAutoBackup(this);
         handleEventIntent(getIntent());
     }
 
@@ -381,6 +405,12 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         subtitleAutostart = settingsOverlay.findViewById(R.id.subtitle_autostart);
         subtitleUpdate = settingsOverlay.findViewById(R.id.subtitle_update);
         updateProgress = settingsOverlay.findViewById(R.id.update_progress);
+        TextView subtitleBackup = settingsOverlay.findViewById(R.id.subtitle_backup);
+        if (subtitleBackup != null) {
+            subtitleBackup.setText(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                ? R.string.backup_data_subtitle_auto
+                : R.string.backup_data_subtitle);
+        }
         autostartHeader = settingsOverlay.findViewById(R.id.autostart_header);
         autostartCard = settingsOverlay.findViewById(R.id.autostart_card);
         settingsFooter = settingsOverlay.findViewById(R.id.settings_footer);
@@ -559,6 +589,8 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         settingsRow(R.id.row_language, this::openLanguageSheet);
         settingsRow(R.id.row_name, this::openNameDialog);
         settingsRow(R.id.row_events, this::openEventsSheet);
+        settingsRow(R.id.row_backup, this::startBackup);
+        settingsRow(R.id.row_restore, this::startRestore);
         settingsRow(R.id.row_reminder, this::openReminderDialog);
         settingsRow(R.id.row_autostart, this::openAutostartSettings);
         settingsRow(R.id.row_update, this::checkForUpdates);
@@ -2856,6 +2888,85 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     // --------------------------------------------------------------- updates
+
+    private void startBackup() {
+        backupLauncher.launch(BackupManager.suggestedFileName());
+    }
+
+    private void writeBackup(Uri uri) {
+        try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+            if (out == null) {
+                throw new java.io.IOException("No output stream");
+            }
+            BackupManager.write(this, out);
+            Toast.makeText(this, R.string.backup_saved, Toast.LENGTH_SHORT).show();
+        } catch (Exception exception) {
+            Toast.makeText(this, R.string.backup_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void startRestore() {
+        restoreLauncher.launch(new String[]{"*/*"});
+    }
+
+    private void readBackupForRestore(Uri uri) {
+        final BackupManager.Backup backup;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                throw new java.io.IOException("No input stream");
+            }
+            backup = BackupManager.read(in);
+        } catch (Exception exception) {
+            Toast.makeText(this, R.string.restore_invalid, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String message = getString(
+            R.string.restore_confirm_message,
+            CalendarLogic.number(backup.eventCount, nepali),
+            CalendarLogic.number(backup.settingCount, nepali)
+        );
+        showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.restore_confirm_title)
+            .setMessage(message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                R.string.restore_confirm_action,
+                (dialog, which) -> applyRestoredBackup(backup)
+            ));
+    }
+
+    private void applyRestoredBackup(BackupManager.Backup backup) {
+        EventNotifier.cancelAll(this);
+        try {
+            BackupManager.apply(this, backup);
+        } catch (Exception exception) {
+            EventNotifier.rescheduleAll(this);
+            Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (prefs.isNotifyEnabled()) {
+            NotificationScheduler.scheduleDaily(
+                this,
+                prefs.getNotifyHour(),
+                prefs.getNotifyMinute()
+            );
+        } else {
+            NotificationScheduler.cancel(this);
+        }
+        if (prefs.isPersistentNotifyEnabled()) {
+            NotificationScheduler.showPersistent(this);
+            NotificationScheduler.schedulePersistentRefresh(this);
+        } else {
+            NotificationScheduler.cancelPersistent(this);
+        }
+        NotificationScheduler.scheduleSpecialDays(this);
+        NotificationScheduler.refresh(this);
+        EventNotifier.rescheduleAll(this);
+        WidgetSupport.refreshAll(this);
+        GreetingWidgetSupport.refreshAll(this);
+        Toast.makeText(this, R.string.restore_done, Toast.LENGTH_SHORT).show();
+        recreate();
+    }
 
     private SharedPreferences updatePrefs() {
         return getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE);

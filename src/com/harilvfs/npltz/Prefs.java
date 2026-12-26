@@ -23,9 +23,17 @@ public final class Prefs {
     private static final String KEY_GREETING_ENABLED = "greeting_enabled";
 
     private final SharedPreferences prefs;
+    private final Context appContext;
 
     public Prefs(Context context) {
+        Context app = context.getApplicationContext();
+        appContext = app != null ? app : context;
         prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+    }
+
+    private void apply(SharedPreferences.Editor editor) {
+        editor.apply();
+        BackupManager.scheduleAutoBackup(appContext);
     }
 
     public String getTheme() {
@@ -33,7 +41,7 @@ public final class Prefs {
     }
 
     public void setTheme(String key) {
-        prefs.edit().putString(KEY_THEME, key).apply();
+        apply(prefs.edit().putString(KEY_THEME, key));
     }
 
     public String getScript() {
@@ -45,7 +53,7 @@ public final class Prefs {
     }
 
     public void setScript(String script) {
-        prefs.edit().putString(KEY_SCRIPT, "ne".equals(script) ? "ne" : "en").apply();
+        apply(prefs.edit().putString(KEY_SCRIPT, "ne".equals(script) ? "ne" : "en"));
     }
 
     public float getTextScale() {
@@ -55,7 +63,7 @@ public final class Prefs {
 
     public void setTextScale(float scale) {
         float clamped = Math.max(MIN_TEXT_SCALE, Math.min(MAX_TEXT_SCALE, scale));
-        prefs.edit().putFloat(KEY_TEXT_SCALE, clamped).apply();
+        apply(prefs.edit().putFloat(KEY_TEXT_SCALE, clamped));
     }
 
     public boolean isClock24Hour() {
@@ -63,7 +71,7 @@ public final class Prefs {
     }
 
     public void setClock24Hour(boolean enabled) {
-        prefs.edit().putBoolean(KEY_CLOCK_24H, enabled).apply();
+        apply(prefs.edit().putBoolean(KEY_CLOCK_24H, enabled));
     }
 
     public boolean isNotifyEnabled() {
@@ -71,7 +79,7 @@ public final class Prefs {
     }
 
     public void setNotifyEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_NOTIFY_ENABLED, enabled).apply();
+        apply(prefs.edit().putBoolean(KEY_NOTIFY_ENABLED, enabled));
     }
 
     public int getNotifyHour() {
@@ -83,10 +91,9 @@ public final class Prefs {
     }
 
     public void setNotifyTime(int hour, int minute) {
-        prefs.edit()
+        apply(prefs.edit()
             .putInt(KEY_NOTIFY_HOUR, Math.max(0, Math.min(23, hour)))
-            .putInt(KEY_NOTIFY_MINUTE, Math.max(0, Math.min(59, minute)))
-            .apply();
+            .putInt(KEY_NOTIFY_MINUTE, Math.max(0, Math.min(59, minute))));
     }
 
     public boolean isPersistentNotifyEnabled() {
@@ -94,7 +101,7 @@ public final class Prefs {
     }
 
     public void setPersistentNotifyEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_PERSISTENT_NOTIFY, enabled).apply();
+        apply(prefs.edit().putBoolean(KEY_PERSISTENT_NOTIFY, enabled));
     }
 
     public String getSavedGreetingName() {
@@ -107,9 +114,9 @@ public final class Prefs {
             clean = clean.substring(0, 40).trim();
         }
         if (clean.isEmpty()) {
-            prefs.edit().remove(KEY_GREETING_NAME).apply();
+            apply(prefs.edit().remove(KEY_GREETING_NAME));
         } else {
-            prefs.edit().putString(KEY_GREETING_NAME, clean).apply();
+            apply(prefs.edit().putString(KEY_GREETING_NAME, clean));
         }
     }
 
@@ -157,6 +164,6 @@ public final class Prefs {
     }
 
     public void setGreetingEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_GREETING_ENABLED, enabled).apply();
+        apply(prefs.edit().putBoolean(KEY_GREETING_ENABLED, enabled));
     }
 }

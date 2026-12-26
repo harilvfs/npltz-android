@@ -260,6 +260,7 @@ public final class EventStore {
         SharedPreferences prefs =
             context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_EVENTS, array.toString()).apply();
+        BackupManager.scheduleAutoBackup(context);
     }
 
     private static String clean(String value, int limit) {
