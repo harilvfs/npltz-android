@@ -12,14 +12,14 @@ RepoType: git
 Repo: https://github.com/harilvfs/npltz-android
 
 Builds:
-  - versionName: 1.7.0
-    versionCode: 9
-    commit: 70b24d81decdfa8bba93642d087b6166c035bca2
+  - versionName: 3.0.0
+    versionCode: 11
+    commit: a7094cce43e6ebd420fbc46aa0ce7a3899d36e12
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.7.0
-CurrentVersionCode: 9
+CurrentVersion: 3.0.0
+CurrentVersionCode: 11
 
