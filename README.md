@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/icon.png" alt="Npltz for Android app icon" width="120">
+  <img src="docs/icon.png?v=2" alt="Npltz for Android app icon" width="120">
 </p>
 
 <p align="center">
-  <a href="https://github.com/harilvfs/npltz-android"><img src="https://img.shields.io/badge/Built%20with-Java%20%2B%20Material%203-7E4FDB?style=flat&labelColor=2B1757&logo=android&logoColor=white" alt="Built with Java and Material 3"></a>
-  <a href="https://github.com/harilvfs/npltz-android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/harilvfs/npltz-android/ci.yml?branch=main&style=flat&label=CI&color=9B7FD4&labelColor=2B1757&logo=githubactions&logoColor=white" alt="CI status"></a>
-  <a href="https://github.com/harilvfs/npltz-android/blob/main/LICENSE"><img src="https://img.shields.io/github/license/harilvfs/npltz-android?style=flat&color=F5B454&labelColor=2B1757&logo=gnu&logoColor=white" alt="GPL-3.0 license"></a>
-  <a href="https://github.com/harilvfs/npltz-android/releases/latest"><img src="https://img.shields.io/github/v/release/harilvfs/npltz-android?style=flat&label=latest%20release&color=E5405E&labelColor=2B1757&logo=github&logoColor=white" alt="Latest release"></a>
+  <a href="https://github.com/harilvfs/npltz-android"><img src="https://img.shields.io/badge/Built%20with-Java%20%2B%20Material%203-CBA6F7?style=flat&labelColor=1E1E2E&logo=android&logoColor=CDD6F4" alt="Built with Java and Material 3"></a>
+  <a href="https://github.com/harilvfs/npltz-android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/harilvfs/npltz-android/ci.yml?branch=main&style=flat&label=CI&color=A6E3A1&labelColor=1E1E2E&logo=githubactions&logoColor=CDD6F4" alt="CI status"></a>
+  <a href="https://github.com/harilvfs/npltz-android/blob/main/LICENSE"><img src="https://img.shields.io/github/license/harilvfs/npltz-android?style=flat&color=F9E2AF&labelColor=1E1E2E&logo=gnu&logoColor=CDD6F4" alt="GPL-3.0 license"></a>
+  <a href="https://github.com/harilvfs/npltz-android/releases/latest"><img src="https://img.shields.io/github/v/release/harilvfs/npltz-android?style=flat&label=latest%20release&color=F38BA8&labelColor=1E1E2E&logo=github&logoColor=CDD6F4" alt="Latest release"></a>
 </p>
 
 # npltz for Android
@@ -48,7 +48,7 @@ Release APKs use the same signing key, so updates keep your events and settings.
 - Bikram Sambat month and year views, with the matching AD date under each day.
 - Events, notes and reminders, plus search by BS year, month or full date.
 - Daily date notifications and date, month and greeting widgets.
-- Nine Material 3 themes, four text sizes and English/Nepali scripts.
+- Nine Material 3 themes, four app icon styles, four text sizes and English/Nepali scripts.
 - Offline calendar data for 1975–2100 BS, with no ads or tracking.
 
 Controls, device notes, screenshots and every other feature are on the

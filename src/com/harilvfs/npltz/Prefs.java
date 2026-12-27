@@ -26,6 +26,7 @@ public final class Prefs {
     private static final String KEY_BACKUP_HOUR = "backup_hour";
     private static final String KEY_BACKUP_MINUTE = "backup_minute";
     private static final String KEY_INTRO_SEEN = "intro_seen";
+    private static final String KEY_APP_ICON = "app_icon";
     private static final int DEFAULT_BACKUP_HOUR = 2;
 
     private final SharedPreferences prefs;
@@ -208,5 +209,13 @@ public final class Prefs {
 
     public void setIntroSeen(boolean seen) {
         apply(prefs.edit().putBoolean(KEY_INTRO_SEEN, seen));
+    }
+
+    public String getAppIcon() {
+        return prefs.getString(KEY_APP_ICON, AppIcon.MOCHA.key);
+    }
+
+    public void setAppIcon(String key) {
+        apply(prefs.edit().putString(KEY_APP_ICON, AppIcon.byKey(key).key));
     }
 }

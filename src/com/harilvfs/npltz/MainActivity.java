@@ -96,7 +96,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TimeZone;
 
-public final class MainActivity extends AppCompatActivity implements CalendarView.Host {
+public class MainActivity extends AppCompatActivity implements CalendarView.Host {
     private static final int REQUEST_NOTIFICATIONS = 2081;
     private static final String TUI_REPO_URL = "https://github.com/harilvfs/npltz";
     private static final String ANDROID_REPO_URL = "https://github.com/harilvfs/npltz-android";
@@ -185,6 +185,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private androidx.core.widget.NestedScrollView settingsScroll;
     private LinearLayout settingsList;
     private TextView subtitleTheme;
+    private TextView subtitleIcon;
     private TextView subtitleTextSize;
     private TextView subtitleLanguage;
     private TextView subtitleName;
@@ -347,10 +348,12 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     protected void onCreate(Bundle savedInstanceState) {
         prefs = new Prefs(this);
         theme = Theme.byKey(prefs.getTheme());
+        AppIcon selectedIcon = AppIcon.byKey(prefs.getAppIcon());
         setTheme(theme.light ? R.style.AppTheme_Light : R.style.AppTheme);
         getTheme().applyStyle(theme.styleRes, true);
         getTheme().applyStyle(R.style.ThemeOverlay_Npltz_Typography, true);
         super.onCreate(savedInstanceState);
+        AppIcon.apply(this, selectedIcon);
 
         Ui.initFonts(this);
         nepali = prefs.isNepali();
@@ -465,6 +468,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         settingsScroll = settingsOverlay.findViewById(R.id.settings_scroll);
         settingsList = settingsOverlay.findViewById(R.id.settings_list);
         subtitleTheme = settingsOverlay.findViewById(R.id.subtitle_theme);
+        subtitleIcon = settingsOverlay.findViewById(R.id.subtitle_icon);
         subtitleTextSize = settingsOverlay.findViewById(R.id.subtitle_text_size);
         subtitleLanguage = settingsOverlay.findViewById(R.id.subtitle_language);
         subtitleName = settingsOverlay.findViewById(R.id.subtitle_name);
@@ -684,6 +688,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
     private void bindSettingsRows() {
         settingsRow(R.id.row_theme, this::openThemeSheet);
+        settingsRow(R.id.row_icon, this::openIconSheet);
         settingsRow(R.id.row_text_size, this::openTextSizeSheet);
         settingsRow(R.id.row_language, this::openLanguageSheet);
         settingsRow(R.id.row_name, this::openNameDialog);
@@ -1413,6 +1418,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private void refreshSummaries() {
         if (subtitleTheme != null) {
             subtitleTheme.setText(theme.displayName);
+        }
+        if (subtitleIcon != null) {
+            subtitleIcon.setText(getString(AppIcon.byKey(prefs.getAppIcon()).nameRes));
         }
         if (subtitleTextSize != null) {
             subtitleTextSize.setText(textScaleLabel(prefs.getTextScale()));
@@ -2780,6 +2788,57 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         ViewCompat.setBackgroundTintList(view, ColorStateList.valueOf(color));
     }
 
+    private void openIconSheet() {
+        Sheet sheet = openOptionsSheet(
+            getString(R.string.appearance),
+            getString(R.string.app_icon),
+            getString(R.string.app_icon_subtitle)
+        );
+        LinearLayout list = sheet.content.findViewById(R.id.options_list);
+        LayoutInflater inflater = LayoutInflater.from(this);
+        AppIcon current = AppIcon.byKey(prefs.getAppIcon());
+
+        for (AppIcon option : AppIcon.ALL) {
+            View row = inflater.inflate(R.layout.item_icon_row, list, false);
+            ImageView preview = row.findViewById(R.id.option_icon);
+            preview.setImageResource(option.previewRes);
+            ((TextView) row.findViewById(R.id.option_name)).setText(option.nameRes);
+            ((TextView) row.findViewById(R.id.option_subtitle)).setText(option.subtitleRes);
+            row.findViewById(R.id.option_check).setVisibility(
+                option.key.equals(current.key) ? View.VISIBLE : View.GONE
+            );
+            row.setOnClickListener(view -> {
+                sheet.dialog.dismiss();
+                applyIcon(option);
+            });
+            list.addView(row);
+            Ui.applyTypography(row);
+        }
+
+        showSheet(sheet);
+    }
+
+    private void applyIcon(AppIcon option) {
+        if (option.key.equals(prefs.getAppIcon())) {
+            return;
+        }
+        prefs.setAppIcon(option.key);
+        AppIcon.apply(this, option);
+        Toast.makeText(
+            getApplicationContext(),
+            R.string.app_icon_changed,
+            Toast.LENGTH_SHORT
+        ).show();
+        relaunchForIcon(option);
+    }
+
+    private void relaunchForIcon(AppIcon option) {
+        Intent relaunch = new Intent().setClassName(this, option.component);
+        relaunch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(relaunch);
+        finish();
+    }
+
     private void openTextSizeSheet() {
         Sheet sheet = openOptionsSheet(
             getString(R.string.appearance),
@@ -3322,6 +3381,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     private void applyRestoredBackup(BackupManager.Backup backup) {
+        AppIcon previousIcon = AppIcon.byKey(prefs.getAppIcon());
         EventNotifier.cancelAll(this);
         try {
             BackupManager.apply(this, backup);
@@ -3351,8 +3411,18 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         EventNotifier.rescheduleAll(this);
         WidgetSupport.refreshAll(this);
         GreetingWidgetSupport.refreshAll(this);
-        Toast.makeText(this, R.string.restore_done, Toast.LENGTH_SHORT).show();
-        recreate();
+        AppIcon restoredIcon = AppIcon.byKey(prefs.getAppIcon());
+        AppIcon.apply(this, restoredIcon);
+        Toast.makeText(
+            getApplicationContext(),
+            R.string.restore_done,
+            Toast.LENGTH_SHORT
+        ).show();
+        if (restoredIcon != previousIcon) {
+            relaunchForIcon(restoredIcon);
+        } else {
+            recreate();
+        }
     }
 
     private SharedPreferences updatePrefs() {
@@ -3942,6 +4012,15 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         ensureIntro();
         if (introOverlay == null) {
             return;
+        }
+        int iconRes = AppIcon.byKey(prefs.getAppIcon()).splashRes;
+        ImageView introLogoTop = introOverlay.findViewById(R.id.intro_logo_top);
+        if (introLogoTop != null) {
+            introLogoTop.setImageResource(iconRes);
+        }
+        ImageView introLogoHero = introOverlay.findViewById(R.id.intro_logo_hero);
+        if (introLogoHero != null) {
+            introLogoHero.setImageResource(iconRes);
         }
         introOverlay.animate().cancel();
         introOpen = true;

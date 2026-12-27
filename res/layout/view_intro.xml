@@ -27,6 +27,7 @@
             android:paddingBottom="6dp">
 
             <ImageView
+                android:id="@+id/intro_logo_top"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:contentDescription="@null"
@@ -183,6 +184,7 @@
                                 </LinearLayout>
 
                                 <ImageView
+                                    android:id="@+id/intro_logo_hero"
                                     android:layout_width="48dp"
                                     android:layout_height="48dp"
                                     android:layout_marginStart="12dp"
