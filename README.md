@@ -34,13 +34,6 @@ Get the latest signed APK from the
 open it on your phone. You may need to allow installs from your browser or file
 manager.
 
-<p align="center">
-  <a href="https://github.com/harilvfs/npltz-android/releases/latest/download/npltz-android.apk">
-    <img src="docs/assets/qr-scan.webp" width="230" alt="Animated phone scanning a QR code to download the latest Npltz APK">
-  </a>
-</p>
-<p align="center"><sub>Scan with your phone to download the latest APK.</sub></p>
-
 After installing, Npltz updates itself in place: open **Settings → Check for
 updates**, and it downloads the new signed APK and opens the installer directly.
 Release APKs use the same signing key, so updates keep your events and settings.
