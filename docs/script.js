@@ -83,6 +83,7 @@
     cap_events: "कार्यक्रम र टिप्पणी",
     cap_widgets: "विजेट",
     cap_notifications: "सूचना",
+    cap_intro: "स्वागत परिचय",
     rail_note: "स्क्रिनसटहरू पूर्वनिर्धारित Catppuccin Mocha थिममा छन्।",
     mockup_credit: "फोन मोकअप boxmock (Pixel 9 Pro) बाट रेन्डर गरिएका हुन्।",
 
