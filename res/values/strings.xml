@@ -139,6 +139,32 @@
     <string name="about_email">Email</string>
     <string name="about_app_text">Npltz is a clean Nepali (Bikram Sambat) calendar for Android, built with Java and Material 3. It shows BS dates with an AD side view, a live greeting and Nepal time, home-screen widgets, daily reminders, a permanent date notification, and reminders for events and special days.\n\nNpltz started as a TUI app for desktop and Termux. This Android app is a native rebuild that shares the same calendar logic and design language, now built around Material 3 components and a Material You color system.\n\nEverything runs offline. The BS calendar data is compiled into the app, so there is no account, no ads, no analytics, and no tracking. The only network use is checking GitHub Releases for updates when you tap Check for updates. You open it, use it, and close it.\n\nBikram Sambat data is included up to 2100 BS. Years through 2090 use the same compiled table as the desktop app; 2091-2100 extend it from published Nepali calendar datasets and are provisional projections.</string>
 
+    <string name="replay_intro">Replay intro</string>
+    <string name="replay_intro_subtitle">Show the welcome pages again</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_lang_en">EN</string>
+    <string name="intro_lang_ne">\u0928\u0947\u092a\u093e\u0932\u0940</string>
+    <string name="intro_back">Back</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_get_started">Get started</string>
+    <string name="intro_page_1_title">Welcome to Npltz</string>
+    <string name="intro_page_1_body">A simple Nepali calendar that respects your privacy. No ads, no accounts, no tracking.</string>
+    <string name="intro_page_2_title">Bikram Sambat calendar</string>
+    <string name="intro_page_2_body">See BS and AD dates together. Switch between month and year view.</string>
+    <string name="intro_page_3_title">Events and reminders</string>
+    <string name="intro_page_3_body">Add events and notes to any date and set reminders for them.</string>
+    <string name="intro_page_4_title">Make it your own</string>
+    <string name="intro_page_4_body">Pick a theme, add widgets, use Nepali or English, and back up your data.</string>
+    <string name="intro_offline">Works offline</string>
+    <string name="intro_demo_event_day">15</string>
+    <string name="intro_demo_event_title">Doctor appointment</string>
+    <string name="intro_demo_event_meta">15 Poush, 9:00 AM</string>
+    <string name="intro_demo_note_day">18</string>
+    <string name="intro_demo_note_title">Buy groceries</string>
+    <string name="intro_demo_note_meta">18 Poush</string>
+    <string name="intro_widgets">Home screen widgets</string>
+    <string name="intro_languages">Nepali and English</string>
+
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>

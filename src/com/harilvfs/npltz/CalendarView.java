@@ -52,6 +52,7 @@ public final class CalendarView extends View {
     private Theme theme;
     private int mode = MODE_MONTH;
     private boolean compact;
+    private boolean interactive = true;
     private int viewYear = CalendarLogic.BS_EPOCH_YEAR;
     private int viewMonth = 1;
     private int selectedDay = -1;
@@ -115,6 +116,12 @@ public final class CalendarView extends View {
     public void setTheme(Theme theme) {
         this.theme = theme;
         invalidate();
+    }
+
+    public void setInteractive(boolean interactive) {
+        this.interactive = interactive;
+        setClickable(interactive);
+        setFocusable(interactive);
     }
 
     public void setCompact(boolean compact) {
@@ -491,6 +498,9 @@ public final class CalendarView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (!interactive) {
+            return false;
+        }
         int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
             downX = event.getX();

@@ -144,6 +144,32 @@ Npltz को सुरुवात डेस्कटप र Termux का ल�
 
 विक्रम संवत् डेटा २०९० सम्म समावेश छ। त्यसपछिको भरपर्दो डेटा उपलब्ध भएपछि एप अद्यावधिक गरिनेछ।</string>
 
+    <string name="replay_intro">परिचय फेरि हेर्नुहोस्</string>
+    <string name="replay_intro_subtitle">स्वागत पृष्ठहरू फेरि हेर्नुहोस्</string>
+    <string name="intro_skip">छोड्नुहोस्</string>
+    <string name="intro_lang_en">EN</string>
+    <string name="intro_lang_ne">नेपाली</string>
+    <string name="intro_back">पछाडि</string>
+    <string name="intro_next">अर्को</string>
+    <string name="intro_get_started">सुरु गर्नुहोस्</string>
+    <string name="intro_page_1_title">Npltz मा स्वागत छ</string>
+    <string name="intro_page_1_body">तपाईंको गोपनीयताको सम्मान गर्ने सरल नेपाली पात्रो। कुनै विज्ञापन, खाता वा ट्र्याकिङ छैन।</string>
+    <string name="intro_page_2_title">विक्रम संवत् पात्रो</string>
+    <string name="intro_page_2_body">वि.सं. र ई.सं. मिति सँगै हेर्नुहोस्। महिना र वर्ष दृश्य बदल्नुहोस्।</string>
+    <string name="intro_page_3_title">कार्यक्रम र सम्झना</string>
+    <string name="intro_page_3_body">कुनै पनि मितिमा कार्यक्रम र टिपोट थप्नुहोस् र सम्झना राख्नुहोस्।</string>
+    <string name="intro_page_4_title">आफ्नो बनाउनुहोस्</string>
+    <string name="intro_page_4_body">थिम छान्नुहोस्, विजेट थप्नुहोस्, नेपाली वा अंग्रेजी प्रयोग गर्नुहोस् र डेटा ब्याकअप गर्नुहोस्।</string>
+    <string name="intro_offline">अफलाइन चल्छ</string>
+    <string name="intro_demo_event_day">१५</string>
+    <string name="intro_demo_event_title">डाक्टरसँग भेट</string>
+    <string name="intro_demo_event_meta">१५ पुस, बिहान ९:००</string>
+    <string name="intro_demo_note_day">१८</string>
+    <string name="intro_demo_note_title">सामान किन्ने</string>
+    <string name="intro_demo_note_meta">१८ पुस</string>
+    <string name="intro_widgets">गृहपृष्ठ विजेट</string>
+    <string name="intro_languages">नेपाली र अंग्रेजी</string>
+
     <string name="cancel">रद्द गर्नुहोस्</string>
     <string name="save">सुरक्षित गर्नुहोस्</string>
     <string name="delete">मेटाउनुहोस्</string>

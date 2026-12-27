@@ -35,8 +35,10 @@ import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.util.TypedValue;
+import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -113,6 +115,22 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private static final String KEY_BACKUP = "backup_open";
     private static final String KEY_ABOUT = "about_open";
     private static final String KEY_CHANGELOG = "changelog_open";
+    private static final String KEY_INTRO = "intro_open";
+    private static final String KEY_INTRO_PAGE = "intro_page";
+    private static final String KEY_INTRO_REPLAY = "intro_replay";
+    private static final int INTRO_PAGE_COUNT = 4;
+    private static final int[] INTRO_TITLES = {
+        R.string.intro_page_1_title,
+        R.string.intro_page_2_title,
+        R.string.intro_page_3_title,
+        R.string.intro_page_4_title,
+    };
+    private static final int[] INTRO_BODIES = {
+        R.string.intro_page_1_body,
+        R.string.intro_page_2_body,
+        R.string.intro_page_3_body,
+        R.string.intro_page_4_body,
+    };
     private static final String UPDATE_PREFS = "update_state";
     private static final String KEY_DOWNLOAD_ID = "download_id";
     private static final String KEY_DOWNLOAD_TAG = "download_tag";
@@ -214,6 +232,25 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private LinearLayout changelogList;
     private TextView changelogText;
     private SwipeRefreshLayout changelogRefresh;
+
+    private View introHost;
+    private View introOverlay;
+    private LinearLayout introHeader;
+    private LinearLayout introBottom;
+    private LinearLayout introDots;
+    private View introContent;
+    private View[] introPreviews;
+    private TextView introTitle;
+    private TextView introBody;
+    private MaterialButton introSkip;
+    private MaterialButton introBack;
+    private MaterialButton introNext;
+    private final List<View> introDotViews = new ArrayList<>();
+    private GestureDetector introGesture;
+    private int introPage;
+    private boolean introOpen;
+    private boolean introReplay;
+    private boolean introLanguageSwitching;
 
     private CalendarView calendar;
     private final Set<String> eventDays = new HashSet<>();
@@ -325,6 +362,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         setupUi();
         applyInsets();
         restoreState(savedInstanceState);
+        if (savedInstanceState == null && !prefs.isIntroSeen()) {
+            openIntro(false, false, 0);
+        }
 
         // mirror the current state so existing installs get an auto-backup too.
         NotificationScheduler.createChannel(this);
@@ -379,6 +419,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         backupHost = findViewById(R.id.backup_host);
         aboutHost = findViewById(R.id.about_host);
         changelogHost = findViewById(R.id.changelog_host);
+        introHost = findViewById(R.id.intro_host);
         if (settingsOverlay != null) {
             bindSettingsViews();
         }
@@ -496,9 +537,41 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         clockView.configure(prefs.isClock24Hour(), nepali);
 
+        introGesture = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onFling(MotionEvent first, MotionEvent second,
+                                   float velocityX, float velocityY) {
+                if (!introOpen || first == null || second == null) {
+                    return false;
+                }
+                float dx = second.getX() - first.getX();
+                float dy = second.getY() - first.getY();
+                if (Math.abs(dx) < dp(64) || Math.abs(dx) <= Math.abs(dy)) {
+                    return false;
+                }
+                if (dx < 0 && introPage < INTRO_PAGE_COUNT - 1) {
+                    showIntroPage(introPage + 1, true);
+                    return true;
+                }
+                if (dx > 0 && introPage > 0) {
+                    showIntroPage(introPage - 1, true);
+                    return true;
+                }
+                return false;
+            }
+        });
+
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (introOpen) {
+                    if (introPage > 0) {
+                        showIntroPage(introPage - 1, true);
+                    } else {
+                        finishIntro();
+                    }
+                    return;
+                }
                 if (changelogOpen) {
                     closeChangelog();
                     return;
@@ -740,6 +813,14 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     }
 
     @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (introOpen && introGesture != null) {
+            introGesture.onTouchEvent(event);
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (calendar != null) {
@@ -752,6 +833,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         outState.putBoolean(KEY_BACKUP, backupOpen);
         outState.putBoolean(KEY_ABOUT, aboutOpen);
         outState.putBoolean(KEY_CHANGELOG, changelogOpen);
+        outState.putBoolean(KEY_INTRO, introOpen);
+        outState.putInt(KEY_INTRO_PAGE, introPage);
+        outState.putBoolean(KEY_INTRO_REPLAY, introReplay);
         if (pendingInstallPermission != null) {
             outState.putString(STATE_UPDATE_PENDING_TAG, pendingInstallPermission.tag);
         }
@@ -790,6 +874,13 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         if (state.getBoolean(KEY_CHANGELOG, false)) {
             openChangelog(false);
+        }
+        if (state.getBoolean(KEY_INTRO, false)) {
+            openIntro(
+                false,
+                state.getBoolean(KEY_INTRO_REPLAY, false),
+                state.getInt(KEY_INTRO_PAGE, 0)
+            );
         }
     }
 
@@ -3239,6 +3330,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_SHORT).show();
             return;
         }
+        prefs.setIntroSeen(true);
         if (prefs.isNotifyEnabled()) {
             NotificationScheduler.scheduleDaily(
                 this,
@@ -3645,6 +3737,350 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             .setPositiveButton(R.string.ok, null));
     }
 
+    // ----------------------------------------------------------------- intro
+
+    private void ensureIntro() {
+        if (introOverlay != null || introHost == null) {
+            return;
+        }
+        introOverlay = getLayoutInflater().inflate(
+            R.layout.view_intro, (ViewGroup) introHost, false
+        );
+        ((ViewGroup) introHost).addView(introOverlay);
+        introHeader = introOverlay.findViewById(R.id.intro_header);
+        introBottom = introOverlay.findViewById(R.id.intro_bottom);
+        introDots = introOverlay.findViewById(R.id.intro_dots);
+        introContent = introOverlay.findViewById(R.id.intro_content);
+        introTitle = introOverlay.findViewById(R.id.intro_title);
+        introBody = introOverlay.findViewById(R.id.intro_body);
+        introSkip = introOverlay.findViewById(R.id.intro_skip);
+        introBack = introOverlay.findViewById(R.id.intro_back);
+        introNext = introOverlay.findViewById(R.id.intro_next);
+        introPreviews = new View[] {
+            introOverlay.findViewById(R.id.intro_preview_welcome),
+            introOverlay.findViewById(R.id.intro_preview_calendar),
+            introOverlay.findViewById(R.id.intro_preview_events),
+            introOverlay.findViewById(R.id.intro_preview_personalize),
+        };
+        introDotViews.clear();
+        int[] dotIds = {
+            R.id.intro_dot_0,
+            R.id.intro_dot_1,
+            R.id.intro_dot_2,
+            R.id.intro_dot_3,
+        };
+        for (int id : dotIds) {
+            introDotViews.add(introOverlay.findViewById(id));
+        }
+        Ui.applyTypography(introOverlay);
+        populateIntroPreview();
+
+        FrameLayout langSwitch = introOverlay.findViewById(R.id.intro_lang_switch);
+        TextView langEn = introOverlay.findViewById(R.id.intro_lang_en);
+        TextView langNe = introOverlay.findViewById(R.id.intro_lang_ne);
+        View langThumb = introOverlay.findViewById(R.id.intro_lang_thumb);
+        boolean neActive = "ne".equals(prefs.getScript());
+        if (langEn != null) {
+            langEn.setSelected(!neActive);
+        }
+        if (langNe != null) {
+            langNe.setSelected(neActive);
+        }
+        if (langSwitch != null && langEn != null && langNe != null
+            && langThumb != null) {
+            langEn.setOnClickListener(view -> switchIntroLanguage("en"));
+            langNe.setOnClickListener(view -> switchIntroLanguage("ne"));
+            View target = neActive ? langNe : langEn;
+            langSwitch.addOnLayoutChangeListener(
+                new View.OnLayoutChangeListener() {
+                    @Override
+                    public void onLayoutChange(
+                        View v, int left, int top, int right, int bottom,
+                        int oldLeft, int oldTop, int oldRight, int oldBottom
+                    ) {
+                        if (v.getWidth() <= 0) {
+                            return;
+                        }
+                        v.removeOnLayoutChangeListener(this);
+                        positionIntroLangThumb(langThumb, target, false);
+                    }
+                }
+            );
+        }
+        introSkip.setOnClickListener(view -> finishIntro());
+        introBack.setOnClickListener(view -> {
+            if (introPage > 0) {
+                showIntroPage(introPage - 1, true);
+            }
+        });
+        introNext.setOnClickListener(view -> {
+            if (introPage < INTRO_PAGE_COUNT - 1) {
+                showIntroPage(introPage + 1, true);
+            } else {
+                finishIntro();
+            }
+        });
+        if (lastBars != null) {
+            applyIntroInsets(lastBars);
+        }
+    }
+
+    private void switchIntroLanguage(String key) {
+        if (introLanguageSwitching || introOverlay == null) {
+            return;
+        }
+        String normalized = "ne".equals(key) ? "ne" : "en";
+        if (normalized.equals(prefs.getScript())) {
+            return;
+        }
+        View langEn = introOverlay.findViewById(R.id.intro_lang_en);
+        View langNe = introOverlay.findViewById(R.id.intro_lang_ne);
+        View langThumb = introOverlay.findViewById(R.id.intro_lang_thumb);
+        if (langEn == null || langNe == null || langThumb == null) {
+            return;
+        }
+        introLanguageSwitching = true;
+        boolean neActive = "ne".equals(normalized);
+        langEn.setSelected(!neActive);
+        langNe.setSelected(neActive);
+        positionIntroLangThumb(langThumb, neActive ? langNe : langEn, true);
+        introOverlay.postDelayed(() -> applyScript(normalized), 220);
+    }
+
+    private void positionIntroLangThumb(View thumb, View target, boolean animate) {
+        if (thumb == null || target == null) {
+            return;
+        }
+        int width = target.getWidth();
+        if (width <= 0) {
+            return;
+        }
+        ViewGroup.LayoutParams params = thumb.getLayoutParams();
+        if (params != null && params.width != width) {
+            params.width = width;
+            thumb.setLayoutParams(params);
+        }
+        float targetX = target.getLeft();
+        thumb.animate().cancel();
+        if (animate) {
+            thumb.animate()
+                .translationX(targetX)
+                .setDuration(220)
+                .setInterpolator(new PathInterpolator(0.2f, 0f, 0f, 1f))
+                .start();
+        } else {
+            thumb.setTranslationX(targetX);
+        }
+    }
+
+    private void populateIntroPreview() {
+        NepaliDate today = calendar != null ? calendar.getTodayBs() : null;
+        if (today == null) {
+            today = CalendarLogic.todayBs();
+        }
+        if (today == null || introOverlay == null) {
+            return;
+        }
+        boolean ne = nepali;
+
+        TextView todayDate = introOverlay.findViewById(R.id.intro_today_date);
+        if (todayDate != null) {
+            todayDate.setText(
+                CalendarLogic.monthName(today.month, ne) + " "
+                    + CalendarLogic.number(today.day, ne) + ", "
+                    + CalendarLogic.number(today.year, ne)
+            );
+        }
+        TextView todayMeta = introOverlay.findViewById(R.id.intro_today_meta);
+        if (todayMeta != null) {
+            String meta = CalendarLogic.dayName(today.weekday, ne);
+            LocalDate ad = CalendarLogic.bsToAd(today.year, today.month, today.day);
+            if (ad != null) {
+                meta += " \u00b7 " + CalendarLogic.adShort(ad, ne);
+            }
+            todayMeta.setText(meta);
+        }
+
+        TextView monthLabel = introOverlay.findViewById(R.id.intro_calendar_month);
+        if (monthLabel != null) {
+            monthLabel.setText(
+                CalendarLogic.monthName(today.month, ne) + " "
+                    + CalendarLogic.number(today.year, ne)
+            );
+        }
+        TextView rangeLabel = introOverlay.findViewById(R.id.intro_calendar_range);
+        if (rangeLabel != null) {
+            rangeLabel.setText(
+                CalendarLogic.monthAdRangeLabel(today.year, today.month, ne)
+            );
+        }
+
+        FrameLayout calendarHost = introOverlay.findViewById(
+            R.id.intro_calendar_host
+        );
+        if (calendarHost != null && calendarHost.getChildCount() == 0) {
+            CalendarView preview = new CalendarView(this, prefs, null);
+            preview.setTheme(theme);
+            preview.setInteractive(false);
+            preview.setImportantForAccessibility(
+                View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            );
+            calendarHost.addView(
+                preview,
+                new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            );
+        }
+    }
+
+    private void openIntro(boolean animate, boolean replay, int page) {
+        if (introHost == null) {
+            return;
+        }
+        ensureIntro();
+        if (introOverlay == null) {
+            return;
+        }
+        introOverlay.animate().cancel();
+        introOpen = true;
+        introReplay = replay;
+        introHost.setVisibility(View.VISIBLE);
+        introOverlay.setVisibility(View.VISIBLE);
+        introOverlay.bringToFront();
+        showIntroPage(Math.max(0, Math.min(INTRO_PAGE_COUNT - 1, page)), false);
+        if (animate) {
+            introOverlay.setAlpha(0f);
+            introOverlay.setTranslationY(dp(12));
+            introOverlay.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .withLayer()
+                .setDuration(220)
+                .start();
+        } else {
+            introOverlay.setAlpha(1f);
+            introOverlay.setTranslationY(0f);
+        }
+    }
+
+    private void showIntroPage(int page, boolean animate) {
+        if (introOverlay == null) {
+            return;
+        }
+        int previous = introPage;
+        introPage = page;
+        boolean forward = page >= previous;
+
+        if (animate && introContent != null) {
+            introContent.animate().cancel();
+            introContent.setAlpha(0f);
+            introContent.setTranslationX(forward ? dp(18) : -dp(18));
+            introContent.animate()
+                .alpha(1f)
+                .translationX(0f)
+                .setDuration(200)
+                .start();
+        } else if (introContent != null) {
+            introContent.animate().cancel();
+            introContent.setAlpha(1f);
+            introContent.setTranslationX(0f);
+        }
+
+        if (introPreviews != null) {
+            for (int i = 0; i < introPreviews.length; i++) {
+                introPreviews[i].setVisibility(
+                    i == page ? View.VISIBLE : View.GONE
+                );
+            }
+        }
+        introTitle.setText(INTRO_TITLES[page]);
+        introBody.setText(INTRO_BODIES[page]);
+        introBack.setVisibility(page > 0 ? View.VISIBLE : View.INVISIBLE);
+        boolean last = page == INTRO_PAGE_COUNT - 1;
+        introNext.setText(
+            last ? R.string.intro_get_started : R.string.intro_next
+        );
+        introNext.setIcon(
+            last
+                ? null
+                : androidx.core.content.ContextCompat.getDrawable(
+                    this, R.drawable.ic_chevron_right
+                )
+        );
+        introSkip.setVisibility(last ? View.GONE : View.VISIBLE);
+
+        for (int i = 0; i < introDotViews.size(); i++) {
+            View dot = introDotViews.get(i);
+            dot.setBackgroundResource(
+                i == page
+                    ? R.drawable.bg_intro_dot_active
+                    : R.drawable.bg_intro_dot
+            );
+            ViewGroup.LayoutParams params = dot.getLayoutParams();
+            if (params != null) {
+                params.width = dp(i == page ? 22 : 8);
+                dot.setLayoutParams(params);
+            }
+        }
+    }
+
+    private void finishIntro() {
+        if (introOverlay == null) {
+            return;
+        }
+        prefs.setIntroSeen(true);
+        introOpen = false;
+        introOverlay.animate().cancel();
+        introOverlay.animate()
+            .alpha(0f)
+            .translationY(dp(12))
+            .withLayer()
+            .setDuration(140)
+            .withEndAction(() -> {
+                if (!introOpen) {
+                    introOverlay.setVisibility(View.GONE);
+                    introOverlay.setAlpha(1f);
+                    introOverlay.setTranslationY(0f);
+                    if (introHost != null) {
+                        introHost.setVisibility(View.GONE);
+                    }
+                }
+            })
+            .start();
+    }
+
+    private void applyIntroInsets(androidx.core.graphics.Insets bars) {
+        if (introOverlay == null) {
+            return;
+        }
+        if (introHeader != null) {
+            introHeader.setPadding(
+                dp(20) + bars.left,
+                bars.top + dp(6),
+                dp(12) + bars.right,
+                dp(6)
+            );
+        }
+        if (introBottom != null) {
+            introBottom.setPadding(
+                dp(24) + bars.left,
+                dp(8),
+                dp(24) + bars.right,
+                dp(20) + bars.bottom
+            );
+        }
+        if (introContent != null) {
+            introContent.setPadding(
+                dp(24) + bars.left,
+                dp(20),
+                dp(24) + bars.right,
+                dp(20)
+            );
+        }
+    }
+
     // ---------------------------------------------------------------- about
 
     private void ensureAbout() {
@@ -3670,6 +4106,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 openUrl(url);
             }
         };
+        row(aboutOverlay, R.id.row_replay_intro, view -> openIntro(true, true, 0));
         tagRow(aboutOverlay, R.id.link_github, DEV_GITHUB_URL);
         tagRow(aboutOverlay, R.id.link_x, DEV_X_URL);
         tagRow(aboutOverlay, R.id.link_bluesky, DEV_BLUESKY_URL);
@@ -4035,6 +4472,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             }
             if (changelogOverlay != null) {
                 applyChangelogInsets(bars);
+            }
+            if (introOverlay != null) {
+                applyIntroInsets(bars);
             }
 
             ViewGroup.LayoutParams raw = addEventButton.getLayoutParams();

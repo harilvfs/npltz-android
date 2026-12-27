@@ -25,6 +25,7 @@ public final class Prefs {
     private static final String KEY_AUTO_BACKUP_ENABLED = "auto_backup_enabled";
     private static final String KEY_BACKUP_HOUR = "backup_hour";
     private static final String KEY_BACKUP_MINUTE = "backup_minute";
+    private static final String KEY_INTRO_SEEN = "intro_seen";
     private static final int DEFAULT_BACKUP_HOUR = 2;
 
     private final SharedPreferences prefs;
@@ -199,5 +200,13 @@ public final class Prefs {
         apply(prefs.edit()
             .putInt(KEY_BACKUP_HOUR, Math.max(0, Math.min(23, hour)))
             .putInt(KEY_BACKUP_MINUTE, Math.max(0, Math.min(59, minute))));
+    }
+
+    public boolean isIntroSeen() {
+        return prefs.getBoolean(KEY_INTRO_SEEN, false);
+    }
+
+    public void setIntroSeen(boolean seen) {
+        apply(prefs.edit().putBoolean(KEY_INTRO_SEEN, seen));
     }
 }
