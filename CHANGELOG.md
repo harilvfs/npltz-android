@@ -1,4 +1,36 @@
 
+## [3.0.0](https://github.com/harilvfs/npltz-android/compare/v2.0.0...v3.0.0) - 2026-12-27
+
+
+### 🚀 Features
+
+
+- [3393721](https://github.com/harilvfs/npltz-android/commit/3393721b444bcdc54d112b1139a01f450c3273aa)  *(backup)* Add dedicated screen with daily scheduled backups by @harilvfs
+
+- [a96e93c](https://github.com/harilvfs/npltz-android/commit/a96e93c6492c3a7b5955d3799f367f8a91df5334)  *(intro)* Add first launch welcome intro screen (#30) by @harilvfs in [#30](https://github.com/harilvfs/npltz-android/pull/30)
+
+- [1d6c89b](https://github.com/harilvfs/npltz-android/commit/1d6c89bdadc4fe4208494652b73ad5af243c3198)  *(app)* Introduce new icons (#31) by @harilvfs in [#31](https://github.com/harilvfs/npltz-android/pull/31)
+
+
+
+### 📚 Documentation
+
+
+- [e9ff140](https://github.com/harilvfs/npltz-android/commit/e9ff140a59c2bf469db982385673c08a87d0d04a)  *(readme)* Remove animated QR graphic by @harilvfs
+
+- [8accfa7](https://github.com/harilvfs/npltz-android/commit/8accfa7bf7f0181b31da9c555c9bd22fa63ec372)  *(site)* Add mobile navigation menu by @harilvfs
+
+- [1a71cb1](https://github.com/harilvfs/npltz-android/commit/1a71cb14aac7b8688c7a1038874828caca84e4f4)  *(site)* Add intro screenshot to screenshots rail by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [d795b9a](https://github.com/harilvfs/npltz-android/commit/d795b9a3d38daa660a9dfcfb6f6b4cc49de28f4c) Correct description typos by @harilvfs
+
+
+
 ## [2.0.0](https://github.com/harilvfs/npltz-android/compare/v1.7.0...v2.0.0) - 2026-12-26
 
 

@@ -1,0 +1,7 @@
+Add dedicated screen with daily scheduled backups
+Add first launch welcome intro screen (#30)
+Introduce new icons (#31)
+Remove animated QR graphic
+Add mobile navigation menu
+Add intro screenshot to screenshots rail
+Correct description typos
