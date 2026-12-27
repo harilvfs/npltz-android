@@ -64,6 +64,17 @@
     <string name="about_section">परिचय</string>
     <string name="repositories">कोड भण्डारहरू</string>
     <string name="theme">थिम</string>
+    <string name="app_icon">एप आइकन</string>
+    <string name="app_icon_subtitle">लन्चर आइकन। केही लन्चरमा अद्यावधिक हुन अलिकति समय लाग्न सक्छ।</string>
+    <string name="app_icon_changed">एप आइकन अद्यावधिक भयो</string>
+    <string name="icon_mocha">Catppuccin Mocha</string>
+    <string name="icon_mocha_subtitle">पूर्वनिर्धारित गाढा रङ</string>
+    <string name="icon_latte">Catppuccin Latte</string>
+    <string name="icon_latte_subtitle">हल्का रङ</string>
+    <string name="icon_mono">मोनो</string>
+    <string name="icon_mono_subtitle">सादा ग्रेस्केल</string>
+    <string name="icon_classic">क्लासिक</string>
+    <string name="icon_classic_subtitle">पुरानो बैजनी आइकन</string>
     <string name="text_size">अक्षरको आकार</string>
     <string name="language">भाषा</string>
     <string name="appearance_subtitle">पूरै एपमा एउटै रङ प्यालेट।</string>

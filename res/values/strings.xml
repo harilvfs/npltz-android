@@ -65,6 +65,17 @@
     <string name="repositories">REPOSITORIES</string>
 
     <string name="theme">Theme</string>
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_subtitle">Launcher icon. Some launchers update it after a short delay.</string>
+    <string name="app_icon_changed">App icon updated</string>
+    <string name="icon_mocha">Catppuccin Mocha</string>
+    <string name="icon_mocha_subtitle">Default dark pastel</string>
+    <string name="icon_latte">Catppuccin Latte</string>
+    <string name="icon_latte_subtitle">Light pastel</string>
+    <string name="icon_mono">Mono</string>
+    <string name="icon_mono_subtitle">Minimal grayscale</string>
+    <string name="icon_classic">Classic</string>
+    <string name="icon_classic_subtitle">Original purple icon</string>
     <string name="text_size">Text size</string>
     <string name="language">Language</string>
     <string name="appearance_subtitle">One palette across the whole app.</string>

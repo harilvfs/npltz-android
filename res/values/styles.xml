@@ -39,6 +39,22 @@
 
     <style name="AppTheme.Light" parent="AppThemeLightBase" />
 
+    <style name="LaunchThemeMocha" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+
+    <style name="LaunchThemeLatte" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splash_background_latte</item>
+    </style>
+
+    <style name="LaunchThemeMono" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splash_background_mono</item>
+    </style>
+
+    <style name="LaunchThemeClassic" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splash_background_classic</item>
+    </style>
+
     <style name="ThemeOverlay.Npltz.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Npltz.BottomSheet.Modal</item>
     </style>
