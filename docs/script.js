@@ -10,6 +10,7 @@
     nav_themes: "थिम",
     nav_guide: "गाइड",
     nav_changelog: "परिवर्तन",
+    menu: "मेनु",
 
     hero_eyebrow: "एन्ड्रोइडका लागि विक्रम संवत् पात्रो",
     hero_h1: "नेपाली पात्रो, अनावश्यक कुरा बिना।",
@@ -300,6 +301,50 @@
     document.fonts.ready.then(function () {
       moveLangThumb(root.lang);
     });
+  }
+
+  /* ------------------------------------------------ mobile menu */
+
+  var navToggle = document.getElementById("nav-toggle");
+  var navLinks = document.getElementById("nav-links");
+
+  function setNavOpen(open) {
+    if (!navToggle || !navLinks) return;
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navLinks.classList.toggle("is-open", open);
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setNavOpen(false);
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (navToggle.getAttribute("aria-expanded") !== "true") return;
+      if (!navToggle.contains(event.target) && !navLinks.contains(event.target)) {
+        setNavOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+
+    var desktopNavQuery = window.matchMedia("(min-width: 881px)");
+    function closeNavOnDesktop(event) {
+      if (event.matches) setNavOpen(false);
+    }
+    if (desktopNavQuery.addEventListener) desktopNavQuery.addEventListener("change", closeNavOnDesktop);
+    else desktopNavQuery.addListener(closeNavOnDesktop);
   }
 
   /* ------------------------------------------------ theme */

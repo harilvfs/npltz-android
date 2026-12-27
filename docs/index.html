@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/harilvfs/npltz-android/main/docs/icon.png">
   <link rel="preload" href="assets/fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/inter-medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
   <script>
     // Older browsers do not support gap in flex layouts.
     try {
@@ -121,6 +121,12 @@
   <symbol id="i-check" viewBox="0 0 24 24">
     <path d="m5 12.5 4.5 4.5L19 7"/>
   </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path d="M4 7h16M4 12h16M4 17h16"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M5 5l14 14M19 5 5 19"/>
+  </symbol>
 </svg>
 
 <header class="site-header">
@@ -129,7 +135,7 @@
       <img src="icon.svg" alt="" width="34" height="34">
       <span>Npltz</span>
     </a>
-    <nav class="nav-links" aria-label="Main" data-i18n-aria="aria_nav">
+    <nav class="nav-links" id="nav-links" aria-label="Main" data-i18n-aria="aria_nav">
       <a href="#features" data-i18n="nav_features">Features</a>
       <a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a>
       <a href="#themes" data-i18n="nav_themes">Themes</a>
@@ -154,6 +160,11 @@
       </span>
       <svg class="ext header-cta-ext" aria-hidden="true"><use href="#i-external"/></svg>
     </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu"
+            aria-controls="nav-links" aria-expanded="false" data-i18n-aria="menu">
+      <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
   </div>
 </header>
 
@@ -670,6 +681,6 @@
   <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
 </button>
 
-<script src="script.js?v=18"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>
