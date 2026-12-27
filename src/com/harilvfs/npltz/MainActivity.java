@@ -81,8 +81,10 @@ import com.google.android.material.timepicker.TimeFormat;
 import java.lang.reflect.Method;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -108,6 +110,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private static final String KEY_DAY = "calendar_day";
     private static final String KEY_MODE = "calendar_mode";
     private static final String KEY_SETTINGS = "settings_open";
+    private static final String KEY_BACKUP = "backup_open";
     private static final String KEY_ABOUT = "about_open";
     private static final String KEY_CHANGELOG = "changelog_open";
     private static final String UPDATE_PREFS = "update_state";
@@ -171,12 +174,30 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private TextView subtitleReminder;
     private TextView subtitleAutostart;
     private TextView subtitleUpdate;
+    private TextView subtitleBackup;
     private View autostartHeader;
     private View autostartCard;
     private TextView settingsFooter;
     private MaterialSwitch switchClock24h;
     private MaterialSwitch switchGreeting;
     private SwipeRefreshLayout settingsRefresh;
+
+    private View backupHost;
+    private View backupOverlay;
+    private MaterialToolbar backupToolbar;
+    private androidx.core.widget.NestedScrollView backupScroll;
+    private LinearLayout backupList;
+    private TextView backupFolderPath;
+    private TextView backupFolderNote;
+    private TextView backupLastText;
+    private TextView backupAutoSubtitle;
+    private TextView backupTimeValue;
+    private TextView backupTimeStatus;
+    private View backupTimeCard;
+    private MaterialButton backupTimeChange;
+    private MaterialSwitch switchAutoBackup;
+    private SwipeRefreshLayout backupRefresh;
+    private boolean syncingAutoBackup;
 
     private View aboutHost;
     private View aboutOverlay;
@@ -197,6 +218,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
     private CalendarView calendar;
     private final Set<String> eventDays = new HashSet<>();
     private boolean settingsOpen;
+    private boolean backupOpen;
     private boolean aboutOpen;
     private boolean changelogOpen;
     private boolean syncingModeTabs;
@@ -309,7 +331,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         NotificationScheduler.scheduleSpecialDays(this);
         EventNotifier.ensureChannel(this);
         EventNotifier.rescheduleAll(this);
-        BackupManager.scheduleAutoBackup(this);
+        BackupManager.syncScheduledBackup(this);
+        if (prefs.isAutoBackupEnabled() && BackupManager.shouldBackupOnOpen(this)) {
+            BackupManager.runScheduledBackup(this, null);
+        }
         handleEventIntent(getIntent());
     }
 
@@ -351,6 +376,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
         settingsOverlay = findViewById(R.id.settings_overlay);
         settingsHost = findViewById(R.id.settings_host);
+        backupHost = findViewById(R.id.backup_host);
         aboutHost = findViewById(R.id.about_host);
         changelogHost = findViewById(R.id.changelog_host);
         if (settingsOverlay != null) {
@@ -366,6 +392,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         rootView.postDelayed(() -> {
             ensureSettings();
+            ensureBackup();
             ensureAbout();
             ensureChangelog();
         }, 800);
@@ -405,12 +432,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         subtitleAutostart = settingsOverlay.findViewById(R.id.subtitle_autostart);
         subtitleUpdate = settingsOverlay.findViewById(R.id.subtitle_update);
         updateProgress = settingsOverlay.findViewById(R.id.update_progress);
-        TextView subtitleBackup = settingsOverlay.findViewById(R.id.subtitle_backup);
-        if (subtitleBackup != null) {
-            subtitleBackup.setText(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                ? R.string.backup_data_subtitle_auto
-                : R.string.backup_data_subtitle);
-        }
+        subtitleBackup = settingsOverlay.findViewById(R.id.subtitle_backup);
         autostartHeader = settingsOverlay.findViewById(R.id.autostart_header);
         autostartCard = settingsOverlay.findViewById(R.id.autostart_card);
         settingsFooter = settingsOverlay.findViewById(R.id.settings_footer);
@@ -483,6 +505,10 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
                 }
                 if (aboutOpen) {
                     closeAbout();
+                    return;
+                }
+                if (backupOpen) {
+                    closeBackup();
                     return;
                 }
                 if (settingsOpen) {
@@ -589,8 +615,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         settingsRow(R.id.row_language, this::openLanguageSheet);
         settingsRow(R.id.row_name, this::openNameDialog);
         settingsRow(R.id.row_events, this::openEventsSheet);
-        settingsRow(R.id.row_backup, this::startBackup);
-        settingsRow(R.id.row_restore, this::startRestore);
+        settingsRow(R.id.row_backup, this::openBackup);
         settingsRow(R.id.row_reminder, this::openReminderDialog);
         settingsRow(R.id.row_autostart, this::openAutostartSettings);
         settingsRow(R.id.row_update, this::checkForUpdates);
@@ -724,6 +749,7 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
             outState.putInt(KEY_MODE, calendar.getMode());
         }
         outState.putBoolean(KEY_SETTINGS, settingsOpen);
+        outState.putBoolean(KEY_BACKUP, backupOpen);
         outState.putBoolean(KEY_ABOUT, aboutOpen);
         outState.putBoolean(KEY_CHANGELOG, changelogOpen);
         if (pendingInstallPermission != null) {
@@ -755,6 +781,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         }
         if (state.getBoolean(KEY_SETTINGS, false)) {
             openSettings(false);
+        }
+        if (state.getBoolean(KEY_BACKUP, false)) {
+            openBackup(false);
         }
         if (state.getBoolean(KEY_ABOUT, false)) {
             openAbout(false);
@@ -1311,10 +1340,34 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         if (subtitleReminder != null) {
             subtitleReminder.setText(reminderSummary());
         }
+        refreshBackupSummary();
+        if (backupOverlay != null) {
+            refreshBackupScreen();
+        }
         refreshUpdateSubtitle();
         refreshAutostartRow();
         if (settingsFooter != null) {
             settingsFooter.setText("Npltz for Android \u00b7 " + appVersion());
+        }
+    }
+
+    private void refreshBackupSummary() {
+        if (subtitleBackup == null) {
+            return;
+        }
+        if (!Prefs.supportsAutoBackup()) {
+            subtitleBackup.setText(R.string.backup_summary_legacy);
+        } else if (prefs.isAutoBackupEnabled()) {
+            subtitleBackup.setText(getString(
+                R.string.backup_summary_auto,
+                NotificationScheduler.timeLabel(
+                    this,
+                    prefs.getBackupHour(),
+                    prefs.getBackupMinute()
+                )
+            ));
+        } else {
+            subtitleBackup.setText(R.string.backup_summary_off);
         }
     }
 
@@ -2887,6 +2940,248 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
         );
     }
 
+    // --------------------------------------------------------------- backup & restore
+
+    private void ensureBackup() {
+        if (backupOverlay != null || backupHost == null) {
+            return;
+        }
+        backupOverlay = getLayoutInflater().inflate(
+            R.layout.view_backup, (ViewGroup) backupHost, false
+        );
+        ((ViewGroup) backupHost).addView(backupOverlay);
+        backupToolbar = backupOverlay.findViewById(R.id.backup_toolbar);
+        backupScroll = backupOverlay.findViewById(R.id.backup_scroll);
+        backupList = backupOverlay.findViewById(R.id.backup_list);
+        backupFolderPath = backupOverlay.findViewById(R.id.backup_folder_path);
+        backupFolderNote = backupOverlay.findViewById(R.id.backup_folder_note);
+        backupFolderPath.setText(BackupManager.folderLabel());
+        backupLastText = backupOverlay.findViewById(R.id.backup_last_text);
+        backupAutoSubtitle = backupOverlay.findViewById(R.id.backup_auto_subtitle);
+        backupTimeValue = backupOverlay.findViewById(R.id.backup_time_value);
+        backupTimeStatus = backupOverlay.findViewById(R.id.backup_time_status);
+        backupTimeCard = backupOverlay.findViewById(R.id.backup_time_card);
+        backupTimeChange = backupOverlay.findViewById(R.id.backup_time_change);
+        switchAutoBackup = backupOverlay.findViewById(R.id.switch_auto_backup);
+        backupRefresh = backupOverlay.findViewById(R.id.backup_refresh);
+        bindRefresh(backupRefresh, () -> {
+            refreshAll();
+            refreshBackupScreen();
+        });
+        Ui.applyTypography(backupOverlay);
+        backupToolbar.setNavigationOnClickListener(view -> closeBackup());
+        row(backupOverlay, R.id.row_export, view -> startBackup());
+        row(backupOverlay, R.id.row_import, view -> startRestore());
+
+        switchAutoBackup.setOnCheckedChangeListener((button, checked) -> {
+            if (syncingAutoBackup || !Prefs.supportsAutoBackup()) {
+                return;
+            }
+            prefs.setAutoBackupEnabled(checked);
+            if (checked) {
+                BackupManager.scheduleDailyBackup(
+                    this,
+                    prefs.getBackupHour(),
+                    prefs.getBackupMinute()
+                );
+            } else {
+                BackupManager.cancelScheduledBackup(this);
+            }
+            Toast.makeText(
+                this,
+                checked ? R.string.auto_backup_on : R.string.auto_backup_off,
+                Toast.LENGTH_SHORT
+            ).show();
+            refreshBackupScreen();
+            refreshBackupSummary();
+        });
+
+        View.OnClickListener pickTime = view -> {
+            if (!Prefs.supportsAutoBackup()) {
+                return;
+            }
+            MaterialTimePicker picker = new MaterialTimePicker.Builder()
+                .setTimeFormat(prefs.isClock24Hour()
+                    ? TimeFormat.CLOCK_24H
+                    : TimeFormat.CLOCK_12H)
+                .setHour(prefs.getBackupHour())
+                .setMinute(prefs.getBackupMinute())
+                .setTitleText(nepali ? "ब्याकअप समय" : "Backup time")
+                .build();
+            picker.addOnPositiveButtonClickListener(selected -> {
+                int hour = picker.getHour();
+                int minute = picker.getMinute();
+                prefs.setBackupTime(hour, minute);
+                if (prefs.isAutoBackupEnabled()) {
+                    BackupManager.scheduleDailyBackup(this, hour, minute);
+                }
+                refreshBackupScreen();
+                refreshBackupSummary();
+            });
+            showTimePicker(picker, "backup-time");
+        };
+        backupTimeChange.setOnClickListener(pickTime);
+        backupTimeCard.setOnClickListener(pickTime);
+        refreshBackupScreen();
+        if (lastBars != null) {
+            applyBackupInsets(lastBars);
+        }
+    }
+
+    private void refreshBackupScreen() {
+        if (backupOverlay == null
+            || switchAutoBackup == null
+            || backupTimeValue == null) {
+            return;
+        }
+        boolean supported = Prefs.supportsAutoBackup();
+        boolean enabled = prefs.isAutoBackupEnabled();
+        int hour = prefs.getBackupHour();
+        int minute = prefs.getBackupMinute();
+
+        backupFolderNote.setText(supported
+            ? R.string.backup_folder_note
+            : R.string.backup_folder_legacy_note);
+        long last = BackupManager.lastBackupAt(this);
+        if (supported && last > 0L) {
+            backupLastText.setVisibility(View.VISIBLE);
+            backupLastText.setText(getString(
+                R.string.backup_last,
+                formatBackupTime(last)
+            ));
+        } else if (supported) {
+            backupLastText.setVisibility(View.VISIBLE);
+            backupLastText.setText(R.string.backup_never);
+        } else {
+            backupLastText.setVisibility(View.GONE);
+        }
+
+        syncingAutoBackup = true;
+        switchAutoBackup.setEnabled(supported);
+        switchAutoBackup.setChecked(supported && enabled);
+        syncingAutoBackup = false;
+
+        if (backupAutoSubtitle != null) {
+            if (!supported) {
+                backupAutoSubtitle.setText(R.string.backup_auto_unavailable);
+            } else {
+                backupAutoSubtitle.setText(enabled
+                    ? R.string.backup_auto_subtitle_on
+                    : R.string.backup_auto_subtitle_off);
+            }
+        }
+
+        backupTimeValue.setText(NotificationScheduler.timeLabel(this, hour, minute));
+        int timeVisibility = supported ? View.VISIBLE : View.GONE;
+        backupTimeCard.setVisibility(timeVisibility);
+        backupTimeChange.setEnabled(supported);
+        if (backupTimeStatus != null) {
+            backupTimeStatus.setVisibility(timeVisibility);
+            if (supported) {
+                backupTimeStatus.setText(enabled
+                    ? getString(
+                        R.string.backup_next,
+                        NotificationScheduler.nextTriggerLabel(this, hour, minute)
+                    )
+                    : getString(R.string.backup_auto_off_hint));
+            }
+        }
+    }
+
+    private String formatBackupTime(long millis) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(
+            prefs.isClock24Hour() ? "MMM d, HH:mm" : "MMM d, h:mm a",
+            nepali ? Locale.forLanguageTag("ne") : Locale.ENGLISH
+        );
+        return formatter.format(
+            Instant.ofEpochMilli(millis).atZone(ZonedDateTime.now().getZone())
+        );
+    }
+
+    private void openBackup() {
+        openBackup(true);
+    }
+
+    private void openBackup(boolean animate) {
+        if (backupHost == null) {
+            return;
+        }
+        ensureBackup();
+        if (backupOverlay == null) {
+            return;
+        }
+        backupOpen = true;
+        refreshBackupSummary();
+        refreshBackupScreen();
+        backupHost.setVisibility(View.VISIBLE);
+        backupOverlay.setVisibility(View.VISIBLE);
+        backupOverlay.bringToFront();
+        if (animate) {
+            backupOverlay.setAlpha(0f);
+            backupOverlay.setTranslationY(dp(12));
+            backupOverlay.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .withLayer()
+                .setDuration(200)
+                .start();
+        } else {
+            backupOverlay.setAlpha(1f);
+            backupOverlay.setTranslationY(0f);
+        }
+    }
+
+    private void closeBackup() {
+        if (backupOverlay == null) {
+            return;
+        }
+        backupOpen = false;
+        backupOverlay.animate()
+            .alpha(0f)
+            .translationY(dp(12))
+            .withLayer()
+            .setDuration(140)
+            .withEndAction(() -> {
+                backupOverlay.setVisibility(View.GONE);
+                backupOverlay.setAlpha(1f);
+                backupOverlay.setTranslationY(0f);
+                if (backupHost != null) {
+                    backupHost.setVisibility(View.GONE);
+                }
+            })
+            .start();
+    }
+
+    private void applyBackupInsets(androidx.core.graphics.Insets bars) {
+        if (backupToolbar == null) {
+            return;
+        }
+        int baseActionBar = actionBarSize();
+        ViewGroup.LayoutParams params = backupToolbar.getLayoutParams();
+        if (params != null) {
+            params.height = baseActionBar + bars.top;
+            backupToolbar.setLayoutParams(params);
+        }
+        backupToolbar.setPadding(
+            dp(8) + bars.left,
+            bars.top,
+            dp(8) + bars.right,
+            0
+        );
+        backupList.setPadding(
+            dp(20) + bars.left,
+            dp(8),
+            dp(20) + bars.right,
+            0
+        );
+        backupScroll.setPadding(
+            0,
+            0,
+            0,
+            dp(32) + bars.bottom
+        );
+    }
+
     // --------------------------------------------------------------- updates
 
     private void startBackup() {
@@ -3731,6 +4026,9 @@ public final class MainActivity extends AppCompatActivity implements CalendarVie
 
             if (settingsOverlay != null) {
                 applySettingsInsets(bars);
+            }
+            if (backupOverlay != null) {
+                applyBackupInsets(bars);
             }
             if (aboutOverlay != null) {
                 applyAboutInsets(bars);

@@ -3,7 +3,7 @@ Npltz is a clean, native Nepali (Bikram Sambat) calendar for Android, built with
 - Month and year views with the matching AD date under each day
 - Day details, week number, days remaining and year progress
 - Events and notes with optional reminder times
-- Backup and restore for events and settings, with automatic backups on Android 10+
+- Backup and restore screen with daily automatic backups and backup time on Android 10+
 - Daily date notification and an optional permanent notification
 - Calendar marks for the Nepali New Year, the Gregorian New Year
 - Date, month and greeting home-screen widgets

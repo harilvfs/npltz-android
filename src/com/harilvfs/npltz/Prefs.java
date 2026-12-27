@@ -4,6 +4,7 @@ package com.harilvfs.npltz;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.UserManager;
 
 public final class Prefs {
@@ -21,19 +22,19 @@ public final class Prefs {
     private static final String KEY_PERSISTENT_NOTIFY = "persistent_notify";
     private static final String KEY_GREETING_NAME = "greeting_name";
     private static final String KEY_GREETING_ENABLED = "greeting_enabled";
+    private static final String KEY_AUTO_BACKUP_ENABLED = "auto_backup_enabled";
+    private static final String KEY_BACKUP_HOUR = "backup_hour";
+    private static final String KEY_BACKUP_MINUTE = "backup_minute";
+    private static final int DEFAULT_BACKUP_HOUR = 2;
 
     private final SharedPreferences prefs;
-    private final Context appContext;
 
     public Prefs(Context context) {
-        Context app = context.getApplicationContext();
-        appContext = app != null ? app : context;
         prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
     private void apply(SharedPreferences.Editor editor) {
         editor.apply();
-        BackupManager.scheduleAutoBackup(appContext);
     }
 
     public String getTheme() {
@@ -165,5 +166,38 @@ public final class Prefs {
 
     public void setGreetingEnabled(boolean enabled) {
         apply(prefs.edit().putBoolean(KEY_GREETING_ENABLED, enabled));
+    }
+
+    public static boolean supportsAutoBackup() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+    }
+
+    public boolean isAutoBackupEnabled() {
+        return supportsAutoBackup()
+            && prefs.getBoolean(KEY_AUTO_BACKUP_ENABLED, true);
+    }
+
+    public void setAutoBackupEnabled(boolean enabled) {
+        apply(prefs.edit().putBoolean(
+            KEY_AUTO_BACKUP_ENABLED,
+            enabled && supportsAutoBackup()
+        ));
+    }
+
+    public int getBackupHour() {
+        return Math.max(0, Math.min(23, prefs.getInt(
+            KEY_BACKUP_HOUR,
+            DEFAULT_BACKUP_HOUR
+        )));
+    }
+
+    public int getBackupMinute() {
+        return Math.max(0, Math.min(59, prefs.getInt(KEY_BACKUP_MINUTE, 0)));
+    }
+
+    public void setBackupTime(int hour, int minute) {
+        apply(prefs.edit()
+            .putInt(KEY_BACKUP_HOUR, Math.max(0, Math.min(23, hour)))
+            .putInt(KEY_BACKUP_MINUTE, Math.max(0, Math.min(59, minute))));
     }
 }

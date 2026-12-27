@@ -34,6 +34,7 @@ public final class BootReceiver extends BroadcastReceiver {
             NotificationScheduler.showPersistent(context);
             NotificationScheduler.schedulePersistentRefresh(context);
         }
+        BackupManager.syncScheduledBackup(context);
         WidgetSupport.refreshAll(context);
     }
 }
