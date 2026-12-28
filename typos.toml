@@ -1,4 +1,8 @@
 # typos.toml - Configuration file for typos spellchecker
 
+[files]
+# base64 certificate data in tls compat triggers false positives.
+extend-exclude = ["src/com/harilvfs/npltz/TlsCompat.java"]
+
 [default.extend-words]
 pn = "pn"

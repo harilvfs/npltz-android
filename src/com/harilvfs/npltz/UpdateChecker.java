@@ -1,4 +1,4 @@
-// checks GitHub releases for a newer apk without using the rate-limited api.
+// checks github releases for a newer apk without using the rate-limited api.
 package com.harilvfs.npltz;
 
 import java.io.BufferedReader;
@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -18,8 +17,6 @@ public final class UpdateChecker {
         "https://github.com/harilvfs/npltz-android/releases/download/";
     static final String APK_ASSET = "npltz-android.apk";
 
-    private static final int CONNECT_TIMEOUT_MS = 10000;
-    private static final int READ_TIMEOUT_MS = 15000;
     private static final int MAX_FEED_CHARS = 1024 * 1024;
 
     private static final Pattern ENTRY = Pattern.compile(
@@ -48,18 +45,9 @@ public final class UpdateChecker {
     static Release fetchLatest(String currentVersion) throws IOException {
         HttpURLConnection connection = null;
         try {
-            URL url = new URL(RELEASES_ATOM_URL);
-            connection = (HttpURLConnection) url.openConnection();
-            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            connection.setReadTimeout(READ_TIMEOUT_MS);
-            connection.setInstanceFollowRedirects(true);
-            connection.setRequestMethod("GET");
-            connection.setRequestProperty(
-                "Accept",
-                "application/atom+xml, application/xml;q=0.9"
-            );
-            connection.setRequestProperty(
-                "User-Agent",
+            connection = TlsCompat.open(
+                RELEASES_ATOM_URL,
+                "application/atom+xml, application/xml;q=0.9",
                 "Npltz-Android/" + (currentVersion == null ? "" : currentVersion)
             );
             int status = connection.getResponseCode();
