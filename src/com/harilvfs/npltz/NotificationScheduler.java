@@ -18,6 +18,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.service.notification.StatusBarNotification;
+import android.view.View;
 import android.widget.RemoteViews;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -357,6 +358,7 @@ public final class NotificationScheduler {
         String weekday;
         String adLong;
         String adShort;
+        boolean showAd;
     }
 
     private static DateText dateText(Context context) {
@@ -365,8 +367,10 @@ public final class NotificationScheduler {
         if (bs == null) {
             return null;
         }
-        boolean nepali = new Prefs(context).isNepali();
+        Prefs prefs = new Prefs(context);
+        boolean nepali = prefs.isNepali();
         DateText text = new DateText();
+        text.showAd = !prefs.hideAdEverywhere();
         text.bsTitle = CalendarLogic.monthName(bs.month, nepali) + " "
             + CalendarLogic.number(bs.year, nepali);
         text.weekday = CalendarLogic.dayName(bs.weekday, nepali);
@@ -452,14 +456,19 @@ public final class NotificationScheduler {
         small.setTextViewText(R.id.notif_title, text.bsTitle);
         small.setTextViewText(
             R.id.notif_subtitle,
-            text.weekday + " \u00b7 " + text.adShort
+            text.showAd
+                ? text.weekday + " \u00b7 " + text.adShort
+                : text.weekday
         );
         applyTextColors(context, small, true);
 
         RemoteViews big = new RemoteViews(pkg, R.layout.notification_date_big);
         big.setTextViewText(R.id.notif_title, text.bsTitle);
         big.setTextViewText(R.id.notif_weekday, text.weekday);
-        big.setTextViewText(R.id.notif_ad, text.adLong);
+        big.setViewVisibility(R.id.notif_ad, text.showAd ? View.VISIBLE : View.GONE);
+        if (text.showAd) {
+            big.setTextViewText(R.id.notif_ad, text.adLong);
+        }
         applyTextColors(context, big, false);
 
         Bitmap tile = notificationTile(context);
@@ -527,7 +536,8 @@ public final class NotificationScheduler {
         boolean ne = prefs.isNepali();
         Theme theme = Theme.byKey(prefs.getTheme());
         LocalDate date = LocalDate.now();
-        String adDate = CalendarLogic.adShort(date, ne);
+        boolean showAd = !prefs.hideAdEverywhere();
+        String adDate = showAd ? CalendarLogic.adShort(date, ne) : "";
 
         String title;
         String text;
@@ -537,22 +547,29 @@ public final class NotificationScheduler {
             iconRes = R.drawable.ic_sparkles;
             accent = theme.secondary;
             title = ne ? "नयाँ वर्षको शुभकामना!" : "Happy New Year!";
-            text = ne
-                ? adDate + "\u0964 \u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937 "
-                    + CalendarLogic.number(date.getYear(), true)
-                    + " \u0915\u094b \u0939\u093e\u0930\u094d\u0926\u093f\u0915 "
-                    + "\u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0964"
-                : adDate + ". A brand new year begins, happy "
-                    + date.getYear() + "!";
+            if (!showAd) {
+                text = ne
+                    ? "\u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937 \u0938\u0941\u0930\u0941 \u092d\u092f\u094b\u0964 \u0936\u0941\u092d \u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937!"
+                    : "A brand new year begins. Happy New Year!";
+            } else {
+                text = ne
+                    ? adDate + "\u0964 \u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937 "
+                        + CalendarLogic.number(date.getYear(), true)
+                        + " \u0915\u094b \u0939\u093e\u0930\u094d\u0926\u093f\u0915 "
+                        + "\u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0964"
+                    : adDate + ". A brand new year begins, happy "
+                        + date.getYear() + "!";
+            }
         } else if (newYear) {
             iconRes = R.drawable.ic_star;
             accent = theme.primary;
             title = ne ? "\u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937" : "Nepali New Year";
             String bsDate = CalendarLogic.monthName(CalendarLogic.NEW_YEAR_MONTH, ne)
                 + " " + CalendarLogic.number(CalendarLogic.NEW_YEAR_DAY, ne);
+            String dateLead = showAd ? bsDate + " \u00b7 " + adDate : bsDate;
             text = ne
-                ? bsDate + " \u00b7 " + adDate + "\u0964 \u0936\u0941\u092d \u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937!"
-                : bsDate + " \u00b7 " + adDate + ". Happy Nepali New Year!";
+                ? dateLead + "\u0964 \u0936\u0941\u092d \u0928\u092f\u093e\u0901 \u0935\u0930\u094d\u0937!"
+                : dateLead + ". Happy Nepali New Year!";
         } else {
             iconRes = R.drawable.ic_cake;
             accent = theme.primary;
@@ -561,11 +578,12 @@ public final class NotificationScheduler {
                 : "Happy birthday, Hari!";
             String bsDate = CalendarLogic.monthName(CalendarLogic.BIRTHDAY_MONTH, ne)
                 + " " + CalendarLogic.number(CalendarLogic.BIRTHDAY_DAY, ne);
+            String dateLead = showAd ? bsDate + " \u00b7 " + adDate : bsDate;
             text = ne
-                ? bsDate + " \u00b7 " + adDate
+                ? dateLead
                     + "\u0964 \u0939\u0930\u093f \u091a\u0932\u093f\u0938\u0947\u0932\u093e\u0908 "
                     + "\u091c\u0928\u094d\u092e\u0926\u093f\u0928\u0915\u094b \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0964"
-                : bsDate + " \u00b7 " + adDate
+                : dateLead
                     + ". Happy birthday to Hari Chalise, the developer of Npltz.";
         }
 

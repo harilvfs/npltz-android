@@ -85,6 +85,15 @@
     <string name="size_large">ठूलो</string>
     <string name="size_extra_large">अति ठूलो</string>
     <string name="language_subtitle">पात्रोका नाम, मिति र लेबल।</string>
+    <string name="hide_ad">ईस्वी मिति</string>
+    <string name="hide_ad_subtitle">ग्रेगोरियन (ईस्वी) मिति कहाँ लुकाउने छान्नुहोस्।</string>
+    <string name="ad_summary_show">सबैतिर देखाइन्छ</string>
+    <string name="ad_summary_calendar">पात्रोमा मात्र लुकाइन्छ</string>
+    <string name="ad_summary_all">सबैतिर लुकाइन्छ</string>
+            <string name="ad_hide_calendar">पात्रोमा लुकाउनुहोस्</string>
+    <string name="ad_hide_calendar_subtitle">पात्रोमा ईस्वी मिति लुकाउनुहोस्, अन्यत्र देखाइराख्नुहोस्।</string>
+    <string name="ad_hide_all">सबैतिर लुकाउनुहोस्</string>
+    <string name="ad_hide_all_subtitle">एप, विजेट र सूचनाहरूमा ईस्वी मिति लुकाउनुहोस्।</string>
     <string name="clock_24h">२४ घण्टे समय</string>
     <string name="greeting">अभिवादन</string>
     <string name="your_name">तपाईंको नाम</string>

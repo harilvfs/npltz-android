@@ -52,6 +52,7 @@ public final class CalendarView extends View {
     private Theme theme;
     private int mode = MODE_MONTH;
     private boolean compact;
+    private boolean hideAd;
     private boolean interactive = true;
     private int viewYear = CalendarLogic.BS_EPOCH_YEAR;
     private int viewMonth = 1;
@@ -92,6 +93,7 @@ public final class CalendarView extends View {
         this.host = host;
         this.theme = Theme.byKey(prefs.getTheme());
         this.nepali = prefs.isNepali();
+        this.hideAd = prefs.hideAdInCalendar();
         this.density = getResources().getDisplayMetrics().density;
         this.scaledDensity = getResources().getDisplayMetrics().scaledDensity;
 
@@ -122,6 +124,14 @@ public final class CalendarView extends View {
         this.interactive = interactive;
         setClickable(interactive);
         setFocusable(interactive);
+    }
+
+    public void setHideAd(boolean hideAd) {
+        if (this.hideAd == hideAd) {
+            return;
+        }
+        this.hideAd = hideAd;
+        invalidate();
     }
 
     public void setCompact(boolean compact) {
@@ -780,7 +790,8 @@ public final class CalendarView extends View {
         float radius = compact ? dp(11.5f) : Math.min(dp(23), size * 0.46f);
         float radiusDp = radius / density;
         float scale = radiusDp / 23f;
-        float circleY = compact ? rect.centerY() - dp(2) : rect.centerY() - dp(4);
+        float circleY = compact ? rect.centerY() - dp(2)
+            : hideAd ? rect.centerY() : rect.centerY() - dp(4);
         float adY = rect.centerY() + dp(11);
         float tileWidth = Math.min(dp(36), rect.width() - dp(2));
         float tileHeight = Math.min(dp(36), rect.height() - dp(2));
@@ -868,7 +879,7 @@ public final class CalendarView extends View {
             dayColor, isSelected || isToday || special ? sansBold : sansMedium,
             Paint.Align.CENTER);
 
-        if (adDay > 0 && !compact) {
+        if (!hideAd && adDay > 0 && !compact) {
             float adSize = Math.max(9.5f, 10.5f * scale);
             String adLabel = CalendarLogic.number(adDay, nepali);
             drawText(canvas, adLabel, centerX, adY, adSize, adColor, sans,
@@ -1121,13 +1132,14 @@ public final class CalendarView extends View {
         float radius = compact ? dp(11.5f) : Math.min(dp(23), size * 0.46f);
         float radiusDp = radius / density;
         float scale = radiusDp / 23f;
-        float circleY = compact ? rect.centerY() - dp(2) : rect.centerY() - dp(4);
+        float circleY = compact ? rect.centerY() - dp(2)
+            : hideAd ? rect.centerY() : rect.centerY() - dp(4);
         float daySize = compact ? 15.5f
             : Math.max(16f, Math.min(20f, rect.width() / density * 0.44f));
         int color = Theme.soft(theme.onSurfaceVariant, compact ? 0x70 : 0x88);
         drawText(canvas, CalendarLogic.number(day, nepali), centerX, circleY, daySize,
             color, sansMedium, Paint.Align.CENTER);
-        if (compact) {
+        if (compact || hideAd) {
             return;
         }
         LocalDate ad = CalendarLogic.bsToAd(year, month, day);

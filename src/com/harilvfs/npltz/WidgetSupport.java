@@ -174,6 +174,7 @@ final class WidgetSupport {
     ) {
         Prefs prefs = new Prefs(context);
         boolean nepali = prefs.isNepali();
+        boolean hideAd = prefs.hideAdEverywhere();
         Theme theme = Theme.byKey(prefs.getTheme());
         LocalDate today = LocalDate.now();
         NepaliDate bs = CalendarLogic.adToBs(today);
@@ -184,6 +185,7 @@ final class WidgetSupport {
             appWidgetId,
             options
         );
+        layout.showAd = layout.showAd && !hideAd;
         RemoteViews views = base(context, theme, R.layout.widget_npltz);
         applySimpleMetrics(context, views, layout);
         views.setTextColor(R.id.widget_brand, theme.primary);
@@ -216,12 +218,14 @@ final class WidgetSupport {
             views.setTextViewText(R.id.widget_month, month);
             views.setTextViewText(
                 R.id.widget_ad,
-                adLine(
-                    today,
-                    nepali,
-                    layout.showAdYear,
-                    layout.showAdWeekday
-                )
+                hideAd
+                    ? ""
+                    : adLine(
+                        today,
+                        nepali,
+                        layout.showAdYear,
+                        layout.showAdWeekday
+                    )
             );
         } else {
             views.setTextViewText(R.id.widget_day, "--");
@@ -423,6 +427,7 @@ final class WidgetSupport {
     ) {
         Prefs prefs = new Prefs(context);
         boolean nepali = prefs.isNepali();
+        boolean hideAd = prefs.hideAdEverywhere();
         Theme theme = Theme.byKey(prefs.getTheme());
         LocalDate today = LocalDate.now();
         NepaliDate bs = CalendarLogic.adToBs(today);
@@ -470,9 +475,13 @@ final class WidgetSupport {
             R.id.widget_month_bs_label,
             nepali ? "वि.सं." : "BS"
         );
+        views.setViewVisibility(
+            R.id.widget_month_ad,
+            hideAd ? View.GONE : View.VISIBLE
+        );
         views.setTextViewText(
             R.id.widget_month_ad,
-            CalendarLogic.monthAdRangeLabel(year, month, nepali)
+            hideAd ? "" : CalendarLogic.monthAdRangeLabel(year, month, nepali)
         );
         views.setImageViewResource(
             R.id.widget_month_grid_lines,
@@ -502,10 +511,14 @@ final class WidgetSupport {
 
         for (int row = 0; row < MONTH_ROWS; row++) {
             for (int column = 0; column < 7; column++) {
+                int adId = MONTH_AD_IDS[row][column];
+                views.setViewVisibility(
+                    adId,
+                    hideAd ? View.GONE : View.VISIBLE
+                );
                 int cell = row * 7 + column;
                 int day = cell - start + 1;
                 int bsId = MONTH_BS_IDS[row][column];
-                int adId = MONTH_AD_IDS[row][column];
                 int circleId = MONTH_CIRCLE_IDS[row][column];
                 if (cell >= miniRows * 7) {
                     views.setTextViewText(bsId, "");
@@ -530,7 +543,7 @@ final class WidgetSupport {
                     );
                     views.setTextViewText(
                         adId,
-                        ad == null
+                        hideAd || ad == null
                             ? ""
                             : CalendarLogic.number(ad.getDayOfMonth(), nepali)
                     );
@@ -562,7 +575,7 @@ final class WidgetSupport {
                     );
                     views.setTextViewText(
                         adId,
-                        ad == null
+                        hideAd || ad == null
                             ? ""
                             : CalendarLogic.number(ad.getDayOfMonth(), nepali)
                     );
@@ -590,7 +603,7 @@ final class WidgetSupport {
                     ? theme.warning
                     : adNewYear ? theme.secondary : theme.error;
                 String bsText = CalendarLogic.number(day, nepali);
-                String adText = ad == null
+                String adText = hideAd || ad == null
                     ? ""
                     : CalendarLogic.number(ad.getDayOfMonth(), nepali);
 

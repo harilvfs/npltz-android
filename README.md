@@ -45,7 +45,7 @@ Release APKs use the same signing key, so updates keep your events and settings.
 
 ## Features
 
-- Bikram Sambat month and year views, with the matching AD date under each day.
+- Bikram Sambat month and year views, with optional AD dates under each day.
 - Events, notes and reminders, plus search by BS year, month or full date.
 - Daily date notifications and date, month and greeting widgets.
 - Nine Material 3 themes, four app icon styles, four text sizes and English/Nepali scripts.

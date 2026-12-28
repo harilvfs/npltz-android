@@ -86,6 +86,15 @@
     <string name="size_large">Large</string>
     <string name="size_extra_large">Extra large</string>
     <string name="language_subtitle">Calendar names, dates and labels.</string>
+    <string name="hide_ad">AD dates</string>
+    <string name="hide_ad_subtitle">Choose where Gregorian (AD) dates are hidden.</string>
+    <string name="ad_summary_show">Shown everywhere</string>
+    <string name="ad_summary_calendar">Hidden in calendar only</string>
+    <string name="ad_summary_all">Hidden everywhere</string>
+            <string name="ad_hide_calendar">Hide in calendar</string>
+    <string name="ad_hide_calendar_subtitle">Hide AD dates in the calendar, keep them elsewhere.</string>
+    <string name="ad_hide_all">Hide everywhere</string>
+    <string name="ad_hide_all_subtitle">Hide AD dates across the app, widgets and notifications.</string>
     <string name="clock_24h">24-hour time</string>
     <string name="greeting">Greeting</string>
     <string name="your_name">Your name</string>

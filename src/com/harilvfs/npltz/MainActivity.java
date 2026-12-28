@@ -112,6 +112,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private static final String KEY_DAY = "calendar_day";
     private static final String KEY_MODE = "calendar_mode";
     private static final String KEY_SETTINGS = "settings_open";
+    private static final String KEY_HIDE_AD = "hide_ad_open";
     private static final String KEY_BACKUP = "backup_open";
     private static final String KEY_ABOUT = "about_open";
     private static final String KEY_CHANGELOG = "changelog_open";
@@ -188,6 +189,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private TextView subtitleIcon;
     private TextView subtitleTextSize;
     private TextView subtitleLanguage;
+    private TextView subtitleAd;
     private TextView subtitleName;
     private TextView subtitleEvents;
     private TextView subtitleReminder;
@@ -200,6 +202,16 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private MaterialSwitch switchClock24h;
     private MaterialSwitch switchGreeting;
     private SwipeRefreshLayout settingsRefresh;
+
+    private View hideAdHost;
+    private View hideAdOverlay;
+    private MaterialToolbar hideAdToolbar;
+    private androidx.core.widget.NestedScrollView hideAdScroll;
+    private LinearLayout hideAdList;
+    private View hideAdCalendarRow;
+    private MaterialSwitch switchHideAdCalendar;
+    private MaterialSwitch switchHideAdAll;
+    private boolean syncingHideAd;
 
     private View backupHost;
     private View backupOverlay;
@@ -256,6 +268,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private CalendarView calendar;
     private final Set<String> eventDays = new HashSet<>();
     private boolean settingsOpen;
+    private boolean hideAdOpen;
     private boolean backupOpen;
     private boolean aboutOpen;
     private boolean changelogOpen;
@@ -419,6 +432,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
         settingsOverlay = findViewById(R.id.settings_overlay);
         settingsHost = findViewById(R.id.settings_host);
+        hideAdHost = findViewById(R.id.hide_ad_host);
         backupHost = findViewById(R.id.backup_host);
         aboutHost = findViewById(R.id.about_host);
         changelogHost = findViewById(R.id.changelog_host);
@@ -436,6 +450,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         rootView.postDelayed(() -> {
             ensureSettings();
+            ensureHideAd();
             ensureBackup();
             ensureAbout();
             ensureChangelog();
@@ -471,6 +486,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         subtitleIcon = settingsOverlay.findViewById(R.id.subtitle_icon);
         subtitleTextSize = settingsOverlay.findViewById(R.id.subtitle_text_size);
         subtitleLanguage = settingsOverlay.findViewById(R.id.subtitle_language);
+        subtitleAd = settingsOverlay.findViewById(R.id.subtitle_ad);
         subtitleName = settingsOverlay.findViewById(R.id.subtitle_name);
         subtitleEvents = settingsOverlay.findViewById(R.id.subtitle_events);
         subtitleReminder = settingsOverlay.findViewById(R.id.subtitle_reminder);
@@ -584,6 +600,10 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                     closeAbout();
                     return;
                 }
+                if (hideAdOpen) {
+                    closeHideAd();
+                    return;
+                }
                 if (backupOpen) {
                     closeBackup();
                     return;
@@ -691,6 +711,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         settingsRow(R.id.row_icon, this::openIconSheet);
         settingsRow(R.id.row_text_size, this::openTextSizeSheet);
         settingsRow(R.id.row_language, this::openLanguageSheet);
+        settingsRow(R.id.row_hide_ad, this::openHideAd);
         settingsRow(R.id.row_name, this::openNameDialog);
         settingsRow(R.id.row_events, this::openEventsSheet);
         settingsRow(R.id.row_backup, this::openBackup);
@@ -835,6 +856,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             outState.putInt(KEY_MODE, calendar.getMode());
         }
         outState.putBoolean(KEY_SETTINGS, settingsOpen);
+        outState.putBoolean(KEY_HIDE_AD, hideAdOpen);
         outState.putBoolean(KEY_BACKUP, backupOpen);
         outState.putBoolean(KEY_ABOUT, aboutOpen);
         outState.putBoolean(KEY_CHANGELOG, changelogOpen);
@@ -870,6 +892,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         if (state.getBoolean(KEY_SETTINGS, false)) {
             openSettings(false);
+        }
+        if (state.getBoolean(KEY_HIDE_AD, false)) {
+            openHideAd(false);
         }
         if (state.getBoolean(KEY_BACKUP, false)) {
             openBackup(false);
@@ -945,9 +970,12 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             ? CalendarLogic.number(year, nepali)
             : CalendarLogic.monthName(month, nepali) + " "
                 + CalendarLogic.number(year, nepali);
-        String range = yearMode
-            ? CalendarLogic.yearAdRangeLabel(year, nepali)
-            : CalendarLogic.monthAdRangeLabel(year, month, nepali);
+        boolean hideRange = prefs.hideAdInCalendar();
+        String range = hideRange
+            ? ""
+            : yearMode
+                ? CalendarLogic.yearAdRangeLabel(year, nepali)
+                : CalendarLogic.monthAdRangeLabel(year, month, nepali);
 
         boolean animate = !suppressChromeAnimation
             && lastHeadline != null
@@ -960,7 +988,10 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             rangeView.setAlpha(0.55f);
         }
         headlineView.setText(headline);
-        rangeView.setText(range);
+        rangeView.setVisibility(hideRange ? View.GONE : View.VISIBLE);
+        if (!hideRange) {
+            rangeView.setText(range);
+        }
         if (animate) {
             headlineView.animate()
                 .alpha(1f)
@@ -968,11 +999,13 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                 .withLayer()
                 .setDuration(150)
                 .start();
-            rangeView.animate()
-                .alpha(1f)
-                .withLayer()
-                .setDuration(170)
-                .start();
+            if (!hideRange) {
+                rangeView.animate()
+                    .alpha(1f)
+                    .withLayer()
+                    .setDuration(170)
+                    .start();
+            }
         }
         lastHeadline = headline;
 
@@ -1145,7 +1178,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
         LocalDate ad = CalendarLogic.bsToAd(today.year, today.month, today.day);
         String meta = CalendarLogic.dayName(today.weekday, ne);
-        if (ad != null) {
+        if (ad != null && !prefs.hideAdEverywhere()) {
             meta += " \u00b7 " + CalendarLogic.adShort(ad, ne);
         }
         todayMeta.setText(meta);
@@ -1393,7 +1426,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             CalendarLogic.weekdayOfBs(year, month, day),
             ne
         );
-        if (ad != null) {
+        if (ad != null && !prefs.hideAdEverywhere()) {
             meta += " \u00b7 " + CalendarLogic.adShort(ad, ne);
         }
         items.add(new UpcomingItem(year, month, day, title, meta));
@@ -1429,6 +1462,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             subtitleLanguage.setText(
                 nepali ? "नेपाली (देवनागरी)" : "English (US)"
             );
+        }
+        if (subtitleAd != null) {
+            subtitleAd.setText(hideAdSummary());
         }
         if (subtitleName != null) {
             subtitleName.setText(displayName(prefs.getGreetingName(this)));
@@ -1670,7 +1706,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
         String weekday = CalendarLogic.dayName(selected.weekday, ne);
         String subtitleText = weekday;
-        if (ad != null) {
+        if (ad != null && !prefs.hideAdEverywhere()) {
             String adWeekday = ne ? null : CalendarLogic.adDayName(ad);
             subtitleText += " \u00b7 "
                 + (adWeekday != null ? adWeekday + ", " : "")
@@ -1859,9 +1895,14 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             iconRes = R.drawable.ic_sparkles;
             accent = theme.secondary;
             overline.setText(ne ? "उत्सव" : "CELEBRATION");
+            boolean hideAd = prefs.hideAdEverywhere();
             title.setText(ne
-                ? "नयाँ वर्ष " + CalendarLogic.number(ad.getYear(), true)
-                : "New Year " + ad.getYear());
+                ? hideAd
+                    ? "नयाँ वर्ष"
+                    : "नयाँ वर्ष " + CalendarLogic.number(ad.getYear(), true)
+                : hideAd
+                    ? "New Year"
+                    : "New Year " + ad.getYear());
             greeting.setText(ne
                 ? "नयाँ वर्षको हार्दिक शुभकामना!"
                 : "A brand new year begins. Happy New Year!");
@@ -1883,7 +1924,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         String specialDate = CalendarLogic.monthName(month, ne) + " "
             + CalendarLogic.number(day, ne);
-        if (ad != null) {
+        if (ad != null && !prefs.hideAdEverywhere()) {
             specialDate += " \u00b7 " + CalendarLogic.adShort(ad, ne);
         }
 
@@ -2015,7 +2056,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                 + CalendarLogic.number(date[0], ne);
             String dateSubtitle = dateTitle;
             LocalDate selectedAd = CalendarLogic.bsToAd(date[0], date[1], date[2]);
-            if (selectedAd != null) {
+            if (selectedAd != null && !prefs.hideAdEverywhere()) {
                 dateSubtitle += " \u00b7 " + CalendarLogic.adShort(selectedAd, ne);
             }
             subtitle.setText(dateSubtitle);
@@ -2887,6 +2928,178 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             () -> applyScript("ne"));
 
         showSheet(sheet);
+    }
+
+    private String hideAdSummary() {
+        String mode = prefs.getHideAdMode();
+        if (Prefs.AD_CALENDAR.equals(mode)) {
+            return getString(R.string.ad_summary_calendar);
+        }
+        if (Prefs.AD_ALL.equals(mode)) {
+            return getString(R.string.ad_summary_all);
+        }
+        return getString(R.string.ad_summary_show);
+    }
+
+    private void ensureHideAd() {
+        if (hideAdOverlay != null || hideAdHost == null) {
+            return;
+        }
+        hideAdOverlay = getLayoutInflater().inflate(
+            R.layout.view_hide_ad, (ViewGroup) hideAdHost, false
+        );
+        ((ViewGroup) hideAdHost).addView(hideAdOverlay);
+        hideAdToolbar = hideAdOverlay.findViewById(R.id.hide_ad_toolbar);
+        hideAdScroll = hideAdOverlay.findViewById(R.id.hide_ad_scroll);
+        hideAdList = hideAdOverlay.findViewById(R.id.hide_ad_list);
+        hideAdCalendarRow = hideAdOverlay.findViewById(R.id.row_hide_ad_calendar);
+        switchHideAdCalendar = hideAdOverlay.findViewById(R.id.switch_hide_ad_calendar);
+        switchHideAdAll = hideAdOverlay.findViewById(R.id.switch_hide_ad_all);
+        Ui.applyTypography(hideAdOverlay);
+        hideAdToolbar.setNavigationOnClickListener(view -> closeHideAd());
+        row(hideAdOverlay, R.id.row_hide_ad_calendar, view -> {
+            if (switchHideAdCalendar.isEnabled()) {
+                switchHideAdCalendar.toggle();
+            }
+        });
+        row(hideAdOverlay, R.id.row_hide_ad_all,
+            view -> switchHideAdAll.toggle());
+        switchHideAdCalendar.setOnCheckedChangeListener((button, checked) -> {
+            if (syncingHideAd) {
+                return;
+            }
+            applyHideAdMode(checked ? Prefs.AD_CALENDAR : Prefs.AD_SHOW);
+        });
+        switchHideAdAll.setOnCheckedChangeListener((button, checked) -> {
+            if (syncingHideAd) {
+                return;
+            }
+            applyHideAdMode(checked ? Prefs.AD_ALL : Prefs.AD_SHOW);
+        });
+        refreshHideAdScreen();
+        if (lastBars != null) {
+            applyHideAdInsets(lastBars);
+        }
+    }
+
+    private void refreshHideAdScreen() {
+        if (hideAdOverlay == null
+            || switchHideAdCalendar == null
+            || switchHideAdAll == null) {
+            return;
+        }
+        boolean all = prefs.hideAdEverywhere();
+        syncingHideAd = true;
+        switchHideAdAll.setChecked(all);
+        switchHideAdCalendar.setChecked(prefs.hideAdInCalendar());
+        switchHideAdCalendar.setEnabled(!all);
+        syncingHideAd = false;
+        if (hideAdCalendarRow != null) {
+            hideAdCalendarRow.setAlpha(all ? 0.55f : 1f);
+        }
+    }
+
+    private void openHideAd() {
+        openHideAd(true);
+    }
+
+    private void openHideAd(boolean animate) {
+        if (hideAdHost == null) {
+            return;
+        }
+        ensureHideAd();
+        if (hideAdOverlay == null) {
+            return;
+        }
+        hideAdOpen = true;
+        refreshHideAdScreen();
+        hideAdHost.setVisibility(View.VISIBLE);
+        hideAdOverlay.setVisibility(View.VISIBLE);
+        hideAdOverlay.bringToFront();
+        if (animate) {
+            hideAdOverlay.setAlpha(0f);
+            hideAdOverlay.setTranslationY(dp(12));
+            hideAdOverlay.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .withLayer()
+                .setDuration(200)
+                .start();
+        } else {
+            hideAdOverlay.setAlpha(1f);
+            hideAdOverlay.setTranslationY(0f);
+        }
+    }
+
+    private void closeHideAd() {
+        if (hideAdOverlay == null) {
+            return;
+        }
+        hideAdOpen = false;
+        hideAdOverlay.animate()
+            .alpha(0f)
+            .translationY(dp(12))
+            .withLayer()
+            .setDuration(140)
+            .withEndAction(() -> {
+                hideAdOverlay.setVisibility(View.GONE);
+                hideAdOverlay.setAlpha(1f);
+                hideAdOverlay.setTranslationY(0f);
+                if (hideAdHost != null) {
+                    hideAdHost.setVisibility(View.GONE);
+                }
+            })
+            .start();
+    }
+
+    private void applyHideAdInsets(androidx.core.graphics.Insets bars) {
+        if (hideAdToolbar == null) {
+            return;
+        }
+        int baseActionBar = actionBarSize();
+        ViewGroup.LayoutParams params = hideAdToolbar.getLayoutParams();
+        if (params != null) {
+            params.height = baseActionBar + bars.top;
+            hideAdToolbar.setLayoutParams(params);
+        }
+        hideAdToolbar.setPadding(
+            dp(8) + bars.left,
+            bars.top,
+            dp(8) + bars.right,
+            0
+        );
+        hideAdList.setPadding(
+            dp(20) + bars.left,
+            dp(8),
+            dp(20) + bars.right,
+            0
+        );
+        hideAdScroll.setPadding(
+            0,
+            0,
+            0,
+            dp(32) + bars.bottom
+        );
+    }
+
+    private void applyHideAdMode(String mode) {
+        String normalized = Prefs.normalizeHideAdMode(mode);
+        if (normalized.equals(prefs.getHideAdMode())) {
+            return;
+        }
+        prefs.setHideAdMode(normalized);
+        if (calendar != null) {
+            calendar.setHideAd(prefs.hideAdInCalendar());
+        }
+        refreshChrome();
+        refreshHomeDashboard();
+        if (introOverlay != null) {
+            populateIntroPreview();
+        }
+        refreshSummaries();
+        refreshHideAdScreen();
+        NotificationScheduler.refresh(this);
+        WidgetSupport.refreshAll(this);
     }
 
     private void addOptionRow(LinearLayout list, CharSequence preview, String name,
@@ -3966,7 +4179,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (todayMeta != null) {
             String meta = CalendarLogic.dayName(today.weekday, ne);
             LocalDate ad = CalendarLogic.bsToAd(today.year, today.month, today.day);
-            if (ad != null) {
+            if (ad != null && !prefs.hideAdEverywhere()) {
                 meta += " \u00b7 " + CalendarLogic.adShort(ad, ne);
             }
             todayMeta.setText(meta);
@@ -3981,9 +4194,13 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         TextView rangeLabel = introOverlay.findViewById(R.id.intro_calendar_range);
         if (rangeLabel != null) {
-            rangeLabel.setText(
-                CalendarLogic.monthAdRangeLabel(today.year, today.month, ne)
-            );
+            boolean hideRange = prefs.hideAdInCalendar();
+            rangeLabel.setVisibility(hideRange ? View.GONE : View.VISIBLE);
+            if (!hideRange) {
+                rangeLabel.setText(
+                    CalendarLogic.monthAdRangeLabel(today.year, today.month, ne)
+                );
+            }
         }
 
         FrameLayout calendarHost = introOverlay.findViewById(
@@ -4003,6 +4220,10 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 )
             );
+        } else if (calendarHost != null
+            && calendarHost.getChildAt(0) instanceof CalendarView) {
+            ((CalendarView) calendarHost.getChildAt(0))
+                .setHideAd(prefs.hideAdInCalendar());
         }
     }
 
@@ -4543,6 +4764,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
             if (settingsOverlay != null) {
                 applySettingsInsets(bars);
+            }
+            if (hideAdOverlay != null) {
+                applyHideAdInsets(bars);
             }
             if (backupOverlay != null) {
                 applyBackupInsets(bars);

@@ -27,6 +27,10 @@ public final class Prefs {
     private static final String KEY_BACKUP_MINUTE = "backup_minute";
     private static final String KEY_INTRO_SEEN = "intro_seen";
     private static final String KEY_APP_ICON = "app_icon";
+    private static final String KEY_HIDE_AD = "hide_ad";
+    public static final String AD_SHOW = "show";
+    public static final String AD_CALENDAR = "calendar";
+    public static final String AD_ALL = "all";
     private static final int DEFAULT_BACKUP_HOUR = 2;
 
     private final SharedPreferences prefs;
@@ -217,5 +221,28 @@ public final class Prefs {
 
     public void setAppIcon(String key) {
         apply(prefs.edit().putString(KEY_APP_ICON, AppIcon.byKey(key).key));
+    }
+
+    public String getHideAdMode() {
+        return normalizeHideAdMode(prefs.getString(KEY_HIDE_AD, AD_SHOW));
+    }
+
+    public void setHideAdMode(String mode) {
+        apply(prefs.edit().putString(KEY_HIDE_AD, normalizeHideAdMode(mode)));
+    }
+
+    public boolean hideAdInCalendar() {
+        return !AD_SHOW.equals(getHideAdMode());
+    }
+
+    public boolean hideAdEverywhere() {
+        return AD_ALL.equals(getHideAdMode());
+    }
+
+    public static String normalizeHideAdMode(String mode) {
+        if (AD_CALENDAR.equals(mode) || AD_ALL.equals(mode)) {
+            return mode;
+        }
+        return AD_SHOW;
     }
 }
