@@ -51,6 +51,8 @@ public final class CalendarView extends View {
 
     private Theme theme;
     private int mode = MODE_MONTH;
+    private static final float CONTENT_SCALE = 1.1f;
+
     private boolean compact;
     private boolean hideAd;
     private boolean interactive = true;
@@ -801,8 +803,9 @@ public final class CalendarView extends View {
             ? rect.centerY() - dp(2f) * textScale
             : hideAd ? rect.centerY() : rect.centerY() - dp(4f) * textScale;
         float adY = rect.centerY() + dp(11f) * textScale;
-        float tileWidth = Math.min(sp(36f), rect.width() - dp(2));
-        float tileHeight = Math.min(sp(36f), rect.height() - dp(2));
+        float tileBase = compact ? sp(36f) : sp(36f * CONTENT_SCALE);
+        float tileWidth = Math.min(tileBase, rect.width() - dp(2));
+        float tileHeight = Math.min(tileBase, rect.height() - dp(2));
         float tileLeft = centerX - tileWidth / 2f;
         float tileTop = rect.centerY() - tileHeight / 2f;
         float tileRight = centerX + tileWidth / 2f;
@@ -882,14 +885,15 @@ public final class CalendarView extends View {
         }
 
         float daySize = compact ? 15.5f
-            : Math.max(16f, Math.min(20f, rect.width() / density * 0.44f));
+            : Math.max(16f, Math.min(20f, rect.width() / density * 0.44f))
+                * CONTENT_SCALE;
         String dayLabel = CalendarLogic.number(day, nepali);
         drawText(canvas, dayLabel, centerX, circleY, daySize,
             dayColor, isSelected || isToday || special ? sansBold : sansMedium,
             Paint.Align.CENTER);
 
         if (!hideAd && adDay > 0 && !compact) {
-            float adSize = Math.max(9.5f, 10.5f * scale);
+            float adSize = Math.max(9.5f, 10.5f * scale) * CONTENT_SCALE;
             String adLabel = CalendarLogic.number(adDay, nepali);
             drawText(canvas, adLabel, centerX, adY, adSize, adColor, sans,
                 Paint.Align.CENTER);
@@ -935,7 +939,7 @@ public final class CalendarView extends View {
                 ? theme.error
                 : i == 0 ? theme.yellow : theme.onSurfaceVariant;
             String label = CalendarLogic.weekdayShort(i, nepali);
-            float size = compact ? 10.5f : 12f;
+            float size = compact ? 10.5f : 12f * CONTENT_SCALE;
             paint.setLetterSpacing(nepali ? 0f : 0.08f);
             drawText(canvas, label, left + (i + 0.5f) * cellWidth,
                 top + dp(compact ? 13 : 24), size, color, sansMedium, Paint.Align.CENTER);
@@ -1151,7 +1155,8 @@ public final class CalendarView extends View {
             ? rect.centerY() - dp(2f) * textScale
             : hideAd ? rect.centerY() : rect.centerY() - dp(4f) * textScale;
         float daySize = compact ? 15.5f
-            : Math.max(16f, Math.min(20f, rect.width() / density * 0.44f));
+            : Math.max(16f, Math.min(20f, rect.width() / density * 0.44f))
+                * CONTENT_SCALE;
         int color = Theme.soft(theme.onSurfaceVariant, compact ? 0x70 : 0x88);
         drawText(canvas, CalendarLogic.number(day, nepali), centerX, circleY, daySize,
             color, sansMedium, Paint.Align.CENTER);
@@ -1164,7 +1169,7 @@ public final class CalendarView extends View {
         }
         drawText(canvas, CalendarLogic.number(ad.getDayOfMonth(), nepali),
             centerX, rect.centerY() + dp(11f) * textScale,
-            Math.max(9.5f, 10.5f * scale),
+            Math.max(9.5f, 10.5f * scale) * CONTENT_SCALE,
             Theme.soft(theme.onSurfaceVariant, 0x60), sans, Paint.Align.CENTER);
     }
 
