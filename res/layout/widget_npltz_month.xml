@@ -205,14 +205,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_0"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -250,14 +248,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_1"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -295,14 +291,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_2"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -340,14 +334,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_3"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -385,14 +377,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_4"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -430,14 +420,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_5"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -475,14 +463,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_0_6"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -527,14 +513,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_0"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -572,14 +556,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_1"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -617,14 +599,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_2"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -662,14 +642,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_3"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -707,14 +685,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_4"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -752,14 +728,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_5"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -797,14 +771,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_1_6"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -849,14 +821,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_0"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -894,14 +864,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_1"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -939,14 +907,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_2"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -984,14 +950,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_3"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1029,14 +993,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_4"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1074,14 +1036,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_5"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1119,14 +1079,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_2_6"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1171,14 +1129,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_0"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1216,14 +1172,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_1"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1261,14 +1215,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_2"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1306,14 +1258,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_3"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1351,14 +1301,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_4"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1396,14 +1344,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_5"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1441,14 +1387,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_3_6"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1493,14 +1437,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_0"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1538,14 +1480,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_1"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1583,14 +1523,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_2"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1628,14 +1566,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_3"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1673,14 +1609,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_4"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1718,14 +1652,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_5"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1763,14 +1695,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_4_6"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1816,14 +1746,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_0"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1861,14 +1789,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_1"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1906,14 +1832,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_2"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1951,14 +1875,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_3"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -1996,14 +1918,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_4"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -2041,14 +1961,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_5"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -2086,14 +2004,12 @@
 
                     <ImageView
                         android:id="@+id/widget_month_c_5_6"
-                        android:layout_width="26dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="28sp"
+                        android:layout_height="28sp"
                         android:layout_gravity="center"
-                        android:layout_marginTop="3dp"
-                        android:layout_marginBottom="3dp"
                         android:contentDescription="@null"
                         android:scaleType="fitXY"
-                        android:src="@drawable/widget_day_tile"
+                        android:src="@android:color/transparent"
                         android:visibility="gone" />
 
                     <LinearLayout

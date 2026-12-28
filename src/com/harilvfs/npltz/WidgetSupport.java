@@ -9,6 +9,11 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.View;
@@ -176,6 +181,18 @@ final class WidgetSupport {
         boolean nepali = prefs.isNepali();
         boolean hideAd = prefs.hideAdEverywhere();
         Theme theme = Theme.byKey(prefs.getTheme());
+        int tilePx = Math.max(
+            1,
+            Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_SP,
+                28f,
+                context.getResources().getDisplayMetrics()
+            ))
+        );
+        float strokePx = Math.max(
+            1f,
+            1.2f * context.getResources().getDisplayMetrics().density
+        );
         LocalDate today = LocalDate.now();
         NepaliDate bs = CalendarLogic.adToBs(today);
 
@@ -429,6 +446,18 @@ final class WidgetSupport {
         boolean nepali = prefs.isNepali();
         boolean hideAd = prefs.hideAdEverywhere();
         Theme theme = Theme.byKey(prefs.getTheme());
+        int tilePx = Math.max(
+            1,
+            Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_SP,
+                28f,
+                context.getResources().getDisplayMetrics()
+            ))
+        );
+        float strokePx = Math.max(
+            1f,
+            1.2f * context.getResources().getDisplayMetrics().density
+        );
         LocalDate today = LocalDate.now();
         NepaliDate bs = CalendarLogic.adToBs(today);
 
@@ -509,6 +538,10 @@ final class WidgetSupport {
             );
         }
 
+        Bitmap todayTile = null;
+        Bitmap warningTile = null;
+        Bitmap secondaryTile = null;
+        Bitmap errorTile = null;
         for (int row = 0; row < MONTH_ROWS; row++) {
             for (int column = 0; column < 7; column++) {
                 int adId = MONTH_AD_IDS[row][column];
@@ -634,23 +667,41 @@ final class WidgetSupport {
                 views.setTextViewText(adId, adText);
                 views.setTextColor(bsId, dayColor);
                 views.setTextColor(adId, adColor);
+                int marker = newYear ? 1 : adNewYear ? 2 : birthday ? 3 : 0;
                 if (isToday) {
-                    views.setImageViewResource(
-                        circleId,
-                        R.drawable.widget_day_tile
-                    );
-                    views.setInt(circleId, "setColorFilter", theme.primary);
+                    if (todayTile == null) {
+                        todayTile = dayTileBitmap(
+                            tilePx, theme.primary, Color.TRANSPARENT, 0f,
+                            specialAccent, marker
+                        );
+                    }
+                    views.setImageViewBitmap(circleId, todayTile);
                     views.setViewVisibility(circleId, View.VISIBLE);
                 } else if (special) {
-                    views.setImageViewResource(
-                        circleId,
-                        R.drawable.widget_day_special
-                    );
-                    views.setInt(
-                        circleId,
-                        "setColorFilter",
-                        specialAccent
-                    );
+                    Bitmap tile;
+                    if (specialAccent == theme.warning) {
+                        if (warningTile == null) {
+                            warningTile = specialTileBitmap(
+                                tilePx, specialAccent, strokePx, marker
+                            );
+                        }
+                        tile = warningTile;
+                    } else if (specialAccent == theme.secondary) {
+                        if (secondaryTile == null) {
+                            secondaryTile = specialTileBitmap(
+                                tilePx, specialAccent, strokePx, marker
+                            );
+                        }
+                        tile = secondaryTile;
+                    } else {
+                        if (errorTile == null) {
+                            errorTile = specialTileBitmap(
+                                tilePx, specialAccent, strokePx, marker
+                            );
+                        }
+                        tile = errorTile;
+                    }
+                    views.setImageViewBitmap(circleId, tile);
                     views.setViewVisibility(circleId, View.VISIBLE);
                 } else {
                     views.setViewVisibility(circleId, View.GONE);
@@ -659,6 +710,119 @@ final class WidgetSupport {
         }
 
         manager.updateAppWidget(appWidgetId, views);
+    }
+
+    private static Bitmap specialTileBitmap(
+        int sizePx, int accent, float strokePx, int marker
+    ) {
+        return dayTileBitmap(
+            sizePx,
+            Theme.soft(accent, 0x12),
+            Theme.soft(accent, 0x8A),
+            strokePx,
+            accent,
+            marker
+        );
+    }
+
+    private static Bitmap dayTileBitmap(
+        int sizePx, int fill, int stroke, float strokePx, int accent, int marker
+    ) {
+        Bitmap bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        float radius = sizePx / 3f;
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        if (Color.alpha(fill) > 0) {
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(fill);
+            canvas.drawRoundRect(0f, 0f, sizePx, sizePx, radius, radius, paint);
+        }
+        if (strokePx > 0f) {
+            float inset = strokePx / 2f;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(strokePx);
+            paint.setColor(stroke);
+            canvas.drawRoundRect(
+                inset, inset, sizePx - inset, sizePx - inset,
+                radius, radius, paint
+            );
+        }
+        if (marker > 0) {
+            float cx = sizePx * 0.22f;
+            float cy = sizePx * 0.22f;
+            float mark = sizePx * 0.085f;
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(accent);
+            if (marker == 1) {
+                drawStar(canvas, paint, cx, cy, mark * 1.15f);
+            } else if (marker == 2) {
+                drawSparkle(canvas, paint, cx, cy, mark);
+            } else {
+                drawHeart(canvas, paint, cx, cy, mark * 0.95f);
+            }
+        }
+        return bitmap;
+    }
+
+    private static void drawStar(
+        Canvas canvas, Paint paint, float cx, float cy, float outer
+    ) {
+        Path path = new Path();
+        float inner = outer * 0.46f;
+        for (int i = 0; i < 10; i++) {
+            double angle = -Math.PI / 2 + i * Math.PI / 5;
+            float r = (i % 2 == 0) ? outer : inner;
+            float x = cx + (float) Math.cos(angle) * r;
+            float y = cy + (float) Math.sin(angle) * r;
+            if (i == 0) {
+                path.moveTo(x, y);
+            } else {
+                path.lineTo(x, y);
+            }
+        }
+        path.close();
+        canvas.drawPath(path, paint);
+    }
+
+    private static void drawSparkle(
+        Canvas canvas, Paint paint, float cx, float cy, float size
+    ) {
+        Path path = new Path();
+        float x = cx - size * 0.9f;
+        float y = cy + size * 0.25f;
+        path.moveTo(x, y - size);
+        path.quadTo(x, y, x + size, y);
+        path.quadTo(x, y, x, y + size);
+        path.quadTo(x, y, x - size, y);
+        path.quadTo(x, y, x, y - size);
+        float sx = cx + size * 1.1f;
+        float sy = cy - size * 0.85f;
+        float s = size * 0.32f;
+        path.moveTo(sx, sy - s);
+        path.quadTo(sx, sy, sx + s, sy);
+        path.quadTo(sx, sy, sx, sy + s);
+        path.quadTo(sx, sy, sx - s, sy);
+        path.quadTo(sx, sy, sx, sy - s);
+        canvas.drawPath(path, paint);
+    }
+
+    private static void drawHeart(
+        Canvas canvas, Paint paint, float cx, float cy, float size
+    ) {
+        Path path = new Path();
+        path.moveTo(cx, cy + size);
+        path.cubicTo(
+            cx - size * 1.8f, cy - size * 0.4f,
+            cx - size * 0.9f, cy - size * 1.4f,
+            cx, cy - size * 0.55f
+        );
+        path.cubicTo(
+            cx + size * 0.9f, cy - size * 1.4f,
+            cx + size * 1.8f, cy - size * 0.4f,
+            cx, cy + size
+        );
+        path.close();
+        canvas.drawPath(path, paint);
     }
 
     static void updateAll(Context context) {

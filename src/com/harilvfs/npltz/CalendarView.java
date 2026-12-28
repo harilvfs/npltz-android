@@ -153,12 +153,16 @@ public final class CalendarView extends View {
     }
 
     private float cellHeight(float width) {
+        float textScale = scaledDensity / density;
         if (compact) {
-            return dp(30);
+            return dp(30f * textScale);
         }
         float inner = width - getPaddingLeft() - getPaddingRight();
         float cellWidth = inner > 0 ? inner / 7f : dp(44);
-        return Math.max(dp(44), Math.min(dp(58), cellWidth));
+        return Math.max(
+            dp(44f) * textScale,
+            Math.min(dp(58f) * textScale, cellWidth)
+        );
     }
 
     public int getMode() {
@@ -785,21 +789,26 @@ public final class CalendarView extends View {
 
     private void drawDay(Canvas canvas, RectF rect, int day, int column, boolean isToday,
                          boolean isSelected) {
+        float textScale = scaledDensity / density;
         float centerX = rect.centerX();
         float size = Math.min(rect.width(), rect.height());
-        float radius = compact ? dp(11.5f) : Math.min(dp(23), size * 0.46f);
+        float radius = compact
+            ? dp(11.5f) * textScale
+            : Math.min(dp(23), size * 0.46f);
         float radiusDp = radius / density;
         float scale = radiusDp / 23f;
-        float circleY = compact ? rect.centerY() - dp(2)
-            : hideAd ? rect.centerY() : rect.centerY() - dp(4);
-        float adY = rect.centerY() + dp(11);
-        float tileWidth = Math.min(dp(36), rect.width() - dp(2));
-        float tileHeight = Math.min(dp(36), rect.height() - dp(2));
+        float circleY = compact
+            ? rect.centerY() - dp(2f) * textScale
+            : hideAd ? rect.centerY() : rect.centerY() - dp(4f) * textScale;
+        float adY = rect.centerY() + dp(11f) * textScale;
+        float tileWidth = Math.min(sp(36f), rect.width() - dp(2));
+        float tileHeight = Math.min(sp(36f), rect.height() - dp(2));
         float tileLeft = centerX - tileWidth / 2f;
         float tileTop = rect.centerY() - tileHeight / 2f;
         float tileRight = centerX + tileWidth / 2f;
         float tileBottom = rect.centerY() + tileHeight / 2f;
-        float tileCorner = dp(12);
+        float tileCorner = Math.min(tileWidth, tileHeight) / 3f;
+        float tileScale = Math.min(tileWidth, tileHeight) / dp(36f);
 
         boolean newYear = CalendarLogic.isNewYear(viewMonth, day);
         boolean adNewYear = isAdNewYear(day);
@@ -835,7 +844,7 @@ public final class CalendarView extends View {
 
         if (special && (isToday || isSelected)) {
             if (compact) {
-                strokeCircle(canvas, centerX, circleY, radius + dp(2f),
+                strokeCircle(canvas, centerX, circleY, radius + dp(2f) * textScale,
                     Theme.soft(accent, 0xB0), 1.2f);
             } else {
                 strokeRoundRect(canvas, tileLeft, tileTop, tileRight, tileBottom,
@@ -888,30 +897,33 @@ public final class CalendarView extends View {
 
         boolean hasEvent = host != null && host.hasEvents(viewYear, viewMonth, day);
         if (hasEvent) {
-            float dotRadius = dp(compact ? 1.8f : 2.4f);
+            float dotRadius = compact
+                ? dp(1.8f) * textScale
+                : dp(2.4f * scale * tileScale);
             float dotX;
             float dotY;
             if (compact) {
-                float offset = radius + dp(3f);
+                float offset = radius + dp(3f) * textScale;
                 dotX = centerX + offset * 0.7071f;
                 dotY = Math.max(dp(3f), circleY - offset * 0.7071f);
             } else {
-                dotX = tileRight - dp(5f);
-                dotY = tileTop + dp(5f);
+                dotX = tileRight - dp(5f * scale * tileScale);
+                dotY = tileTop + dp(5f * scale * tileScale);
             }
             fillCircle(canvas, dotX, dotY, dotRadius,
                 isToday ? theme.onPrimary : theme.warning);
         }
 
         if (special && !compact) {
-            float markX = tileLeft + dp(3f);
-            float markY = tileTop + dp(3f);
+            float markScale = scale * tileScale;
+            float markX = tileLeft + dp(3f * markScale);
+            float markY = tileTop + dp(3f * markScale);
             if (newYear) {
-                drawStar(canvas, markX, markY, dp(4.2f * scale), accent);
+                drawStar(canvas, markX, markY, dp(4.2f * markScale), accent);
             } else if (adNewYear) {
-                drawSparkle(canvas, markX, markY, dp(4.0f * scale), accent);
+                drawSparkle(canvas, markX, markY, dp(4.0f * markScale), accent);
             } else {
-                drawHeart(canvas, markX, markY, dp(3.2f * scale), accent);
+                drawHeart(canvas, markX, markY, dp(3.2f * markScale), accent);
             }
         }
     }
@@ -1127,13 +1139,17 @@ public final class CalendarView extends View {
     }
 
     private void drawAdjacentDay(Canvas canvas, RectF rect, int day, int year, int month) {
+        float textScale = scaledDensity / density;
         float centerX = rect.centerX();
         float size = Math.min(rect.width(), rect.height());
-        float radius = compact ? dp(11.5f) : Math.min(dp(23), size * 0.46f);
+        float radius = compact
+            ? dp(11.5f) * textScale
+            : Math.min(dp(23), size * 0.46f);
         float radiusDp = radius / density;
         float scale = radiusDp / 23f;
-        float circleY = compact ? rect.centerY() - dp(2)
-            : hideAd ? rect.centerY() : rect.centerY() - dp(4);
+        float circleY = compact
+            ? rect.centerY() - dp(2f) * textScale
+            : hideAd ? rect.centerY() : rect.centerY() - dp(4f) * textScale;
         float daySize = compact ? 15.5f
             : Math.max(16f, Math.min(20f, rect.width() / density * 0.44f));
         int color = Theme.soft(theme.onSurfaceVariant, compact ? 0x70 : 0x88);
@@ -1147,13 +1163,17 @@ public final class CalendarView extends View {
             return;
         }
         drawText(canvas, CalendarLogic.number(ad.getDayOfMonth(), nepali),
-            centerX, rect.centerY() + dp(11),
+            centerX, rect.centerY() + dp(11f) * textScale,
             Math.max(9.5f, 10.5f * scale),
             Theme.soft(theme.onSurfaceVariant, 0x60), sans, Paint.Align.CENTER);
     }
 
     private int dp(float value) {
         return Math.round(value * density);
+    }
+
+    private float sp(float value) {
+        return value * scaledDensity;
     }
 
     private void drawText(Canvas canvas, String text, float x, float centerY, float sizeSp,
