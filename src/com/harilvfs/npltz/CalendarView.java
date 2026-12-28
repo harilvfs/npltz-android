@@ -798,33 +798,31 @@ public final class CalendarView extends View {
             ? theme.warning
             : adNewYear ? theme.secondary : theme.error;
 
-        if (special && !isSelected && !isToday) {
-            fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
-                tileBottom, tileCorner, Theme.soft(accent, 0x12));
-            strokeDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
-                tileBottom, tileCorner, Theme.soft(accent, 0x8A), 1.2f);
-        }
-
-        if (isSelected) {
+        if (isToday) {
             fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
                 tileBottom, tileCorner, theme.primary);
             if (pressedDay == day) {
                 fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
                     tileBottom, tileCorner, Theme.soft(theme.onPrimary, 0x24));
             }
-        } else if (isToday) {
+        } else if (isSelected) {
             strokeDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
                 tileBottom, tileCorner, theme.primary, 1.2f);
             if (pressedDay == day) {
                 fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
                     tileBottom, tileCorner, Theme.soft(theme.primary, 0x1F));
             }
+        } else if (special) {
+            fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
+                tileBottom, tileCorner, Theme.soft(accent, 0x12));
+            strokeDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
+                tileBottom, tileCorner, Theme.soft(accent, 0x8A), 1.2f);
         } else if (pressedDay == day) {
             fillDayShape(canvas, centerX, circleY, radius, tileLeft, tileTop, tileRight,
                 tileBottom, tileCorner, Theme.soft(theme.primary, 0x1F));
         }
 
-        if (special && (isSelected || isToday)) {
+        if (special && (isToday || isSelected)) {
             if (compact) {
                 strokeCircle(canvas, centerX, circleY, radius + dp(2f),
                     Theme.soft(accent, 0xB0), 1.2f);
@@ -835,9 +833,9 @@ public final class CalendarView extends View {
         }
 
         int dayColor;
-        if (isSelected) {
+        if (isToday) {
             dayColor = theme.onPrimary;
-        } else if (isToday) {
+        } else if (isSelected) {
             dayColor = theme.primary;
         } else if (special) {
             dayColor = accent;
@@ -851,9 +849,9 @@ public final class CalendarView extends View {
 
         int adDay = compact ? -1 : adDayOfMonth(day);
         int adColor;
-        if (isSelected) {
+        if (isToday) {
             adColor = Theme.soft(theme.onPrimary, 0xD0);
-        } else if (isToday) {
+        } else if (isSelected) {
             adColor = theme.primary;
         } else if (column == 6) {
             adColor = Theme.soft(theme.error, 0xB0);
@@ -891,7 +889,7 @@ public final class CalendarView extends View {
                 dotY = tileTop + dp(5f);
             }
             fillCircle(canvas, dotX, dotY, dotRadius,
-                isSelected ? theme.onPrimary : theme.warning);
+                isToday ? theme.onPrimary : theme.warning);
         }
 
         if (special && !compact) {
