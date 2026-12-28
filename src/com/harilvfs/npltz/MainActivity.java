@@ -2991,7 +2991,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         boolean all = prefs.hideAdEverywhere();
         syncingHideAd = true;
         switchHideAdAll.setChecked(all);
-        switchHideAdCalendar.setChecked(prefs.hideAdInCalendar());
+        switchHideAdCalendar.setChecked(
+            !all && Prefs.AD_CALENDAR.equals(prefs.getHideAdMode())
+        );
         switchHideAdCalendar.setEnabled(!all);
         syncingHideAd = false;
         if (hideAdCalendarRow != null) {
