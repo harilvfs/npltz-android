@@ -1,0 +1,13 @@
+Add AD date visibility controls
+Refresh icons with rounded material symbols
+Enlarge homepage calendar content
+Redesign release notes page
+Add page transitions and material polish
+Replace search sheet with inline search
+Keep today highlighted when selecting another day
+Support GitHub downloads on Android 5 (#32)
+Scale highlights with font size
+Keep calendar switch unchecked when hiding everywhere
+Center title and add Android 5.0+ badge
+Add changelog heading
+Bump metadata to 3.0.0

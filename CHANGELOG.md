@@ -1,3 +1,55 @@
+# npltz-android
+
+A clean native Nepali calendar for Android.
+
+## [4.0.0](https://github.com/harilvfs/npltz-android/compare/v3.0.0...v4.0.0) - 2026-12-29
+
+
+### 🚀 Features
+
+
+- [1b17eb4](https://github.com/harilvfs/npltz-android/commit/1b17eb462f45452d9a58afcb713c126fe6f43b4c)  *(settings)* Add AD date visibility controls by @harilvfs
+
+- [02193f3](https://github.com/harilvfs/npltz-android/commit/02193f3e2d062b177abc4ef145228a5caefb2a34)  *(ui)* Refresh icons with rounded material symbols by @harilvfs
+
+- [88e1cbb](https://github.com/harilvfs/npltz-android/commit/88e1cbbddc230261c7139810e10731ac15bb34a4)  *(calendar)* Enlarge homepage calendar content by @harilvfs
+
+- [2d68edd](https://github.com/harilvfs/npltz-android/commit/2d68edd3ea127b092ed8a738e59f921a87c3992e)  *(changelog)* Redesign release notes page by @harilvfs
+
+- [1498213](https://github.com/harilvfs/npltz-android/commit/149821366fbb34471001d78e0b3946a6aa8ed4d2)  *(ui)* Add page transitions and material polish by @harilvfs
+
+- [c34f903](https://github.com/harilvfs/npltz-android/commit/c34f90302076069b2971ce5e91c560bc580df234)  *(ui)* Replace search sheet with inline search by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [bc5b689](https://github.com/harilvfs/npltz-android/commit/bc5b689282e5d9de6bc78e9c30d02f59c9868c8e)  *(calendar)* Keep today highlighted when selecting another day by @harilvfs
+
+- [1c02ea0](https://github.com/harilvfs/npltz-android/commit/1c02ea03d1d1ee7c0d4c0babda19e27b149ea98f)  *(updates)* Support GitHub downloads on Android 5 (#32) by @harilvfs in [#32](https://github.com/harilvfs/npltz-android/pull/32)
+
+- [f3432e5](https://github.com/harilvfs/npltz-android/commit/f3432e57f41fc5f32d2c02c8b809a0ed3455df62)  *(calendar)* Scale highlights with font size by @harilvfs
+
+- [b936bf6](https://github.com/harilvfs/npltz-android/commit/b936bf6b3f92fcb8fd40cacf4f112f1f89af9541)  *(settings)* Keep calendar switch unchecked when hiding everywhere by @harilvfs
+
+
+
+### 📚 Documentation
+
+
+- [d90ff2e](https://github.com/harilvfs/npltz-android/commit/d90ff2ea68a4594a4004bbcdb700197df6b4297a)  *(readme)* Center title and add Android 5.0+ badge by @harilvfs
+
+- [096a040](https://github.com/harilvfs/npltz-android/commit/096a04019af55916edd0fbaebda2eddf9941e6f7)  *(changelog)* Add changelog heading by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [faf13d5](https://github.com/harilvfs/npltz-android/commit/faf13d5d0f2adeb232270b10f253062471f42ce6)  *(fdroid)* Bump metadata to 3.0.0 by @actions-user
+
+
 
 ## [3.0.0](https://github.com/harilvfs/npltz-android/compare/v2.0.0...v3.0.0) - 2026-12-27
 
