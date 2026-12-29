@@ -36,6 +36,7 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.text.style.RelativeSizeSpan;
 import android.util.TypedValue;
 import android.view.GestureDetector;
 import android.view.Gravity;
@@ -47,6 +48,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.PathInterpolator;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -156,7 +158,23 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
     private View rootView;
     private AppBarLayout appBar;
+    private View homeBar;
     private MaterialToolbar toolbar;
+    private LinearLayout searchBar;
+    private EditText searchInput;
+    private MaterialButton searchBack;
+    private MaterialButton searchClear;
+    private MaterialButton searchSubmit;
+    private boolean searchOpen;
+    private View settingsBar;
+    private LinearLayout settingsSearchBar;
+    private EditText settingsSearchInput;
+    private MaterialButton settingsSearchBack;
+    private MaterialButton settingsSearchClear;
+    private TextView settingsEmpty;
+    private View settingsStarNote;
+    private boolean settingsSearchOpen;
+    private boolean settingsAutostartAvailable;
     private androidx.core.widget.NestedScrollView homeScroll;
     private LinearLayout homeContent;
     private MaterialButton previousMonth;
@@ -411,7 +429,13 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
     private void bindViews() {
         appBar = findViewById(R.id.app_bar);
+        homeBar = findViewById(R.id.home_bar);
         toolbar = findViewById(R.id.toolbar);
+        searchBar = findViewById(R.id.search_bar);
+        searchInput = findViewById(R.id.search_input);
+        searchBack = findViewById(R.id.search_back);
+        searchClear = findViewById(R.id.search_clear);
+        searchSubmit = findViewById(R.id.search_submit);
         homeScroll = findViewById(R.id.home_scroll);
         homeRefresh = findViewById(R.id.home_refresh);
         homeContent = findViewById(R.id.home_content);
@@ -484,6 +508,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         bindRefresh(settingsRefresh, this::refreshSettings);
         Ui.applyTypography(settingsOverlay);
         settingsToolbar.setNavigationOnClickListener(view -> closeSettings());
+        bindSettingsSearch();
         bindSettingsRows();
         switchClock24h.setChecked(prefs.isClock24Hour());
         switchGreeting.setChecked(prefs.isGreetingEnabled());
@@ -494,7 +519,14 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     }
 
     private void bindSettingsViews() {
+        settingsBar = settingsOverlay.findViewById(R.id.settings_bar);
         settingsToolbar = settingsOverlay.findViewById(R.id.settings_toolbar);
+        settingsSearchBar = settingsOverlay.findViewById(R.id.settings_search_bar);
+        settingsSearchInput = settingsOverlay.findViewById(R.id.settings_search_input);
+        settingsSearchBack = settingsOverlay.findViewById(R.id.settings_search_back);
+        settingsSearchClear = settingsOverlay.findViewById(R.id.settings_search_clear);
+        settingsEmpty = settingsOverlay.findViewById(R.id.settings_empty);
+        settingsStarNote = settingsOverlay.findViewById(R.id.settings_star_note);
         settingsScroll = settingsOverlay.findViewById(R.id.settings_scroll);
         settingsList = settingsOverlay.findViewById(R.id.settings_list);
         subtitleTheme = settingsOverlay.findViewById(R.id.subtitle_theme);
@@ -520,7 +552,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private void setupUi() {
         Ui.applyTypography(rootView);
 
-        toolbar.setNavigationOnClickListener(view -> openSearchSheet());
+        toolbar.setNavigationOnClickListener(view -> openSearch());
+        bindSearchBar();
         toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_settings) {
                 openSettings();
@@ -599,6 +632,14 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (searchOpen) {
+                    closeSearch();
+                    return;
+                }
+                if (settingsSearchOpen) {
+                    closeSettingsSearch();
+                    return;
+                }
                 if (introOpen) {
                     if (introPage > 0) {
                         showIntroPage(introPage - 1, true);
@@ -703,6 +744,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         refreshSummaries();
         refreshHideAdScreen();
+        if (settingsSearchOpen && settingsSearchInput != null) {
+            applySettingsFilter(settingsSearchInput.getText().toString());
+        }
     }
 
     private void refreshAbout() {
@@ -713,6 +757,302 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private void refreshChangelog() {
         resetToToday();
         renderChangelog();
+    }
+
+    private void bindSettingsSearch() {
+        if (settingsSearchBar == null) {
+            return;
+        }
+        settingsSearchBack.setOnClickListener(view -> closeSettingsSearch());
+        settingsSearchClear.setOnClickListener(view -> {
+            settingsSearchInput.setText("");
+            settingsSearchInput.requestFocus();
+        });
+        settingsSearchInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                if (settingsSearchOpen) {
+                    applySettingsFilter(editable.toString());
+                }
+            }
+        });
+        settingsSearchInput.setOnEditorActionListener((view, actionId, event) -> {
+            InputMethodManager manager = (InputMethodManager) getSystemService(
+                Context.INPUT_METHOD_SERVICE
+            );
+            if (manager != null) {
+                manager.hideSoftInputFromWindow(view.getWindowToken(), 0);
+            }
+            return actionId == EditorInfo.IME_ACTION_DONE;
+        });
+        android.view.MenuItem searchItem = settingsToolbar.getMenu().findItem(
+            R.id.action_search_settings
+        );
+        if (searchItem != null) {
+            androidx.core.view.MenuItemCompat.setIconTintList(
+                searchItem,
+                ColorStateList.valueOf(Ui.color(
+                    settingsToolbar,
+                    com.google.android.material.R.attr.colorOnSurface
+                ))
+            );
+        }
+        settingsToolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_search_settings) {
+                openSettingsSearch();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private void openSettingsSearch() {
+        if (settingsSearchBar == null || settingsSearchOpen) {
+            return;
+        }
+        settingsSearchOpen = true;
+        settingsSearchBar.animate().cancel();
+        settingsToolbar.animate().cancel();
+        settingsSearchBar.setAlpha(1f);
+        settingsSearchBar.setScaleX(1f);
+        settingsToolbar.setVisibility(View.VISIBLE);
+        settingsToolbar.setAlpha(1f);
+        settingsSearchBar.setVisibility(View.VISIBLE);
+        int settingsPivot = settingsBar != null ? settingsBar.getWidth() : 0;
+        if (settingsPivot <= 0) {
+            settingsPivot = settingsSearchBar.getWidth();
+        }
+        settingsSearchBar.setPivotX(settingsPivot);
+        settingsSearchBar.setPivotY(dp(27));
+        settingsSearchBar.setAlpha(0f);
+        settingsSearchBar.setScaleX(0.45f);
+        settingsSearchBar.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .setDuration(260L)
+            .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+            .withLayer()
+            .start();
+        settingsToolbar.animate()
+            .alpha(0f)
+            .setDuration(120L)
+            .withEndAction(() -> {
+                if (settingsSearchOpen) {
+                    settingsToolbar.setVisibility(View.INVISIBLE);
+                    settingsToolbar.setAlpha(1f);
+                }
+            })
+            .start();
+        settingsSearchInput.requestFocus();
+        settingsSearchInput.setSelection(settingsSearchInput.getText().length());
+        settingsSearchInput.postDelayed(() -> {
+            if (!settingsSearchOpen) {
+                return;
+            }
+            InputMethodManager manager = (InputMethodManager) getSystemService(
+                Context.INPUT_METHOD_SERVICE
+            );
+            if (manager != null) {
+                manager.showSoftInput(settingsSearchInput, InputMethodManager.SHOW_IMPLICIT);
+            }
+        }, 180L);
+        applySettingsFilter(settingsSearchInput.getText().toString());
+    }
+
+    private void closeSettingsSearch() {
+        if (settingsSearchBar == null || !settingsSearchOpen) {
+            return;
+        }
+        settingsSearchOpen = false;
+        InputMethodManager manager = (InputMethodManager) getSystemService(
+            Context.INPUT_METHOD_SERVICE
+        );
+        if (manager != null && settingsSearchInput.getWindowToken() != null) {
+            manager.hideSoftInputFromWindow(settingsSearchInput.getWindowToken(), 0);
+        }
+        settingsSearchInput.clearFocus();
+        settingsSearchClear.setVisibility(View.GONE);
+        settingsSearchInput.setText("");
+        applySettingsFilter("");
+        settingsSearchBar.animate().cancel();
+        settingsToolbar.animate().cancel();
+        settingsToolbar.setVisibility(View.VISIBLE);
+        settingsToolbar.setAlpha(0f);
+        settingsToolbar.animate()
+            .alpha(1f)
+            .setDuration(220L)
+            .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+            .start();
+        int closePivot = settingsBar != null ? settingsBar.getWidth() : 0;
+        if (closePivot <= 0) {
+            closePivot = settingsSearchBar.getWidth();
+        }
+        settingsSearchBar.setPivotX(closePivot);
+        settingsSearchBar.animate()
+            .alpha(0f)
+            .scaleX(0.45f)
+            .setDuration(200L)
+            .setInterpolator(PAGE_EXIT_INTERPOLATOR)
+            .withLayer()
+            .withEndAction(() -> {
+                if (!settingsSearchOpen) {
+                    settingsSearchBar.setVisibility(View.GONE);
+                    settingsSearchBar.setAlpha(1f);
+                    settingsSearchBar.setScaleX(1f);
+                }
+            })
+            .start();
+    }
+
+    private void resetSettingsSearch() {
+        if (settingsSearchBar == null) {
+            return;
+        }
+        settingsSearchOpen = false;
+        settingsSearchBar.animate().cancel();
+        settingsToolbar.animate().cancel();
+        settingsSearchBar.setVisibility(View.GONE);
+        settingsSearchBar.setAlpha(1f);
+        settingsSearchBar.setScaleX(1f);
+        settingsSearchInput.setText("");
+        settingsSearchClear.setVisibility(View.GONE);
+        settingsToolbar.setVisibility(View.VISIBLE);
+        settingsToolbar.setAlpha(1f);
+        applySettingsFilter("");
+    }
+
+    private void applySettingsFilter(String raw) {
+        if (settingsList == null) {
+            return;
+        }
+        String query = raw == null ? "" : raw.trim().toLowerCase(Locale.ROOT);
+        boolean searching = !query.isEmpty();
+        if (settingsSearchClear != null) {
+            settingsSearchClear.setVisibility(
+                settingsSearchInput != null
+                    && !settingsSearchInput.getText().toString().isEmpty()
+                    ? View.VISIBLE
+                    : View.GONE
+            );
+        }
+        boolean anyVisible = false;
+        View pendingHeader = null;
+        for (int i = 0; i < settingsList.getChildCount(); i++) {
+            View child = settingsList.getChildAt(i);
+            int id = child.getId();
+            if (id == R.id.settings_empty || id == R.id.settings_footer
+                || id == R.id.settings_star_note) {
+                continue;
+            }
+            if (child instanceof com.google.android.material.card.MaterialCardView) {
+                boolean available = child != autostartCard || settingsAutostartAvailable;
+                boolean matches = filterSettingsCard((ViewGroup) child, searching, query);
+                boolean visible = available && matches;
+                child.setVisibility(visible ? View.VISIBLE : View.GONE);
+                if (pendingHeader != null) {
+                    pendingHeader.setVisibility(visible ? View.VISIBLE : View.GONE);
+                }
+                if (visible) {
+                    anyVisible = true;
+                }
+                pendingHeader = null;
+            } else {
+                if (pendingHeader != null) {
+                    pendingHeader.setVisibility(searching ? View.GONE : View.VISIBLE);
+                }
+                pendingHeader = child;
+            }
+        }
+        if (pendingHeader != null) {
+            pendingHeader.setVisibility(searching ? View.GONE : View.VISIBLE);
+        }
+        if (settingsEmpty != null) {
+            settingsEmpty.setVisibility(searching && !anyVisible ? View.VISIBLE : View.GONE);
+        }
+        if (settingsStarNote != null) {
+            settingsStarNote.setVisibility(searching ? View.GONE : View.VISIBLE);
+        }
+        if (settingsFooter != null) {
+            settingsFooter.setVisibility(searching ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    private boolean filterSettingsCard(ViewGroup card, boolean searching, String query) {
+        if (card.getChildCount() == 0) {
+            return !searching;
+        }
+        View inner = card.getChildAt(0);
+        if (!(inner instanceof ViewGroup)) {
+            return !searching;
+        }
+        ViewGroup container = (ViewGroup) inner;
+        boolean anyVisible = false;
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (!isSettingsRow(child)) {
+                continue;
+            }
+            boolean visible = !searching || settingsRowMatches(child, query);
+            child.setVisibility(visible ? View.VISIBLE : View.GONE);
+            if (visible) {
+                anyVisible = true;
+            }
+        }
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (isSettingsRow(child)) {
+                continue;
+            }
+            boolean visible = !searching;
+            if (searching && i > 0 && i + 1 < container.getChildCount()) {
+                View prev = container.getChildAt(i - 1);
+                View next = container.getChildAt(i + 1);
+                visible = isSettingsRow(prev) && isSettingsRow(next)
+                    && prev.getVisibility() == View.VISIBLE
+                    && next.getVisibility() == View.VISIBLE;
+            }
+            child.setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+        return anyVisible;
+    }
+
+    private boolean isSettingsRow(View view) {
+        return view.getId() != View.NO_ID && view.getId() != R.id.settings_empty;
+    }
+
+    private boolean settingsRowMatches(View row, String query) {
+        StringBuilder text = new StringBuilder();
+        collectSettingsText(row, text);
+        String haystack = text.toString().toLowerCase(Locale.ROOT);
+        for (String token : query.split("\\s+")) {
+            if (!token.isEmpty() && !haystack.contains(token)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void collectSettingsText(View view, StringBuilder out) {
+        if (view instanceof TextView) {
+            CharSequence value = ((TextView) view).getText();
+            if (value != null) {
+                out.append(value).append(' ');
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                collectSettingsText(group.getChildAt(i), out);
+            }
+        }
     }
 
     private void bindSettingsRows() {
@@ -1550,9 +1890,13 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         Integer mode = miuiAutostartMode();
+        settingsAutostartAvailable = mode != null;
         if (mode == null) {
             autostartHeader.setVisibility(View.GONE);
             autostartCard.setVisibility(View.GONE);
+            if (settingsSearchOpen) {
+                applySettingsFilter(settingsSearchInput.getText().toString());
+            }
             return;
         }
         boolean allowed = mode == AppOpsManager.MODE_ALLOWED;
@@ -2663,6 +3007,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (settingsOverlay == null) {
             return;
         }
+        if (settingsSearchOpen) {
+            resetSettingsSearch();
+        }
         settingsOpen = false;
         hidePage(settingsOverlay, true, () -> {
             if (!settingsOpen && settingsHost != null) {
@@ -2718,63 +3065,30 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         Toast.makeText(this, R.string.name_updated, Toast.LENGTH_SHORT).show();
     }
 
-    private void openSearchSheet() {
-        boolean ne = nepali;
-        Sheet sheet = sheet(R.layout.sheet_search);
-        TextView title = sheet.content.findViewById(R.id.search_title);
-        TextInputLayout inputLayout = sheet.content.findViewById(R.id.search_input);
-        EditText input = sheet.content.findViewById(R.id.search_edit);
-        TextView status = sheet.content.findViewById(R.id.search_status);
-        MaterialButton cancel = sheet.content.findViewById(R.id.search_cancel);
-        MaterialButton jump = sheet.content.findViewById(R.id.search_jump);
-
-        title.setText(ne ? "खोज" : "Search");
-        inputLayout.setHint(ne ? "मिति खोज्नुहोस्" : "Search dates");
-
-        final Runnable update = () -> {
-            String raw = input.getText().toString();
-            boolean empty = raw.trim().isEmpty();
-            GotoResult result = resolveGoto(raw);
-            if (empty) {
-                status.setText("YYYY  \u00b7  YYYY-MM  \u00b7  YYYY-MM-DD");
-                status.setTextColor(Ui.color(
-                    status,
-                    com.google.android.material.R.attr.colorOnSurfaceVariant
-                ));
-            } else if (result.valid) {
-                status.setText(ne ? "जान तयार" : "Ready to jump");
-                status.setTextColor(Ui.color(
-                    status,
-                    androidx.appcompat.R.attr.colorPrimary
-                ));
-            } else {
-                status.setText(result.error);
-                status.setTextColor(Ui.color(
-                    status,
-                    androidx.appcompat.R.attr.colorError
-                ));
-            }
-            jump.setEnabled(result.valid);
-            jump.setAlpha(result.valid ? 1f : 0.45f);
-        };
-
-        jump.setOnClickListener(view -> {
-            GotoResult result = resolveGoto(input.getText().toString());
-            if (!result.valid) {
-                return;
-            }
-            if (result.day > 0) {
-                calendar.goTo(result.year, result.month, result.day);
-            } else if (result.month > 0) {
-                calendar.goTo(result.year, result.month, 1);
-            } else {
-                calendar.goTo(result.year, 1, 1);
-            }
-            sheet.dialog.dismiss();
+    private void bindSearchBar() {
+        if (searchBar == null) {
+            return;
+        }
+        SpannableStringBuilder hint = new SpannableStringBuilder(
+            getString(R.string.search_dates)
+        );
+        hint.append("  ");
+        int formatStart = hint.length();
+        hint.append(getString(R.string.search_formats));
+        hint.setSpan(
+            new RelativeSizeSpan(0.68f),
+            formatStart,
+            hint.length(),
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        );
+        searchInput.setHint(hint);
+        searchBack.setOnClickListener(view -> closeSearch());
+        searchClear.setOnClickListener(view -> {
+            searchInput.setText("");
+            searchInput.requestFocus();
         });
-        cancel.setOnClickListener(view -> sheet.dialog.dismiss());
-
-        input.addTextChangedListener(new TextWatcher() {
+        searchSubmit.setOnClickListener(view -> submitSearch());
+        searchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
@@ -2785,20 +3099,138 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
             @Override
             public void afterTextChanged(Editable editable) {
-                update.run();
+                updateSearchState();
             }
         });
-        input.setOnEditorActionListener((view, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_GO && jump.isEnabled()) {
-                jump.performClick();
+        searchInput.setOnEditorActionListener((view, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_GO) {
+                submitSearch();
                 return true;
             }
             return false;
         });
+    }
 
-        update.run();
-        showSheet(sheet);
-        showKeyboard(sheet, input);
+    private void openSearch() {
+        if (searchBar == null || searchOpen) {
+            return;
+        }
+        searchOpen = true;
+        searchBar.animate().cancel();
+        toolbar.animate().cancel();
+        searchBar.setAlpha(1f);
+        searchBar.setScaleX(1f);
+        toolbar.setVisibility(View.VISIBLE);
+        toolbar.setAlpha(1f);
+        searchBar.setVisibility(View.VISIBLE);
+        searchBar.setPivotX(0f);
+        searchBar.setPivotY(dp(27));
+        searchBar.setAlpha(0f);
+        searchBar.setScaleX(0.45f);
+        searchBar.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .setDuration(260L)
+            .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+            .withLayer()
+            .start();
+        toolbar.animate()
+            .alpha(0f)
+            .setDuration(120L)
+            .withEndAction(() -> {
+                if (searchOpen) {
+                    toolbar.setVisibility(View.INVISIBLE);
+                    toolbar.setAlpha(1f);
+                }
+            })
+            .start();
+        updateSearchState();
+        searchInput.requestFocus();
+        searchInput.setSelection(searchInput.getText().length());
+        searchInput.postDelayed(() -> {
+            if (!searchOpen) {
+                return;
+            }
+            InputMethodManager manager = (InputMethodManager) getSystemService(
+                Context.INPUT_METHOD_SERVICE
+            );
+            if (manager != null) {
+                manager.showSoftInput(searchInput, InputMethodManager.SHOW_IMPLICIT);
+            }
+        }, 180L);
+    }
+
+    private void closeSearch() {
+        if (searchBar == null || !searchOpen) {
+            return;
+        }
+        searchOpen = false;
+        InputMethodManager manager = (InputMethodManager) getSystemService(
+            Context.INPUT_METHOD_SERVICE
+        );
+        if (manager != null && searchInput.getWindowToken() != null) {
+            manager.hideSoftInputFromWindow(searchInput.getWindowToken(), 0);
+        }
+        searchInput.clearFocus();
+        searchBar.animate().cancel();
+        toolbar.animate().cancel();
+        toolbar.setVisibility(View.VISIBLE);
+        toolbar.setAlpha(0f);
+        toolbar.animate()
+            .alpha(1f)
+            .setDuration(220L)
+            .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+            .start();
+        searchBar.animate()
+            .alpha(0f)
+            .scaleX(0.45f)
+            .setDuration(200L)
+            .setInterpolator(PAGE_EXIT_INTERPOLATOR)
+            .withLayer()
+            .withEndAction(() -> {
+                if (!searchOpen) {
+                    searchBar.setVisibility(View.GONE);
+                    searchBar.setAlpha(1f);
+                    searchBar.setScaleX(1f);
+                }
+            })
+            .start();
+    }
+
+    private void updateSearchState() {
+        if (searchInput == null || searchClear == null || searchSubmit == null) {
+            return;
+        }
+        String raw = searchInput.getText().toString();
+        boolean empty = raw.trim().isEmpty();
+        GotoResult result = resolveGoto(raw);
+        boolean ready = !empty && result.valid;
+        searchClear.setVisibility(empty ? View.GONE : View.VISIBLE);
+        searchSubmit.setEnabled(ready);
+        searchSubmit.setAlpha(ready ? 1f : 0.35f);
+    }
+
+    private void submitSearch() {
+        if (searchInput == null || calendar == null) {
+            return;
+        }
+        String raw = searchInput.getText().toString();
+        if (raw.trim().isEmpty()) {
+            return;
+        }
+        GotoResult result = resolveGoto(raw);
+        if (!result.valid) {
+            Toast.makeText(this, result.error, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (result.day > 0) {
+            calendar.goTo(result.year, result.month, result.day);
+        } else if (result.month > 0) {
+            calendar.goTo(result.year, result.month, 1);
+        } else {
+            calendar.goTo(result.year, 1, 1);
+        }
+        closeSearch();
     }
 
     private GotoResult resolveGoto(String raw) {
@@ -4918,7 +5350,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             appliedLandscape = landscape;
             int page = dp(landscape ? 16 : 20);
 
-            applyPillToolbarInsets(toolbar, bars);
+            applyPillInsets(homeBar, bars);
 
             homeContent.setPadding(
                 page + bars.left,
@@ -4970,7 +5402,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (settingsToolbar == null) {
             return;
         }
-        applyPillToolbarInsets(settingsToolbar, bars);
+        applyPillInsets(settingsBar, bars);
+        settingsToolbar.setPadding(dp(8), 0, dp(8), 0);
         settingsList.setPadding(
             dp(20) + bars.left,
             dp(8),
@@ -4985,11 +5418,11 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         );
     }
 
-    private void applyPillToolbarInsets(MaterialToolbar toolbar, androidx.core.graphics.Insets bars) {
-        if (toolbar == null) {
+    private void applyPillInsets(View view, androidx.core.graphics.Insets bars) {
+        if (view == null) {
             return;
         }
-        ViewGroup.LayoutParams raw = toolbar.getLayoutParams();
+        ViewGroup.LayoutParams raw = view.getLayoutParams();
         if (raw instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) raw;
             params.height = dp(54);
@@ -4997,8 +5430,15 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             params.rightMargin = dp(16) + bars.right;
             params.topMargin = dp(8) + bars.top;
             params.bottomMargin = dp(8);
-            toolbar.setLayoutParams(params);
+            view.setLayoutParams(params);
         }
+    }
+
+    private void applyPillToolbarInsets(MaterialToolbar toolbar, androidx.core.graphics.Insets bars) {
+        if (toolbar == null) {
+            return;
+        }
+        applyPillInsets(toolbar, bars);
         toolbar.setPadding(dp(8), 0, dp(8), 0);
     }
 

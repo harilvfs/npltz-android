@@ -208,6 +208,9 @@
     <string name="time">TIME</string>
     <string name="reminder_sent">Reminder sent</string>
     <string name="search_dates">Search dates</string>
+    <string name="search_formats">2083 · 2083-07 · 2083-07-15</string>
+    <string name="search_settings">Search settings</string>
+    <string name="no_settings_found">No settings found</string>
     <string name="name_used_only">Used only for the greeting.</string>
     <string name="reminder_time">REMINDER TIME</string>
     <string name="selected">Selected</string>

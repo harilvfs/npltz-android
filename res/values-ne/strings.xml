@@ -213,6 +213,9 @@ Npltz को सुरुवात डेस्कटप र Termux का ल�
     <string name="time">समय</string>
     <string name="reminder_sent">रिमाइन्डर पठाइयो</string>
     <string name="search_dates">मिति खोज्नुहोस्</string>
+    <string name="search_formats">2083 · 2083-07 · 2083-07-15</string>
+    <string name="search_settings">सेटिङ खोज्नुहोस्</string>
+    <string name="no_settings_found">कुनै सेटिङ भेटिएन</string>
     <string name="name_used_only">अभिवादनका लागि मात्र प्रयोग हुन्छ।</string>
     <string name="reminder_time">रिमाइन्डरको समय</string>
     <string name="selected">छानिएको</string>
