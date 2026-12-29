@@ -105,6 +105,11 @@
     <string name="changelog">Changelog</string>
     <string name="changelog_empty">No changelog available yet.</string>
     <string name="changelog_source">View the full changelog on GitHub</string>
+    <string name="changelog_latest">Latest</string>
+    <string name="changelog_whats_new">What\'s new</string>
+    <string name="changelog_whats_new_subtitle">Recent releases and release notes</string>
+    <string name="changelog_expand">Show release notes</string>
+    <string name="changelog_collapse">Hide release notes</string>
     <string name="check_updates">Check for updates</string>
     <string name="update_version_subtitle">Version %1$s</string>
     <string name="update_checking">Checking for updates...</string>

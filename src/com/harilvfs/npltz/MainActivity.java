@@ -17,7 +17,9 @@ import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -83,6 +85,7 @@ import com.google.android.material.timepicker.TimeFormat;
 import java.lang.reflect.Method;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -90,6 +93,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -243,8 +247,11 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private MaterialToolbar changelogToolbar;
     private androidx.core.widget.NestedScrollView changelogScroll;
     private LinearLayout changelogList;
-    private TextView changelogText;
+    private LinearLayout changelogReleases;
+    private TextView changelogEmpty;
     private SwipeRefreshLayout changelogRefresh;
+    private final Set<String> expandedChangelogVersions = new HashSet<>();
+    private boolean changelogSeeded;
 
     private View introHost;
     private View introOverlay;
@@ -640,24 +647,18 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         });
     }
 
-    private void resetToToday() {
-        if (calendar != null) {
-            calendar.jumpToToday(false, true);
-        }
-    }
-
     private void refreshHome() {
-        refreshAll();
-    }
-
-    private void refreshAll() {
-        resetToToday();
         refreshEventCalendar();
         refreshChrome();
-        refreshHomeDashboard();
         if (clockView != null) {
             clockView.start();
         }
+        syncScheduledState();
+        WidgetSupport.refreshAll(this);
+        GreetingWidgetSupport.refreshAll(this);
+    }
+
+    private void syncScheduledState() {
         if (prefs.isNotifyEnabled()) {
             NotificationScheduler.scheduleDaily(
                 this,
@@ -672,38 +673,30 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             NotificationScheduler.cancelPersistent(this);
         }
         EventNotifier.rescheduleAll(this);
-        WidgetSupport.refreshAll(this);
-        GreetingWidgetSupport.refreshAll(this);
     }
 
     private void refreshSettings() {
-        refreshAll();
+        if (settingsOverlay == null) {
+            return;
+        }
         if (switchClock24h != null) {
             switchClock24h.setChecked(prefs.isClock24Hour());
         }
         if (switchGreeting != null) {
             switchGreeting.setChecked(prefs.isGreetingEnabled());
         }
+        refreshSummaries();
+        refreshHideAdScreen();
     }
 
     private void refreshAbout() {
-        resetToToday();
         if (aboutFooter != null) {
             aboutFooter.setText("Npltz for Android \u00b7 " + appVersion());
         }
     }
 
     private void refreshChangelog() {
-        resetToToday();
-        if (changelogText == null) {
-            return;
-        }
-        CharSequence rendered = Changelog.load(this);
-        if (rendered != null) {
-            changelogText.setText(rendered);
-        } else {
-            changelogText.setText(R.string.changelog_empty);
-        }
+        renderChangelog();
     }
 
     private void bindSettingsRows() {
@@ -3329,10 +3322,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         backupTimeChange = backupOverlay.findViewById(R.id.backup_time_change);
         switchAutoBackup = backupOverlay.findViewById(R.id.switch_auto_backup);
         backupRefresh = backupOverlay.findViewById(R.id.backup_refresh);
-        bindRefresh(backupRefresh, () -> {
-            refreshAll();
-            refreshBackupScreen();
-        });
+        bindRefresh(backupRefresh, this::refreshBackup);
         Ui.applyTypography(backupOverlay);
         backupToolbar.setNavigationOnClickListener(view -> closeBackup());
         row(backupOverlay, R.id.row_export, view -> startBackup());
@@ -3391,6 +3381,14 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (lastBars != null) {
             applyBackupInsets(lastBars);
         }
+    }
+
+    private void refreshBackup() {
+        if (backupFolderPath != null) {
+            backupFolderPath.setText(BackupManager.folderLabel());
+        }
+        refreshBackupSummary();
+        refreshBackupScreen();
     }
 
     private void refreshBackupScreen() {
@@ -4508,25 +4506,226 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         changelogToolbar = changelogOverlay.findViewById(R.id.changelog_toolbar);
         changelogScroll = changelogOverlay.findViewById(R.id.changelog_scroll);
         changelogList = changelogOverlay.findViewById(R.id.changelog_list);
-        changelogText = changelogOverlay.findViewById(R.id.changelog_text);
+        changelogReleases = changelogOverlay.findViewById(R.id.changelog_releases);
+        changelogEmpty = changelogOverlay.findViewById(R.id.changelog_empty);
         changelogRefresh = changelogOverlay.findViewById(R.id.changelog_refresh);
         bindRefresh(changelogRefresh, this::refreshChangelog);
         Ui.applyTypography(changelogOverlay);
         changelogToolbar.setNavigationOnClickListener(view -> closeChangelog());
 
-        TextView changelogLink = changelogOverlay.findViewById(R.id.changelog_link);
-        changelogLink.setOnClickListener(
-            view -> openUrl(ANDROID_REPO_URL + "/blob/main/CHANGELOG.md")
-        );
-
-        CharSequence rendered = Changelog.load(this);
-        if (rendered != null) {
-            changelogText.setText(rendered);
-        } else {
-            changelogText.setText(R.string.changelog_empty);
-        }
+        renderChangelog();
         if (lastBars != null) {
             applyChangelogInsets(lastBars);
+        }
+    }
+
+    private void renderChangelog() {
+        if (changelogReleases == null) {
+            return;
+        }
+        changelogReleases.removeAllViews();
+        List<Changelog.Release> releases = Changelog.load(this);
+        if (releases == null || releases.isEmpty()) {
+            if (changelogEmpty != null) {
+                changelogEmpty.setVisibility(View.VISIBLE);
+            }
+            return;
+        }
+        if (changelogEmpty != null) {
+            changelogEmpty.setVisibility(View.GONE);
+        }
+        if (!changelogSeeded) {
+            expandedChangelogVersions.add(releases.get(0).version);
+            changelogSeeded = true;
+        }
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (int i = 0; i < releases.size(); i++) {
+            Changelog.Release release = releases.get(i);
+            boolean latest = i == 0;
+            MaterialCardView card = (MaterialCardView) inflater.inflate(
+                R.layout.item_changelog_release, changelogReleases, false
+            );
+            TextView version = card.findViewById(R.id.changelog_version);
+            version.setText(
+                release.version.startsWith("v") ? release.version : "v" + release.version
+            );
+            TextView date = card.findViewById(R.id.changelog_date);
+            date.setText(formatChangelogDate(release.date));
+            View latestBadge = card.findViewById(R.id.changelog_latest_badge);
+            latestBadge.setVisibility(latest ? View.VISIBLE : View.GONE);
+            if (latest) {
+                card.setStrokeWidth(dp(1));
+                card.setStrokeColor(Theme.soft(theme.primary, 0x66));
+            }
+            View chevron = card.findViewById(R.id.changelog_chevron);
+            View toggle = card.findViewById(R.id.changelog_toggle);
+            LinearLayout body = card.findViewById(R.id.changelog_release_body);
+            boolean expanded = expandedChangelogVersions.contains(release.version);
+            if (expanded) {
+                populateChangelogBody(body, release);
+                body.setVisibility(View.VISIBLE);
+                chevron.setRotation(90f);
+            }
+            toggle.setContentDescription(getString(
+                expanded ? R.string.changelog_collapse : R.string.changelog_expand
+            ));
+            toggle.setOnClickListener(view -> {
+                boolean open = body.getVisibility() != View.VISIBLE;
+                if (open && body.getTag() == null) {
+                    populateChangelogBody(body, release);
+                }
+                body.setVisibility(open ? View.VISIBLE : View.GONE);
+                chevron.animate().rotation(open ? 90f : 0f).setDuration(180).start();
+                toggle.setContentDescription(getString(
+                    open ? R.string.changelog_collapse : R.string.changelog_expand
+                ));
+                if (open) {
+                    expandedChangelogVersions.add(release.version);
+                } else {
+                    expandedChangelogVersions.remove(release.version);
+                }
+            });
+            View releaseLink = card.findViewById(R.id.changelog_release_link);
+            TextView releaseLinkText = card.findViewById(R.id.changelog_release_link_text);
+            releaseLinkText.setPaintFlags(
+                releaseLinkText.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG
+            );
+            String releaseUrl = changelogReleaseUrl(release);
+            releaseLink.setOnClickListener(view -> openUrl(releaseUrl));
+            changelogReleases.addView(card);
+        }
+        Ui.applyTypography(changelogReleases);
+    }
+
+    private void populateChangelogBody(LinearLayout body, Changelog.Release release) {
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (Changelog.Section section : release.sections) {
+            if (section.entries.isEmpty()) {
+                continue;
+            }
+            View sectionView = inflater.inflate(R.layout.item_changelog_section, body, false);
+            int color = changelogCategoryColor(section.title);
+            View badge = sectionView.findViewById(R.id.changelog_section_badge);
+            GradientDrawable badgeBg = new GradientDrawable();
+            badgeBg.setShape(GradientDrawable.OVAL);
+            badgeBg.setColor(Theme.soft(color, 0x26));
+            badge.setBackground(badgeBg);
+            ImageView icon = sectionView.findViewById(R.id.changelog_section_icon);
+            icon.setImageResource(changelogCategoryIcon(section.title));
+            icon.setImageTintList(ColorStateList.valueOf(color));
+            TextView title = sectionView.findViewById(R.id.changelog_section_title);
+            title.setText(section.title);
+            LinearLayout entries = sectionView.findViewById(R.id.changelog_section_entries);
+            for (Changelog.Entry entry : section.entries) {
+                View row = inflater.inflate(R.layout.item_changelog_entry, entries, false);
+                TextView scope = row.findViewById(R.id.changelog_entry_scope);
+                if (entry.scope != null) {
+                    scope.setVisibility(View.VISIBLE);
+                    scope.setText("(" + entry.scope + ")");
+                    scope.setTextColor(color);
+                } else {
+                    scope.setVisibility(View.GONE);
+                }
+                TextView text = row.findViewById(R.id.changelog_entry_text);
+                text.setText(entry.text);
+                entries.addView(row);
+            }
+            body.addView(sectionView);
+        }
+        body.setTag(Boolean.TRUE);
+        Ui.applyTypography(body);
+    }
+
+    private int changelogCategoryColor(String title) {
+        String name = title.toLowerCase(Locale.ROOT);
+        if (name.contains("feature")) {
+            return theme.primary;
+        }
+        if (name.contains("bug") || name.contains("fix")) {
+            return theme.error;
+        }
+        if (name.contains("doc")) {
+            return theme.yellow;
+        }
+        if (name.contains("refactor") || name.contains("style")) {
+            return theme.secondary;
+        }
+        if (name.contains("performance")) {
+            return theme.warning;
+        }
+        if (name.contains("test")) {
+            return theme.success;
+        }
+        if (name.contains("misc") || name.contains("chore")
+            || name.contains("build") || name.contains("ci")) {
+            return theme.onSurfaceVariant;
+        }
+        return theme.primary;
+    }
+
+    private int changelogCategoryIcon(String title) {
+        String name = title.toLowerCase(Locale.ROOT);
+        if (name.contains("feature")) {
+            return R.drawable.ic_rocket;
+        }
+        if (name.contains("bug") || name.contains("fix")) {
+            return R.drawable.ic_bug;
+        }
+        if (name.contains("doc")) {
+            return R.drawable.ic_docs;
+        }
+        if (name.contains("refactor")) {
+            return R.drawable.ic_code;
+        }
+        if (name.contains("performance")) {
+            return R.drawable.ic_speed;
+        }
+        if (name.contains("style")) {
+            return R.drawable.ic_palette;
+        }
+        if (name.contains("test")) {
+            return R.drawable.ic_check_circle;
+        }
+        if (name.contains("misc") || name.contains("chore")) {
+            return R.drawable.ic_settings;
+        }
+        if (name.contains("build") || name.contains("ci")) {
+            return R.drawable.ic_build;
+        }
+        if (name.contains("other")) {
+            return R.drawable.ic_work;
+        }
+        return R.drawable.ic_info;
+    }
+
+    private String changelogReleaseUrl(Changelog.Release release) {
+        String raw = release.version + " - " + release.date;
+        StringBuilder slug = new StringBuilder();
+        for (int i = 0; i < raw.length(); i++) {
+            char c = Character.toLowerCase(raw.charAt(i));
+            if (Character.isLetterOrDigit(c) || c == '-' || c == ' '
+                || c == '_') {
+                slug.append(c);
+            }
+        }
+        String anchor = slug.toString().trim().replaceAll("\\s+", "-");
+        return ANDROID_REPO_URL + "/blob/main/CHANGELOG.md#" + anchor;
+    }
+
+    private String formatChangelogDate(String value) {
+        if (value == null || value.isEmpty()) {
+            return "";
+        }
+        try {
+            SimpleDateFormat parser = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            parser.setLenient(false);
+            Date parsed = parser.parse(value);
+            if (parsed == null) {
+                return value;
+            }
+            return new SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(parsed);
+        } catch (Exception ignored) {
+            return value;
         }
     }
 
