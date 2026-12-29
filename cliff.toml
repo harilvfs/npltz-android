@@ -7,6 +7,10 @@ repo = "npltz-android"
 
 [changelog]
 header = """
+# npltz-android
+
+A clean native Nepali calendar for Android.
+
 """
 
 body = """
