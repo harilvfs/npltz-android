@@ -16,9 +16,13 @@
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/settings_toolbar"
-            style="@style/Widget.Npltz.Toolbar"
+            style="@style/Widget.Npltz.PillToolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="54dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             app:navigationContentDescription="@string/back"
@@ -72,13 +76,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_palette"
@@ -122,13 +126,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_app_icon"
@@ -172,13 +176,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_text_size"
@@ -222,13 +226,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_language"
@@ -272,13 +276,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_clock"
@@ -327,13 +331,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_sun"
@@ -363,13 +367,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_edit"
@@ -432,13 +436,13 @@
                         style="@style/Widget.Npltz.SettingsRow">
 
                         <FrameLayout
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:background="@drawable/bg_icon_circle">
 
                             <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:contentDescription="@null"
                                 android:src="@drawable/ic_today"
@@ -482,13 +486,13 @@
                         style="@style/Widget.Npltz.SettingsRow">
 
                         <FrameLayout
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:background="@drawable/bg_icon_circle">
 
                             <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:contentDescription="@null"
                                 android:src="@drawable/ic_ad_visibility"
@@ -551,13 +555,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_backup"
@@ -615,13 +619,13 @@
                         style="@style/Widget.Npltz.SettingsRow">
 
                         <FrameLayout
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:background="@drawable/bg_icon_circle">
 
                             <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:contentDescription="@null"
                                 android:src="@drawable/ic_bell"
@@ -685,13 +689,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_bolt"
@@ -763,13 +767,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_update"
@@ -825,13 +829,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_info"
@@ -862,13 +866,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_history"
@@ -918,13 +922,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_github"
@@ -967,13 +971,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_github"
@@ -1035,13 +1039,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_github"
@@ -1084,13 +1088,13 @@
                             style="@style/Widget.Npltz.SettingsRow">
 
                             <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
                                 android:background="@drawable/bg_icon_circle">
 
                                 <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/ic_mail"

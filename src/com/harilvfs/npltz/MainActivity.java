@@ -143,6 +143,12 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private static final String STATE_UPDATE_PENDING_TAG = "update_pending_tag";
     private static final String STATE_UPDATE_AWAITING_PERMISSION = "update_awaiting_permission";
     private static final long NO_DOWNLOAD = -1L;
+    private static final long PAGE_ENTER_DURATION = 300L;
+    private static final long PAGE_EXIT_DURATION = 260L;
+    private static final PathInterpolator PAGE_ENTER_INTERPOLATOR =
+        new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final PathInterpolator PAGE_EXIT_INTERPOLATOR =
+        new PathInterpolator(0.3f, 0f, 0.8f, 0.15f);
 
     private Prefs prefs;
     private Theme theme;
@@ -239,6 +245,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private MaterialToolbar aboutToolbar;
     private androidx.core.widget.NestedScrollView aboutScroll;
     private LinearLayout aboutList;
+    private ImageView aboutAppIcon;
+    private TextView aboutVersion;
     private TextView aboutFooter;
     private SwipeRefreshLayout aboutRefresh;
 
@@ -647,7 +655,14 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         });
     }
 
+    private void resetToToday() {
+        if (calendar != null) {
+            calendar.jumpToToday(false, true);
+        }
+    }
+
     private void refreshHome() {
+        resetToToday();
         refreshEventCalendar();
         refreshChrome();
         if (clockView != null) {
@@ -679,6 +694,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (settingsOverlay == null) {
             return;
         }
+        refreshHome();
         if (switchClock24h != null) {
             switchClock24h.setChecked(prefs.isClock24Hour());
         }
@@ -690,12 +706,12 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     }
 
     private void refreshAbout() {
-        if (aboutFooter != null) {
-            aboutFooter.setText("Npltz for Android \u00b7 " + appVersion());
-        }
+        resetToToday();
+        bindAboutHero();
     }
 
     private void refreshChangelog() {
+        resetToToday();
         renderChangelog();
     }
 
@@ -2483,6 +2499,146 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             : all.size() + " done";
     }
 
+    // ---------------------------------------------------------- page motion
+
+    private View[] homePageViews() {
+        return new View[] { appBar, homeRefresh, addEventButton };
+    }
+
+    private View[] settingsUnderlay() {
+        if (settingsOverlay != null && settingsOpen) {
+            return new View[] { settingsOverlay };
+        }
+        return homePageViews();
+    }
+
+    private View[] introUnderlay() {
+        if (introReplay && aboutOverlay != null) {
+            return new View[] { aboutOverlay };
+        }
+        return homePageViews();
+    }
+
+    private void showPage(View page, boolean animate, View... underlays) {
+        if (page == null) {
+            return;
+        }
+        page.animate().cancel();
+        page.animate().withEndAction(null);
+        for (View underlay : underlays) {
+            if (underlay != null) {
+                underlay.animate().cancel();
+            }
+        }
+        page.setVisibility(View.VISIBLE);
+        page.bringToFront();
+        int width = page.getWidth();
+        if (width <= 0 && rootView != null) {
+            width = rootView.getWidth();
+        }
+        if (!animate || width <= 0) {
+            page.setTranslationX(0f);
+            page.setTranslationY(0f);
+            page.setAlpha(1f);
+            for (View underlay : underlays) {
+                if (underlay != null) {
+                    underlay.setTranslationX(0f);
+                    underlay.setAlpha(1f);
+                }
+            }
+            return;
+        }
+        float shift = Math.min(dp(56), width * 0.12f);
+        page.setTranslationY(0f);
+        page.setTranslationX(width);
+        page.setAlpha(1f);
+        page.animate()
+            .translationX(0f)
+            .setDuration(PAGE_ENTER_DURATION)
+            .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+            .withLayer()
+            .start();
+        for (View underlay : underlays) {
+            if (underlay == null) {
+                continue;
+            }
+            underlay.animate()
+                .translationX(-shift)
+                .alpha(0.55f)
+                .setDuration(PAGE_ENTER_DURATION)
+                .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+                .withLayer()
+                .start();
+        }
+    }
+
+    private void hidePage(
+        View page,
+        boolean animate,
+        Runnable onHidden,
+        View... underlays
+    ) {
+        if (page == null) {
+            if (onHidden != null) {
+                onHidden.run();
+            }
+            return;
+        }
+        page.animate().cancel();
+        page.animate().withEndAction(null);
+        for (View underlay : underlays) {
+            if (underlay != null) {
+                underlay.animate().cancel();
+            }
+        }
+        int width = page.getWidth();
+        if (width <= 0 && rootView != null) {
+            width = rootView.getWidth();
+        }
+        if (!animate || width <= 0) {
+            page.setVisibility(View.GONE);
+            page.setTranslationX(0f);
+            page.setTranslationY(0f);
+            page.setAlpha(1f);
+            for (View underlay : underlays) {
+                if (underlay != null) {
+                    underlay.setTranslationX(0f);
+                    underlay.setAlpha(1f);
+                }
+            }
+            if (onHidden != null) {
+                onHidden.run();
+            }
+            return;
+        }
+        page.animate()
+            .translationX(width)
+            .setDuration(PAGE_EXIT_DURATION)
+            .setInterpolator(PAGE_EXIT_INTERPOLATOR)
+            .withLayer()
+            .withEndAction(() -> {
+                page.setVisibility(View.GONE);
+                page.setTranslationX(0f);
+                page.setAlpha(1f);
+                if (onHidden != null) {
+                    onHidden.run();
+                }
+            })
+            .start();
+        for (View underlay : underlays) {
+            if (underlay == null) {
+                continue;
+            }
+            underlay.animate()
+                .translationX(0f)
+                .alpha(1f)
+                .setDuration(PAGE_EXIT_DURATION)
+                .setInterpolator(PAGE_ENTER_INTERPOLATOR)
+                .withLayer()
+                .start();
+        }
+    }
+
     // -------------------------------------------------------------- settings
 
     private void openSettings() {
@@ -2499,24 +2655,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         settingsOpen = true;
         refreshSummaries();
-        // the overlay is opaque and covers the screen; leaving the app bar in
-        // place avoids a full reflow (visible jump) of the page.
         settingsHost.setVisibility(View.VISIBLE);
-        settingsOverlay.setVisibility(View.VISIBLE);
-        settingsOverlay.bringToFront();
-        if (animate) {
-            settingsOverlay.setAlpha(0f);
-            settingsOverlay.setTranslationY(dp(12));
-            settingsOverlay.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .withLayer()
-                .setDuration(200)
-                .start();
-        } else {
-            settingsOverlay.setAlpha(1f);
-            settingsOverlay.setTranslationY(0f);
-        }
+        showPage(settingsOverlay, animate, homePageViews());
     }
 
     private void closeSettings() {
@@ -2524,20 +2664,11 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         settingsOpen = false;
-        settingsOverlay.animate()
-            .alpha(0f)
-            .translationY(dp(12))
-            .withLayer()
-            .setDuration(140)
-            .withEndAction(() -> {
-                settingsOverlay.setVisibility(View.GONE);
-                settingsOverlay.setAlpha(1f);
-                settingsOverlay.setTranslationY(0f);
-                if (settingsHost != null) {
-                    settingsHost.setVisibility(View.GONE);
-                }
-            })
-            .start();
+        hidePage(settingsOverlay, true, () -> {
+            if (!settingsOpen && settingsHost != null) {
+                settingsHost.setVisibility(View.GONE);
+            }
+        }, homePageViews());
     }
 
     private String reminderSummary() {
@@ -3009,21 +3140,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         hideAdOpen = true;
         refreshHideAdScreen();
         hideAdHost.setVisibility(View.VISIBLE);
-        hideAdOverlay.setVisibility(View.VISIBLE);
-        hideAdOverlay.bringToFront();
-        if (animate) {
-            hideAdOverlay.setAlpha(0f);
-            hideAdOverlay.setTranslationY(dp(12));
-            hideAdOverlay.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .withLayer()
-                .setDuration(200)
-                .start();
-        } else {
-            hideAdOverlay.setAlpha(1f);
-            hideAdOverlay.setTranslationY(0f);
-        }
+        showPage(hideAdOverlay, animate, settingsUnderlay());
     }
 
     private void closeHideAd() {
@@ -3031,38 +3148,18 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         hideAdOpen = false;
-        hideAdOverlay.animate()
-            .alpha(0f)
-            .translationY(dp(12))
-            .withLayer()
-            .setDuration(140)
-            .withEndAction(() -> {
-                hideAdOverlay.setVisibility(View.GONE);
-                hideAdOverlay.setAlpha(1f);
-                hideAdOverlay.setTranslationY(0f);
-                if (hideAdHost != null) {
-                    hideAdHost.setVisibility(View.GONE);
-                }
-            })
-            .start();
+        hidePage(hideAdOverlay, true, () -> {
+            if (!hideAdOpen && hideAdHost != null) {
+                hideAdHost.setVisibility(View.GONE);
+            }
+        }, settingsUnderlay());
     }
 
     private void applyHideAdInsets(androidx.core.graphics.Insets bars) {
         if (hideAdToolbar == null) {
             return;
         }
-        int baseActionBar = actionBarSize();
-        ViewGroup.LayoutParams params = hideAdToolbar.getLayoutParams();
-        if (params != null) {
-            params.height = baseActionBar + bars.top;
-            hideAdToolbar.setLayoutParams(params);
-        }
-        hideAdToolbar.setPadding(
-            dp(8) + bars.left,
-            bars.top,
-            dp(8) + bars.right,
-            0
-        );
+        applyPillToolbarInsets(hideAdToolbar, bars);
         hideAdList.setPadding(
             dp(20) + bars.left,
             dp(8),
@@ -3384,6 +3481,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     }
 
     private void refreshBackup() {
+        refreshHome();
         if (backupFolderPath != null) {
             backupFolderPath.setText(BackupManager.folderLabel());
         }
@@ -3477,21 +3575,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         refreshBackupSummary();
         refreshBackupScreen();
         backupHost.setVisibility(View.VISIBLE);
-        backupOverlay.setVisibility(View.VISIBLE);
-        backupOverlay.bringToFront();
-        if (animate) {
-            backupOverlay.setAlpha(0f);
-            backupOverlay.setTranslationY(dp(12));
-            backupOverlay.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .withLayer()
-                .setDuration(200)
-                .start();
-        } else {
-            backupOverlay.setAlpha(1f);
-            backupOverlay.setTranslationY(0f);
-        }
+        showPage(backupOverlay, animate, settingsUnderlay());
     }
 
     private void closeBackup() {
@@ -3499,38 +3583,18 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         backupOpen = false;
-        backupOverlay.animate()
-            .alpha(0f)
-            .translationY(dp(12))
-            .withLayer()
-            .setDuration(140)
-            .withEndAction(() -> {
-                backupOverlay.setVisibility(View.GONE);
-                backupOverlay.setAlpha(1f);
-                backupOverlay.setTranslationY(0f);
-                if (backupHost != null) {
-                    backupHost.setVisibility(View.GONE);
-                }
-            })
-            .start();
+        hidePage(backupOverlay, true, () -> {
+            if (!backupOpen && backupHost != null) {
+                backupHost.setVisibility(View.GONE);
+            }
+        }, settingsUnderlay());
     }
 
     private void applyBackupInsets(androidx.core.graphics.Insets bars) {
         if (backupToolbar == null) {
             return;
         }
-        int baseActionBar = actionBarSize();
-        ViewGroup.LayoutParams params = backupToolbar.getLayoutParams();
-        if (params != null) {
-            params.height = baseActionBar + bars.top;
-            backupToolbar.setLayoutParams(params);
-        }
-        backupToolbar.setPadding(
-            dp(8) + bars.left,
-            bars.top,
-            dp(8) + bars.right,
-            0
-        );
+        applyPillToolbarInsets(backupToolbar, bars);
         backupList.setPadding(
             dp(20) + bars.left,
             dp(8),
@@ -4244,26 +4308,11 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (introLogoHero != null) {
             introLogoHero.setImageResource(iconRes);
         }
-        introOverlay.animate().cancel();
         introOpen = true;
         introReplay = replay;
         introHost.setVisibility(View.VISIBLE);
-        introOverlay.setVisibility(View.VISIBLE);
-        introOverlay.bringToFront();
+        showPage(introOverlay, animate, introUnderlay());
         showIntroPage(Math.max(0, Math.min(INTRO_PAGE_COUNT - 1, page)), false);
-        if (animate) {
-            introOverlay.setAlpha(0f);
-            introOverlay.setTranslationY(dp(12));
-            introOverlay.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .withLayer()
-                .setDuration(220)
-                .start();
-        } else {
-            introOverlay.setAlpha(1f);
-            introOverlay.setTranslationY(0f);
-        }
     }
 
     private void showIntroPage(int page, boolean animate) {
@@ -4333,23 +4382,11 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         prefs.setIntroSeen(true);
         introOpen = false;
-        introOverlay.animate().cancel();
-        introOverlay.animate()
-            .alpha(0f)
-            .translationY(dp(12))
-            .withLayer()
-            .setDuration(140)
-            .withEndAction(() -> {
-                if (!introOpen) {
-                    introOverlay.setVisibility(View.GONE);
-                    introOverlay.setAlpha(1f);
-                    introOverlay.setTranslationY(0f);
-                    if (introHost != null) {
-                        introHost.setVisibility(View.GONE);
-                    }
-                }
-            })
-            .start();
+        hidePage(introOverlay, true, () -> {
+            if (!introOpen && introHost != null) {
+                introHost.setVisibility(View.GONE);
+            }
+        }, introUnderlay());
     }
 
     private void applyIntroInsets(androidx.core.graphics.Insets bars) {
@@ -4395,6 +4432,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         aboutToolbar = aboutOverlay.findViewById(R.id.about_toolbar);
         aboutScroll = aboutOverlay.findViewById(R.id.about_scroll);
         aboutList = aboutOverlay.findViewById(R.id.about_list);
+        aboutAppIcon = aboutOverlay.findViewById(R.id.about_app_icon);
+        aboutVersion = aboutOverlay.findViewById(R.id.about_version);
         aboutFooter = aboutOverlay.findViewById(R.id.about_footer);
         aboutRefresh = aboutOverlay.findViewById(R.id.about_refresh);
         bindRefresh(aboutRefresh, this::refreshAbout);
@@ -4419,11 +4458,21 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         row(aboutOverlay, R.id.link_mail, link);
         row(aboutOverlay, R.id.link_website, link);
 
-        if (aboutFooter != null) {
-            aboutFooter.setText("Npltz for Android \u00b7 " + appVersion());
-        }
+        bindAboutHero();
         if (lastBars != null) {
             applyAboutInsets(lastBars);
+        }
+    }
+
+    private void bindAboutHero() {
+        if (aboutAppIcon != null) {
+            aboutAppIcon.setImageResource(AppIcon.byKey(prefs.getAppIcon()).previewRes);
+        }
+        if (aboutVersion != null) {
+            aboutVersion.setText(getString(R.string.update_version_subtitle, appVersion()));
+        }
+        if (aboutFooter != null) {
+            aboutFooter.setText("Npltz for Android \u00b7 " + appVersion());
         }
     }
 
@@ -4454,22 +4503,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         aboutOpen = true;
+        bindAboutHero();
         aboutHost.setVisibility(View.VISIBLE);
-        aboutOverlay.setVisibility(View.VISIBLE);
-        aboutOverlay.bringToFront();
-        if (animate) {
-            aboutOverlay.setAlpha(0f);
-            aboutOverlay.setTranslationY(dp(12));
-            aboutOverlay.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .withLayer()
-                .setDuration(200)
-                .start();
-        } else {
-            aboutOverlay.setAlpha(1f);
-            aboutOverlay.setTranslationY(0f);
-        }
+        showPage(aboutOverlay, animate, settingsUnderlay());
     }
 
     private void closeAbout() {
@@ -4477,20 +4513,11 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         aboutOpen = false;
-        aboutOverlay.animate()
-            .alpha(0f)
-            .translationY(dp(12))
-            .withLayer()
-            .setDuration(140)
-            .withEndAction(() -> {
-                aboutOverlay.setVisibility(View.GONE);
-                aboutOverlay.setAlpha(1f);
-                aboutOverlay.setTranslationY(0f);
-                if (aboutHost != null) {
-                    aboutHost.setVisibility(View.GONE);
-                }
-            })
-            .start();
+        hidePage(aboutOverlay, true, () -> {
+            if (!aboutOpen && aboutHost != null) {
+                aboutHost.setVisibility(View.GONE);
+            }
+        }, settingsUnderlay());
     }
 
     // ------------------------------------------------------------- changelog
@@ -4743,21 +4770,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         changelogOpen = true;
         changelogHost.setVisibility(View.VISIBLE);
-        changelogOverlay.setVisibility(View.VISIBLE);
-        changelogOverlay.bringToFront();
-        if (animate) {
-            changelogOverlay.setAlpha(0f);
-            changelogOverlay.setTranslationY(dp(12));
-            changelogOverlay.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .withLayer()
-                .setDuration(200)
-                .start();
-        } else {
-            changelogOverlay.setAlpha(1f);
-            changelogOverlay.setTranslationY(0f);
-        }
+        showPage(changelogOverlay, animate, settingsUnderlay());
     }
 
     private void closeChangelog() {
@@ -4765,38 +4778,18 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         changelogOpen = false;
-        changelogOverlay.animate()
-            .alpha(0f)
-            .translationY(dp(12))
-            .withLayer()
-            .setDuration(140)
-            .withEndAction(() -> {
-                changelogOverlay.setVisibility(View.GONE);
-                changelogOverlay.setAlpha(1f);
-                changelogOverlay.setTranslationY(0f);
-                if (changelogHost != null) {
-                    changelogHost.setVisibility(View.GONE);
-                }
-            })
-            .start();
+        hidePage(changelogOverlay, true, () -> {
+            if (!changelogOpen && changelogHost != null) {
+                changelogHost.setVisibility(View.GONE);
+            }
+        }, settingsUnderlay());
     }
 
     private void applyAboutInsets(androidx.core.graphics.Insets bars) {
         if (aboutToolbar == null) {
             return;
         }
-        int baseActionBar = actionBarSize();
-        ViewGroup.LayoutParams aboutToolbarParams = aboutToolbar.getLayoutParams();
-        if (aboutToolbarParams != null) {
-            aboutToolbarParams.height = baseActionBar + bars.top;
-            aboutToolbar.setLayoutParams(aboutToolbarParams);
-        }
-        aboutToolbar.setPadding(
-            dp(8) + bars.left,
-            bars.top,
-            dp(8) + bars.right,
-            0
-        );
+        applyPillToolbarInsets(aboutToolbar, bars);
         aboutList.setPadding(
             dp(20) + bars.left,
             dp(8),
@@ -4815,19 +4808,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (changelogToolbar == null) {
             return;
         }
-        int baseActionBar = actionBarSize();
-        ViewGroup.LayoutParams changelogToolbarParams =
-            changelogToolbar.getLayoutParams();
-        if (changelogToolbarParams != null) {
-            changelogToolbarParams.height = baseActionBar + bars.top;
-            changelogToolbar.setLayoutParams(changelogToolbarParams);
-        }
-        changelogToolbar.setPadding(
-            dp(8) + bars.left,
-            bars.top,
-            dp(8) + bars.right,
-            0
-        );
+        applyPillToolbarInsets(changelogToolbar, bars);
         changelogList.setPadding(
             dp(20) + bars.left,
             dp(8),
@@ -4937,17 +4918,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             appliedLandscape = landscape;
             int page = dp(landscape ? 16 : 20);
 
-            ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
-            if (toolbarParams != null) {
-                toolbarParams.height = actionBarSize() + bars.top;
-                toolbar.setLayoutParams(toolbarParams);
-            }
-            toolbar.setPadding(
-                dp(8) + bars.left,
-                bars.top,
-                dp(8) + bars.right,
-                0
-            );
+            applyPillToolbarInsets(toolbar, bars);
 
             homeContent.setPadding(
                 page + bars.left,
@@ -4999,19 +4970,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (settingsToolbar == null) {
             return;
         }
-        int baseActionBar = actionBarSize();
-        ViewGroup.LayoutParams settingsToolbarParams =
-            settingsToolbar.getLayoutParams();
-        if (settingsToolbarParams != null) {
-            settingsToolbarParams.height = baseActionBar + bars.top;
-            settingsToolbar.setLayoutParams(settingsToolbarParams);
-        }
-        settingsToolbar.setPadding(
-            dp(8) + bars.left,
-            bars.top,
-            dp(8) + bars.right,
-            0
-        );
+        applyPillToolbarInsets(settingsToolbar, bars);
         settingsList.setPadding(
             dp(20) + bars.left,
             dp(8),
@@ -5024,6 +4983,23 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             0,
             dp(32) + bars.bottom
         );
+    }
+
+    private void applyPillToolbarInsets(MaterialToolbar toolbar, androidx.core.graphics.Insets bars) {
+        if (toolbar == null) {
+            return;
+        }
+        ViewGroup.LayoutParams raw = toolbar.getLayoutParams();
+        if (raw instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) raw;
+            params.height = dp(54);
+            params.leftMargin = dp(16) + bars.left;
+            params.rightMargin = dp(16) + bars.right;
+            params.topMargin = dp(8) + bars.top;
+            params.bottomMargin = dp(8);
+            toolbar.setLayoutParams(params);
+        }
+        toolbar.setPadding(dp(8), 0, dp(8), 0);
     }
 
     private int actionBarSize() {
