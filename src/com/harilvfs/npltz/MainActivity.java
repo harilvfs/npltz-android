@@ -2679,7 +2679,6 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                 addEventGroup(sheet, ne ? "आउँदा" : "UPCOMING", upcoming);
             }
             if (!past.isEmpty()) {
-                Collections.reverse(past);
                 addEventGroup(sheet, ne ? "पहिले" : "PAST", past);
             }
         }
