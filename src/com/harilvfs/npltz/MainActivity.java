@@ -73,7 +73,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -181,10 +180,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private MaterialButton nextMonth;
     private TextView headlineView;
     private TextView rangeView;
-    private MaterialButtonToggleGroup modeGroup;
-    private MaterialButton monthTab;
-    private MaterialButton yearTab;
-    private View modeIndicator;
+    private ModeSwitchView modeSwitch;
     private FrameLayout calendarHost;
     private MaterialCardView calendarCard;
     private MaterialCardView todayCard;
@@ -205,7 +201,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private LinearLayout upcomingDaysList;
     private TextView specialDatesLabel;
     private LinearLayout specialDatesList;
-    private MaterialButton addEventButton;
+    private View addEventButton;
     private SwipeRefreshLayout homeRefresh;
 
     private View settingsHost;
@@ -305,7 +301,6 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private boolean backupOpen;
     private boolean aboutOpen;
     private boolean changelogOpen;
-    private boolean syncingModeTabs;
     private boolean suppressChromeAnimation;
     private String lastHeadline;
     private boolean checkingUpdate;
@@ -443,10 +438,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         nextMonth = findViewById(R.id.next_month);
         headlineView = findViewById(R.id.headline);
         rangeView = findViewById(R.id.range);
-        modeGroup = findViewById(R.id.mode_group);
-        monthTab = findViewById(R.id.tab_month);
-        yearTab = findViewById(R.id.tab_year);
-        modeIndicator = findViewById(R.id.mode_indicator);
+        modeSwitch = findViewById(R.id.mode_switch);
         calendarHost = findViewById(R.id.calendar_host);
         calendarCard = findViewById(R.id.calendar_card);
         todayCard = findViewById(R.id.today_card);
@@ -581,16 +573,13 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                 openEventEditor(today.year, today.month, today.day, null, false);
             }
         });
-        modeGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (!isChecked || syncingModeTabs || calendar == null) {
-                return;
+        modeSwitch.setListener(yearMode -> {
+            if (calendar != null) {
+                calendar.setMode(yearMode
+                    ? CalendarView.MODE_YEAR
+                    : CalendarView.MODE_MONTH);
             }
-            updateModeIndicator(true);
-            calendar.setMode(checkedId == R.id.tab_year
-                ? CalendarView.MODE_YEAR
-                : CalendarView.MODE_MONTH);
         });
-        modeIndicator.post(() -> updateModeIndicator(false));
 
         calendar = new CalendarView(this, prefs, this);
         calendar.setTheme(theme);
@@ -1358,39 +1347,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         lastHeadline = headline;
 
-        int checkedTab = modeGroup.getCheckedButtonId();
-        int targetTab = yearMode ? R.id.tab_year : R.id.tab_month;
-        syncingModeTabs = true;
-        modeGroup.check(targetTab);
-        syncingModeTabs = false;
-        if (checkedTab != View.NO_ID && checkedTab != targetTab) {
-            updateModeIndicator(true);
-        }
+        modeSwitch.setYearMode(yearMode);
         suppressChromeAnimation = false;
-    }
-
-    private void updateModeIndicator(boolean animate) {
-        if (modeIndicator == null || modeGroup == null) {
-            return;
-        }
-        View selected = modeGroup.getCheckedButtonId() == R.id.tab_year
-            ? yearTab
-            : monthTab;
-        if (selected == null) {
-            return;
-        }
-        float target = modeGroup.getLeft() + selected.getLeft()
-            + selected.getWidth() / 2f - modeIndicator.getWidth() / 2f;
-        modeIndicator.animate().cancel();
-        if (animate) {
-            modeIndicator.animate()
-                .translationX(target)
-                .setDuration(180)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator())
-                .start();
-        } else {
-            modeIndicator.setTranslationX(target);
-        }
     }
 
     private String displayName(String raw) {
@@ -2863,6 +2821,15 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         return homePageViews();
     }
 
+    private static boolean hasUnderlay(View[] underlays, View target) {
+        for (View underlay : underlays) {
+            if (underlay == target) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void showPage(View page, boolean animate, View... underlays) {
         if (page == null) {
             return;
@@ -2876,6 +2843,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         page.setVisibility(View.VISIBLE);
         page.bringToFront();
+        if (addEventButton != null && hasUnderlay(underlays, addEventButton)) {
+            addEventButton.setVisibility(View.INVISIBLE);
+        }
         int width = page.getWidth();
         if (width <= 0 && rootView != null) {
             width = rootView.getWidth();
@@ -2934,6 +2904,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             if (underlay != null) {
                 underlay.animate().cancel();
             }
+        }
+        if (addEventButton != null && hasUnderlay(underlays, addEventButton)) {
+            addEventButton.setVisibility(View.VISIBLE);
         }
         int width = page.getWidth();
         if (width <= 0 && rootView != null) {
