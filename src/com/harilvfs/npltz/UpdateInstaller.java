@@ -315,6 +315,12 @@ final class UpdateInstaller {
         }
     }
 
+    static void forgetDownload(long downloadId) {
+        synchronized (IN_APP_DOWNLOADS) {
+            IN_APP_DOWNLOADS.remove(downloadId);
+        }
+    }
+
     static void removeDownload(Context context, long downloadId) {
         InAppDownload task;
         synchronized (IN_APP_DOWNLOADS) {

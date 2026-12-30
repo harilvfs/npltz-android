@@ -4428,7 +4428,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         setUpdateProgressVisible(false);
         String tag = prefs.getString(KEY_DOWNLOAD_TAG, null);
         if (status == DownloadManager.STATUS_SUCCESSFUL) {
-            UpdateInstaller.removeDownload(this, id);
+            // removing from downloadmanager deletes the completed apk
+            UpdateInstaller.forgetDownload(id);
             SharedPreferences.Editor editor = prefs.edit()
                 .remove(KEY_DOWNLOAD_ID)
                 .remove(KEY_DOWNLOAD_TAG);
