@@ -181,18 +181,6 @@ final class WidgetSupport {
         boolean nepali = prefs.isNepali();
         boolean hideAd = prefs.hideAdEverywhere();
         Theme theme = Theme.byKey(prefs.getTheme());
-        int tilePx = Math.max(
-            1,
-            Math.round(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_SP,
-                28f,
-                context.getResources().getDisplayMetrics()
-            ))
-        );
-        float strokePx = Math.max(
-            1f,
-            1.2f * context.getResources().getDisplayMetrics().density
-        );
         LocalDate today = LocalDate.now();
         NepaliDate bs = CalendarLogic.adToBs(today);
 
@@ -211,9 +199,7 @@ final class WidgetSupport {
             R.id.widget_weekday,
             bs == null
                 ? theme.onSurfaceVariant
-                : bs.weekday == 0
-                    ? theme.yellow
-                    : bs.weekday == 6 ? theme.error : theme.onSurfaceVariant
+                : bs.weekday == 6 ? theme.error : theme.onSurfaceVariant
         );
         views.setTextColor(R.id.widget_month, theme.onSurface);
         views.setTextColor(R.id.widget_day, theme.primary);
@@ -379,7 +365,7 @@ final class WidgetSupport {
         views.setTextViewTextSize(
             R.id.widget_weekday,
             TypedValue.COMPLEX_UNIT_SP,
-            11f * layout.scale
+            12f * layout.scale
         );
         views.setTextViewTextSize(
             R.id.widget_month,
@@ -389,7 +375,7 @@ final class WidgetSupport {
         views.setTextViewTextSize(
             R.id.widget_ad,
             TypedValue.COMPLEX_UNIT_SP,
-            11f * layout.scale
+            12f * layout.scale
         );
 
         views.setViewVisibility(
@@ -450,13 +436,9 @@ final class WidgetSupport {
             1,
             Math.round(TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_SP,
-                28f,
+                26f,
                 context.getResources().getDisplayMetrics()
             ))
-        );
-        float strokePx = Math.max(
-            1f,
-            1.2f * context.getResources().getDisplayMetrics().density
         );
         LocalDate today = LocalDate.now();
         NepaliDate bs = CalendarLogic.adToBs(today);
@@ -512,18 +494,6 @@ final class WidgetSupport {
             R.id.widget_month_ad,
             hideAd ? "" : CalendarLogic.monthAdRangeLabel(year, month, nepali)
         );
-        views.setImageViewResource(
-            R.id.widget_month_grid_lines,
-            miniRows < MONTH_ROWS
-                ? R.drawable.widget_month_grid_lines_5
-                : R.drawable.widget_month_grid_lines
-        );
-        views.setInt(
-            R.id.widget_month_grid_lines,
-            "setColorFilter",
-            theme.outlineVariant
-        );
-
         for (int column = 0; column < 7; column++) {
             int id = MONTH_WEEKDAY_IDS[column];
             views.setTextViewText(
@@ -532,9 +502,7 @@ final class WidgetSupport {
             );
             views.setTextColor(
                 id,
-                column == 6
-                    ? theme.error
-                    : column == 0 ? theme.yellow : theme.onSurfaceVariant
+                column == 6 ? theme.error : theme.onSurfaceVariant
             );
         }
 
@@ -582,7 +550,7 @@ final class WidgetSupport {
                     );
                     views.setTextColor(
                         bsId,
-                        Theme.soft(theme.onSurfaceVariant, 0x80)
+                        Theme.soft(theme.onSurfaceVariant, 0x88)
                     );
                     views.setTextColor(
                         adId,
@@ -614,7 +582,7 @@ final class WidgetSupport {
                     );
                     views.setTextColor(
                         bsId,
-                        Theme.soft(theme.onSurfaceVariant, 0x80)
+                        Theme.soft(theme.onSurfaceVariant, 0x88)
                     );
                     views.setTextColor(
                         adId,
@@ -644,20 +612,15 @@ final class WidgetSupport {
                 int adColor;
                 if (isToday) {
                     dayColor = theme.onPrimary;
-                    adColor = Theme.soft(theme.onPrimary, 0xD0);
+                    adColor = theme.primary;
                 } else if (special) {
                     dayColor = specialAccent;
                     adColor = column == 6
                         ? Theme.soft(theme.error, 0xB0)
-                        : column == 0
-                            ? Theme.soft(theme.yellow, 0xB0)
-                            : theme.onSurfaceVariant;
+                        : theme.onSurfaceVariant;
                 } else if (column == 6) {
                     dayColor = theme.error;
                     adColor = Theme.soft(theme.error, 0xB0);
-                } else if (column == 0) {
-                    dayColor = theme.yellow;
-                    adColor = Theme.soft(theme.yellow, 0xB0);
                 } else {
                     dayColor = theme.onSurface;
                     adColor = theme.onSurfaceVariant;
@@ -671,8 +634,7 @@ final class WidgetSupport {
                 if (isToday) {
                     if (todayTile == null) {
                         todayTile = dayTileBitmap(
-                            tilePx, theme.primary, Color.TRANSPARENT, 0f,
-                            specialAccent, marker
+                            tilePx, theme.primary, specialAccent, marker
                         );
                     }
                     views.setImageViewBitmap(circleId, todayTile);
@@ -682,21 +644,21 @@ final class WidgetSupport {
                     if (specialAccent == theme.warning) {
                         if (warningTile == null) {
                             warningTile = specialTileBitmap(
-                                tilePx, specialAccent, strokePx, marker
+                                tilePx, specialAccent, marker
                             );
                         }
                         tile = warningTile;
                     } else if (specialAccent == theme.secondary) {
                         if (secondaryTile == null) {
                             secondaryTile = specialTileBitmap(
-                                tilePx, specialAccent, strokePx, marker
+                                tilePx, specialAccent, marker
                             );
                         }
                         tile = secondaryTile;
                     } else {
                         if (errorTile == null) {
                             errorTile = specialTileBitmap(
-                                tilePx, specialAccent, strokePx, marker
+                                tilePx, specialAccent, marker
                             );
                         }
                         tile = errorTile;
@@ -713,52 +675,38 @@ final class WidgetSupport {
     }
 
     private static Bitmap specialTileBitmap(
-        int sizePx, int accent, float strokePx, int marker
+        int sizePx, int accent, int marker
     ) {
         return dayTileBitmap(
             sizePx,
-            Theme.soft(accent, 0x12),
-            Theme.soft(accent, 0x8A),
-            strokePx,
+            Theme.soft(accent, 0x1F),
             accent,
             marker
         );
     }
 
     private static Bitmap dayTileBitmap(
-        int sizePx, int fill, int stroke, float strokePx, int accent, int marker
+        int sizePx, int fill, int accent, int marker
     ) {
         Bitmap bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
-        float radius = sizePx / 3f;
+        float center = sizePx / 2f;
+        float radius = sizePx * 12f / 26f;
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        if (Color.alpha(fill) > 0) {
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(fill);
-            canvas.drawRoundRect(0f, 0f, sizePx, sizePx, radius, radius, paint);
-        }
-        if (strokePx > 0f) {
-            float inset = strokePx / 2f;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(strokePx);
-            paint.setColor(stroke);
-            canvas.drawRoundRect(
-                inset, inset, sizePx - inset, sizePx - inset,
-                radius, radius, paint
-            );
-        }
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(fill);
+        canvas.drawCircle(center, center, radius, paint);
         if (marker > 0) {
-            float cx = sizePx * 0.22f;
-            float cy = sizePx * 0.22f;
-            float mark = sizePx * 0.085f;
-            paint.setStyle(Paint.Style.FILL);
+            float cx = sizePx * 0.133f;
+            float cy = sizePx * 0.133f;
+            float mark = sizePx * 0.08f;
             paint.setColor(accent);
             if (marker == 1) {
-                drawStar(canvas, paint, cx, cy, mark * 1.15f);
+                drawStar(canvas, paint, cx, cy, mark * 1.05f);
             } else if (marker == 2) {
                 drawSparkle(canvas, paint, cx, cy, mark);
             } else {
-                drawHeart(canvas, paint, cx, cy, mark * 0.95f);
+                drawHeart(canvas, paint, cx, cy, mark * 0.8f);
             }
         }
         return bitmap;
@@ -917,7 +865,7 @@ final class WidgetSupport {
             views.setInt(
                 R.id.widget_background,
                 "setColorFilter",
-                theme.surfaceContainer
+                theme.surfaceContainerLow
             );
         }
         views.setInt(R.id.widget_accent_line, "setBackgroundColor", theme.primary);
