@@ -13,3 +13,4 @@ captures/
 *.jks.b64
 .env
 .cxx/
+tools/__pycache__/
