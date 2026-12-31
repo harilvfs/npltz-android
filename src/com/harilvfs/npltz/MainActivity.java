@@ -118,6 +118,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private static final String KEY_MODE = "calendar_mode";
     private static final String KEY_SETTINGS = "settings_open";
     private static final String KEY_HIDE_AD = "hide_ad_open";
+    private static final String KEY_NOTIFICATION = "notification_open";
     private static final String KEY_BACKUP = "backup_open";
     private static final String KEY_ABOUT = "about_open";
     private static final String KEY_CHANGELOG = "changelog_open";
@@ -216,7 +217,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private TextView subtitleAd;
     private TextView subtitleName;
     private TextView subtitleEvents;
-    private TextView subtitleReminder;
+    private TextView subtitleNotification;
     private TextView subtitleAutostart;
     private TextView subtitleUpdate;
     private TextView subtitleBackup;
@@ -236,6 +237,14 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private MaterialSwitch switchHideAdCalendar;
     private MaterialSwitch switchHideAdAll;
     private boolean syncingHideAd;
+
+    private View notificationHost;
+    private View notificationOverlay;
+    private MaterialToolbar notificationToolbar;
+    private androidx.core.widget.NestedScrollView notificationScroll;
+    private LinearLayout notificationList;
+    private MaterialSwitch switchNotification;
+    private boolean syncingNotification;
 
     private View backupHost;
     private View backupOverlay;
@@ -298,6 +307,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     private final Set<String> eventDays = new HashSet<>();
     private boolean settingsOpen;
     private boolean hideAdOpen;
+    private boolean notificationOpen;
     private boolean backupOpen;
     private boolean aboutOpen;
     private boolean changelogOpen;
@@ -464,6 +474,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         settingsOverlay = findViewById(R.id.settings_overlay);
         settingsHost = findViewById(R.id.settings_host);
         hideAdHost = findViewById(R.id.hide_ad_host);
+        notificationHost = findViewById(R.id.notification_host);
         backupHost = findViewById(R.id.backup_host);
         aboutHost = findViewById(R.id.about_host);
         changelogHost = findViewById(R.id.changelog_host);
@@ -482,6 +493,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         rootView.postDelayed(() -> {
             ensureSettings();
             ensureHideAd();
+            ensureNotification();
             ensureBackup();
             ensureAbout();
             ensureChangelog();
@@ -528,7 +540,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         subtitleAd = settingsOverlay.findViewById(R.id.subtitle_ad);
         subtitleName = settingsOverlay.findViewById(R.id.subtitle_name);
         subtitleEvents = settingsOverlay.findViewById(R.id.subtitle_events);
-        subtitleReminder = settingsOverlay.findViewById(R.id.subtitle_reminder);
+        subtitleNotification = settingsOverlay.findViewById(R.id.subtitle_notification);
         subtitleAutostart = settingsOverlay.findViewById(R.id.subtitle_autostart);
         subtitleUpdate = settingsOverlay.findViewById(R.id.subtitle_update);
         updateProgress = settingsOverlay.findViewById(R.id.update_progress);
@@ -649,6 +661,10 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                     closeHideAd();
                     return;
                 }
+                if (notificationOpen) {
+                    closeNotification();
+                    return;
+                }
                 if (backupOpen) {
                     closeBackup();
                     return;
@@ -704,13 +720,6 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
     }
 
     private void syncScheduledState() {
-        if (prefs.isNotifyEnabled()) {
-            NotificationScheduler.scheduleDaily(
-                this,
-                prefs.getNotifyHour(),
-                prefs.getNotifyMinute()
-            );
-        }
         if (prefs.isPersistentNotifyEnabled()) {
             NotificationScheduler.showPersistent(this);
             NotificationScheduler.schedulePersistentRefresh(this);
@@ -1053,7 +1062,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         settingsRow(R.id.row_name, this::openNameDialog);
         settingsRow(R.id.row_events, this::openEventsSheet);
         settingsRow(R.id.row_backup, this::openBackup);
-        settingsRow(R.id.row_reminder, this::openReminderDialog);
+        settingsRow(R.id.row_notification, this::openNotification);
         settingsRow(R.id.row_autostart, this::openAutostartSettings);
         settingsRow(R.id.row_update, this::checkForUpdates);
         settingsRow(R.id.row_about, this::openAbout);
@@ -1129,13 +1138,6 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             calendar.refreshToday();
         }
         refreshHomeDashboard();
-        if (prefs.isNotifyEnabled()) {
-            NotificationScheduler.scheduleDaily(
-                this,
-                prefs.getNotifyHour(),
-                prefs.getNotifyMinute()
-            );
-        }
         if (prefs.isPersistentNotifyEnabled()) {
             NotificationScheduler.showPersistent(this);
             NotificationScheduler.schedulePersistentRefresh(this);
@@ -1195,6 +1197,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         outState.putBoolean(KEY_SETTINGS, settingsOpen);
         outState.putBoolean(KEY_HIDE_AD, hideAdOpen);
+        outState.putBoolean(KEY_NOTIFICATION, notificationOpen);
         outState.putBoolean(KEY_BACKUP, backupOpen);
         outState.putBoolean(KEY_ABOUT, aboutOpen);
         outState.putBoolean(KEY_CHANGELOG, changelogOpen);
@@ -1233,6 +1236,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         if (state.getBoolean(KEY_HIDE_AD, false)) {
             openHideAd(false);
+        }
+        if (state.getBoolean(KEY_NOTIFICATION, false)) {
+            openNotification(false);
         }
         if (state.getBoolean(KEY_BACKUP, false)) {
             openBackup(false);
@@ -1779,8 +1785,8 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (subtitleEvents != null) {
             subtitleEvents.setText(eventsSummary());
         }
-        if (subtitleReminder != null) {
-            subtitleReminder.setText(reminderSummary());
+        if (subtitleNotification != null) {
+            subtitleNotification.setText(notificationSummary());
         }
         refreshBackupSummary();
         if (backupOverlay != null) {
@@ -2990,15 +2996,10 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }, homePageViews());
     }
 
-    private String reminderSummary() {
-        if (!prefs.isNotifyEnabled()) {
-            return nepali ? "बन्द" : "Off";
-        }
-        return (nepali ? "चालु \u00b7 " : "On \u00b7 ") + NotificationScheduler.timeLabel(
-            this,
-            prefs.getNotifyHour(),
-            prefs.getNotifyMinute()
-        );
+    private String notificationSummary() {
+        return getString(prefs.isPersistentNotifyEnabled()
+            ? R.string.notification_on
+            : R.string.notification_off);
     }
 
     private void openNameDialog() {
@@ -3670,132 +3671,117 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
     // ------------------------------------------------------- notifications
 
-    private void openReminderDialog() {
-        boolean ne = nepali;
-        Sheet sheet = sheet(R.layout.sheet_reminder);
-        MaterialSwitch toggle = sheet.content.findViewById(R.id.switch_reminder);
-        MaterialSwitch permanent = sheet.content.findViewById(R.id.switch_permanent);
-        MaterialCardView timeCard = sheet.content.findViewById(R.id.reminder_time_card);
-        TextView timeValue = sheet.content.findViewById(R.id.reminder_time_value);
-        MaterialButton change = sheet.content.findViewById(R.id.reminder_change);
-        TextView status = sheet.content.findViewById(R.id.reminder_status);
-        MaterialButton test = sheet.content.findViewById(R.id.reminder_test);
-        MaterialButton done = sheet.content.findViewById(R.id.reminder_done);
-
-        toggle.setChecked(prefs.isNotifyEnabled());
-        permanent.setChecked(prefs.isPersistentNotifyEnabled());
-        timeValue.setText(NotificationScheduler.timeLabel(
-            this,
-            prefs.getNotifyHour(),
-            prefs.getNotifyMinute()
-        ));
-        status.setText(reminderStatus());
-
-        toggle.setOnCheckedChangeListener((buttonView, checked) -> {
-            prefs.setNotifyEnabled(checked);
-            if (checked) {
-                if (!NotificationScheduler.canNotify(this)) {
-                    requestNotificationPermission();
-                }
-                NotificationScheduler.scheduleDaily(
-                    this,
-                    prefs.getNotifyHour(),
-                    prefs.getNotifyMinute()
-                );
-                Toast.makeText(this, R.string.daily_reminder_on, Toast.LENGTH_SHORT).show();
-            } else {
-                NotificationScheduler.cancel(this);
-                Toast.makeText(this, R.string.daily_reminder_off, Toast.LENGTH_SHORT).show();
-            }
-            status.setText(reminderStatus());
-            refreshSummaries();
-        });
-
-        View.OnClickListener pickTime = view -> {
-            MaterialTimePicker picker = new MaterialTimePicker.Builder()
-                .setTimeFormat(prefs.isClock24Hour()
-                    ? TimeFormat.CLOCK_24H
-                    : TimeFormat.CLOCK_12H)
-                .setHour(prefs.getNotifyHour())
-                .setMinute(prefs.getNotifyMinute())
-                .setTitleText(ne ? "सम्झना समय" : "Reminder time")
-                .build();
-            picker.addOnPositiveButtonClickListener(selected -> {
-                int hour = picker.getHour();
-                int minute = picker.getMinute();
-                prefs.setNotifyTime(hour, minute);
-                timeValue.setText(NotificationScheduler.timeLabel(this, hour, minute));
-                if (prefs.isNotifyEnabled()) {
-                    NotificationScheduler.scheduleDaily(this, hour, minute);
-                }
-                status.setText(reminderStatus());
-                refreshSummaries();
-            });
-            showTimePicker(picker, "reminder-time");
-        };
-        change.setOnClickListener(pickTime);
-        timeCard.setOnClickListener(pickTime);
-
-        permanent.setOnCheckedChangeListener((buttonView, checked) -> {
-            prefs.setPersistentNotifyEnabled(checked);
-            if (checked) {
-                boolean allowed = NotificationScheduler.canNotify(this);
-                if (!allowed) {
-                    requestNotificationPermission();
-                }
-                NotificationScheduler.showPersistent(this);
-                NotificationScheduler.schedulePersistentRefresh(this);
-                if (allowed) {
-                    AlertPlayer.play(this);
-                }
-                Toast.makeText(
-                    this,
-                    R.string.permanent_notification_on,
-                    Toast.LENGTH_SHORT
-                ).show();
-            } else {
-                NotificationScheduler.cancelPersistent(this);
-                Toast.makeText(
-                    this,
-                    R.string.permanent_notification_off,
-                    Toast.LENGTH_SHORT
-                ).show();
-            }
-        });
-
-        test.setOnClickListener(view -> {
-            if (!NotificationScheduler.canNotify(this)) {
-                requestNotificationPermission();
-                Toast.makeText(
-                    this,
-                    R.string.allow_notifications_first,
-                    Toast.LENGTH_SHORT
-                ).show();
+    private void ensureNotification() {
+        if (notificationOverlay != null || notificationHost == null) {
+            return;
+        }
+        notificationOverlay = getLayoutInflater().inflate(
+            R.layout.view_notification, (ViewGroup) notificationHost, false
+        );
+        ((ViewGroup) notificationHost).addView(notificationOverlay);
+        notificationToolbar = notificationOverlay.findViewById(R.id.notification_toolbar);
+        notificationScroll = notificationOverlay.findViewById(R.id.notification_scroll);
+        notificationList = notificationOverlay.findViewById(R.id.notification_list);
+        switchNotification = notificationOverlay.findViewById(R.id.switch_notification);
+        Ui.applyTypography(notificationOverlay);
+        notificationToolbar.setNavigationOnClickListener(view -> closeNotification());
+        row(notificationOverlay, R.id.row_notification_toggle,
+            view -> switchNotification.toggle());
+        switchNotification.setOnCheckedChangeListener((button, checked) -> {
+            if (syncingNotification) {
                 return;
             }
-            boolean sent = NotificationScheduler.showToday(this);
-            if (sent) {
+            applyPersistentNotification(checked);
+        });
+        refreshNotificationScreen();
+        if (lastBars != null) {
+            applyNotificationInsets(lastBars);
+        }
+    }
+
+    private void refreshNotificationScreen() {
+        if (switchNotification == null) {
+            return;
+        }
+        syncingNotification = true;
+        switchNotification.setChecked(prefs.isPersistentNotifyEnabled());
+        syncingNotification = false;
+    }
+
+    private void applyPersistentNotification(boolean checked) {
+        prefs.setPersistentNotifyEnabled(checked);
+        if (checked) {
+            boolean allowed = NotificationScheduler.canNotify(this);
+            if (!allowed) {
+                requestNotificationPermission();
+            }
+            NotificationScheduler.showPersistent(this);
+            NotificationScheduler.schedulePersistentRefresh(this);
+            if (allowed) {
                 AlertPlayer.play(this);
             }
             Toast.makeText(
                 this,
-                getString(sent ? R.string.notification_sent : R.string.notifications_disabled),
+                R.string.permanent_notification_on,
                 Toast.LENGTH_SHORT
             ).show();
-        });
-        done.setOnClickListener(view -> sheet.dialog.dismiss());
-
-        showSheet(sheet);
+        } else {
+            NotificationScheduler.cancelPersistent(this);
+            Toast.makeText(
+                this,
+                R.string.permanent_notification_off,
+                Toast.LENGTH_SHORT
+            ).show();
+        }
+        refreshSummaries();
     }
 
-    private String reminderStatus() {
-        if (!prefs.isNotifyEnabled()) {
-            return nepali ? "बन्द" : "Off";
+    private void openNotification() {
+        openNotification(true);
+    }
+
+    private void openNotification(boolean animate) {
+        if (notificationHost == null) {
+            return;
         }
-        return (nepali ? "अर्को: " : "Next: ") + NotificationScheduler.nextTriggerLabel(
-            this,
-            prefs.getNotifyHour(),
-            prefs.getNotifyMinute()
+        ensureNotification();
+        if (notificationOverlay == null) {
+            return;
+        }
+        notificationOpen = true;
+        refreshNotificationScreen();
+        notificationHost.setVisibility(View.VISIBLE);
+        showPage(notificationOverlay, animate, settingsUnderlay());
+    }
+
+    private void closeNotification() {
+        if (notificationOverlay == null) {
+            return;
+        }
+        notificationOpen = false;
+        hidePage(notificationOverlay, true, () -> {
+            if (!notificationOpen && notificationHost != null) {
+                notificationHost.setVisibility(View.GONE);
+            }
+        }, settingsUnderlay());
+    }
+
+    private void applyNotificationInsets(androidx.core.graphics.Insets bars) {
+        if (notificationToolbar == null) {
+            return;
+        }
+        applyPillToolbarInsets(notificationToolbar, bars);
+        notificationList.setPadding(
+            dp(20) + bars.left,
+            dp(8),
+            dp(20) + bars.right,
+            0
+        );
+        notificationScroll.setPadding(
+            0,
+            0,
+            0,
+            dp(32) + bars.bottom
         );
     }
 
@@ -4072,15 +4058,6 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             return;
         }
         prefs.setIntroSeen(true);
-        if (prefs.isNotifyEnabled()) {
-            NotificationScheduler.scheduleDaily(
-                this,
-                prefs.getNotifyHour(),
-                prefs.getNotifyMinute()
-            );
-        } else {
-            NotificationScheduler.cancel(this);
-        }
         if (prefs.isPersistentNotifyEnabled()) {
             NotificationScheduler.showPersistent(this);
             NotificationScheduler.schedulePersistentRefresh(this);
@@ -5345,6 +5322,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             if (hideAdOverlay != null) {
                 applyHideAdInsets(bars);
             }
+            if (notificationOverlay != null) {
+                applyNotificationInsets(bars);
+            }
             if (backupOverlay != null) {
                 applyBackupInsets(bars);
             }
@@ -5448,13 +5428,6 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         }
         boolean granted = grantResults.length > 0
             && grantResults[0] == PackageManager.PERMISSION_GRANTED;
-        if (granted && prefs.isNotifyEnabled()) {
-            NotificationScheduler.scheduleDaily(
-                this,
-                prefs.getNotifyHour(),
-                prefs.getNotifyMinute()
-            );
-        }
         if (granted && prefs.isPersistentNotifyEnabled()) {
             NotificationScheduler.showPersistent(this);
             NotificationScheduler.schedulePersistentRefresh(this);

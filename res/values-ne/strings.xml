@@ -98,7 +98,11 @@
     <string name="greeting">अभिवादन</string>
     <string name="your_name">तपाईंको नाम</string>
     <string name="events_notes">कार्यक्रम र टिपोट</string>
-    <string name="daily_reminder">दैनिक रिमाइन्डर</string>
+    <string name="notification">सूचना</string>
+    <string name="show_dates_in_notification">सूचनामा मिति देखाउनुहोस्</string>
+    <string name="show_dates_in_notification_subtitle">आजको वि.सं. र ई.सं. मिति सूचनामा रहन्छ।</string>
+    <string name="notification_on">चालु</string>
+    <string name="notification_off">बन्द</string>
     <string name="about_npltz">Npltz को परिचय</string>
     <string name="about">परिचय</string>
     <string name="changelog">परिवर्तन सूची</string>
@@ -161,7 +165,7 @@
     <string name="about_x">X (Twitter)</string>
     <string name="about_bluesky">Bluesky</string>
     <string name="about_email">इमेल</string>
-    <string name="about_app_text">Npltz Android का लागि Java र Material 3 मा बनेको सरल नेपाली (विक्रम संवत्) पात्रो हो। यसले AD मिति, प्रत्यक्ष अभिवादन र नेपालको समय, गृहपृष्ठका विजेट, दैनिक रिमाइन्डर, स्थायी मिति सूचना र कार्यक्रमका रिमाइन्डर देखाउँछ।
+    <string name="about_app_text">Npltz Android का लागि Java र Material 3 मा बनेको सरल नेपाली (विक्रम संवत्) पात्रो हो। यसले AD मिति, प्रत्यक्ष अभिवादन र नेपालको समय, गृहपृष्ठका विजेट, स्थायी मिति सूचना र कार्यक्रमका रिमाइन्डर देखाउँछ।
 
 Npltz को सुरुवात डेस्कटप र Termux का लागि TUI एपबाट भएको हो। यो Android एप Material 3 र Material You रङ प्रणालीमा आधारित मौलिक पुनर्निर्माण हो।
 
@@ -205,7 +209,6 @@ Npltz को सुरुवात डेस्कटप र Termux का ल�
     <string name="clear">मेटाउनुहोस्</string>
     <string name="choose_time">समय छान्नुहोस्</string>
     <string name="change">परिवर्तन गर्नुहोस्</string>
-    <string name="send_test">परीक्षण पठाउनुहोस्</string>
     <string name="go_to_today">आजमा जानुहोस्</string>
     <string name="permanent_notification">स्थायी सूचना</string>
     <string name="title_hint">शीर्षक</string>
@@ -217,18 +220,12 @@ Npltz को सुरुवात डेस्कटप र Termux का ल�
     <string name="search_settings">सेटिङ खोज्नुहोस्</string>
     <string name="no_settings_found">कुनै सेटिङ भेटिएन</string>
     <string name="name_used_only">अभिवादनका लागि मात्र प्रयोग हुन्छ।</string>
-    <string name="reminder_time">रिमाइन्डरको समय</string>
     <string name="selected">छानिएको</string>
     <string name="greeting_on">अभिवादन चालु</string>
     <string name="greeting_off">अभिवादन बन्द</string>
     <string name="name_updated">नाम अद्यावधिक भयो</string>
-    <string name="daily_reminder_on">दैनिक रिमाइन्डर चालु</string>
-    <string name="daily_reminder_off">दैनिक रिमाइन्डर बन्द</string>
     <string name="permanent_notification_on">स्थायी सूचना चालु</string>
     <string name="permanent_notification_off">स्थायी सूचना बन्द</string>
-    <string name="allow_notifications_first">पहिले सूचनाको अनुमति दिनुहोस्</string>
-    <string name="notification_sent">सूचना पठाइयो</string>
-    <string name="notifications_disabled">सूचनाहरू बन्द छन्</string>
     <string name="notifications_allowed">सूचनाको अनुमति दिइयो</string>
     <string name="notifications_stay_off">सूचनाहरू बन्द रहनेछन्</string>
     <string name="settings_not_found">सेटिङ भेटिएन</string>

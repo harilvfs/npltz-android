@@ -57,6 +57,16 @@ final class GreetingWidgetSupport {
             openIntent(context)
         );
 
+        views.setInt(
+            R.id.widget_background,
+            "setColorFilter",
+            theme.surfaceContainerLow
+        );
+        views.setInt(
+            R.id.widget_greeting_icon_bg,
+            "setColorFilter",
+            theme.surfaceContainerHigh
+        );
         int[] size = widgetSize(context, manager, appWidgetId, newOptions);
         int width = size[0];
         int height = size[1];
@@ -72,8 +82,8 @@ final class GreetingWidgetSupport {
         }
         float wishSize = narrow ? 9f : 10f;
 
-        int padH = compact ? 10 : 14;
-        int padV = compact ? 4 : 6;
+        int padH = compact ? 12 : 16;
+        int padV = compact ? 6 : 8;
         views.setViewPadding(
             R.id.widget_greeting_content,
             dp(context, padH),
@@ -96,7 +106,7 @@ final class GreetingWidgetSupport {
         String titleText = greeting.prefix + greeting.name;
         int textWidthDp = Math.max(
             72,
-            (int) (width * 0.8f) - padH * 2 - 38
+            (int) (width * 0.8f) - padH * 2 - 46
         );
         views.setTextViewTextSize(
             R.id.widget_greeting_title,

@@ -675,7 +675,7 @@
                     android:layout_marginTop="10dp">
 
                     <LinearLayout
-                        android:id="@+id/row_reminder"
+                        android:id="@+id/row_notification"
                         style="@style/Widget.Npltz.SettingsRow">
 
                         <FrameLayout
@@ -702,16 +702,16 @@
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="@string/daily_reminder"
+                                android:text="@string/notification"
                                 android:textAppearance="?attr/textAppearanceBodyLarge"
                                 android:textColor="?attr/colorOnSurface" />
 
                             <com.google.android.material.textview.MaterialTextView
-                                android:id="@+id/subtitle_reminder"
+                                android:id="@+id/subtitle_notification"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="@style/TextAppearance.Npltz.Meta"
-                                tools:text="On · 7:00 AM" />
+                                tools:text="On" />
                         </LinearLayout>
 
                         <ImageView

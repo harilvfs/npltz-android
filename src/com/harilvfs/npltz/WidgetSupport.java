@@ -15,6 +15,9 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -30,8 +33,6 @@ final class WidgetSupport {
     private static final int ALARM_REQUEST = 7430;
     private static final int OPEN_REQUEST = 7431;
     private static final int MONTH_ROWS = 6;
-
-    private static final int SIMPLE_ACCENT_HEIGHT_DP = 135;
 
     private static final int[] MONTH_WEEKDAY_IDS = {
         R.id.widget_month_wd_0,
@@ -193,48 +194,45 @@ final class WidgetSupport {
         layout.showAd = layout.showAd && !hideAd;
         RemoteViews views = base(context, theme, R.layout.widget_npltz);
         applySimpleMetrics(context, views, layout);
+        views.setInt(R.id.widget_day_tile, "setColorFilter", theme.primaryContainer);
         views.setTextColor(R.id.widget_brand, theme.primary);
         views.setTextColor(R.id.widget_bs_label, theme.onSurfaceVariant);
-        views.setTextColor(
-            R.id.widget_weekday,
-            bs == null
-                ? theme.onSurfaceVariant
-                : bs.weekday == 6 ? theme.error : theme.onSurfaceVariant
-        );
         views.setTextColor(R.id.widget_month, theme.onSurface);
-        views.setTextColor(R.id.widget_day, theme.primary);
-        views.setTextColor(R.id.widget_ad, theme.onSurfaceVariant);
+        views.setTextColor(R.id.widget_day, theme.onPrimaryContainer);
+        views.setTextColor(R.id.widget_meta, theme.onSurfaceVariant);
 
         views.setTextViewText(R.id.widget_brand, "Npltz");
         views.setTextViewText(R.id.widget_bs_label, nepali ? "वि.सं." : "BS");
 
         if (bs != null) {
             views.setTextViewText(R.id.widget_day, CalendarLogic.number(bs.day, nepali));
-            views.setTextViewText(
-                R.id.widget_weekday,
-                CalendarLogic.dayName(bs.weekday, nepali)
-            );
             String month = CalendarLogic.monthName(bs.month, nepali);
             if (layout.showYear) {
                 month += " " + CalendarLogic.number(bs.year, nepali);
             }
             views.setTextViewText(R.id.widget_month, month);
-            views.setTextViewText(
-                R.id.widget_ad,
-                hideAd
-                    ? ""
-                    : adLine(
-                        today,
-                        nepali,
-                        layout.showAdYear,
-                        layout.showAdWeekday
-                    )
-            );
+            if (layout.showMeta) {
+                String weekday = CalendarLogic.dayName(bs.weekday, nepali);
+                StringBuilder meta = new StringBuilder(weekday);
+                if (layout.showAd) {
+                    meta.append("  \u00b7  ")
+                        .append(adMeta(today, nepali, layout.showAdYear));
+                }
+                SpannableStringBuilder line = new SpannableStringBuilder(meta);
+                if (bs.weekday == 6) {
+                    line.setSpan(
+                        new ForegroundColorSpan(theme.error),
+                        0,
+                        weekday.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    );
+                }
+                views.setTextViewText(R.id.widget_meta, line);
+            }
         } else {
             views.setTextViewText(R.id.widget_day, "--");
-            views.setTextViewText(R.id.widget_weekday, "");
             views.setTextViewText(R.id.widget_month, "");
-            views.setTextViewText(R.id.widget_ad, "");
+            views.setTextViewText(R.id.widget_meta, "");
         }
 
         manager.updateAppWidget(appWidgetId, views);
@@ -257,34 +255,22 @@ final class WidgetSupport {
         int width = size[0];
         int height = size[1];
 
-        // short cells shrink type and drop the accent before hiding whole lines.
-        float heightScale = Math.max(0.62f, Math.min(1f, height / 130f));
-        float scale = width / 250f * heightScale;
-        scale = Math.max(0.55f, Math.min(1.30f, scale));
+        float scale = width / 280f;
+        scale = Math.max(0.82f, Math.min(1.15f, scale));
 
         SimpleLayout layout = new SimpleLayout();
         layout.scale = scale;
-
-        layout.showYear = width >= 180;
         layout.showMonth = true;
-        layout.showWeekday = height >= 62;
-        layout.showHeader = height >= 62;
-        layout.showAccent = height >= SIMPLE_ACCENT_HEIGHT_DP;
+        layout.showYear = width >= 185;
+        layout.showMeta = height >= 56;
+        layout.showAd = height >= 56;
+        layout.showAdYear = width >= 210;
 
-        layout.showAd = height >= 60;
-        layout.showAdYear = width >= 170;
-        layout.showAdWeekday = width >= 150;
-
-        float verticalDp = Math.max(4f, Math.min(14f, height * 0.07f));
         float density = context.getResources().getDisplayMetrics().density;
-        layout.horizontalPadding =
-            Math.round(18f * scale * density);
-        layout.verticalPadding = Math.round(verticalDp * density);
+        layout.horizontalPadding = Math.round(14f * scale * density);
+        layout.verticalPadding = Math.round(8f * density);
 
-        float day = 40f * scale;
-        if (height < 130f) {
-            day = Math.min(day, Math.max(18f, height * 0.32f));
-        }
+        float day = Math.max(18f, Math.min(24f, 23f * scale));
         layout.daySize = day;
         return layout;
     }
@@ -350,12 +336,12 @@ final class WidgetSupport {
         views.setTextViewTextSize(
             R.id.widget_brand,
             TypedValue.COMPLEX_UNIT_SP,
-            13f * layout.scale
+            10f * layout.scale
         );
         views.setTextViewTextSize(
             R.id.widget_bs_label,
             TypedValue.COMPLEX_UNIT_SP,
-            10f * layout.scale
+            9f * layout.scale
         );
         views.setTextViewTextSize(
             R.id.widget_day,
@@ -363,40 +349,27 @@ final class WidgetSupport {
             layout.daySize
         );
         views.setTextViewTextSize(
-            R.id.widget_weekday,
-            TypedValue.COMPLEX_UNIT_SP,
-            12f * layout.scale
-        );
-        views.setTextViewTextSize(
             R.id.widget_month,
             TypedValue.COMPLEX_UNIT_SP,
-            16f * layout.scale
+            15f * layout.scale
         );
         views.setTextViewTextSize(
-            R.id.widget_ad,
+            R.id.widget_meta,
             TypedValue.COMPLEX_UNIT_SP,
-            12f * layout.scale
+            10f * layout.scale
         );
 
         views.setViewVisibility(
             R.id.widget_header,
-            layout.showHeader ? View.VISIBLE : View.GONE
-        );
-        views.setViewVisibility(
-            R.id.widget_accent_line,
-            layout.showAccent ? View.VISIBLE : View.GONE
-        );
-        views.setViewVisibility(
-            R.id.widget_weekday,
-            layout.showWeekday ? View.VISIBLE : View.GONE
+            View.VISIBLE
         );
         views.setViewVisibility(
             R.id.widget_month,
             layout.showMonth ? View.VISIBLE : View.GONE
         );
         views.setViewVisibility(
-            R.id.widget_ad,
-            layout.showAd ? View.VISIBLE : View.GONE
+            R.id.widget_meta,
+            layout.showMeta ? View.VISIBLE : View.GONE
         );
 
         views.setViewPadding(
@@ -415,12 +388,9 @@ final class WidgetSupport {
         int verticalPadding;
         boolean showYear;
         boolean showMonth;
-        boolean showWeekday;
-        boolean showHeader;
-        boolean showAccent;
+        boolean showMeta;
         boolean showAd;
         boolean showAdYear;
-        boolean showAdWeekday;
     }
 
     static void updateMonth(
@@ -861,42 +831,31 @@ final class WidgetSupport {
 
     private static RemoteViews base(Context context, Theme theme, int layout) {
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
-        if (layout == R.layout.widget_npltz_month) {
-            views.setInt(
-                R.id.widget_background,
-                "setColorFilter",
-                theme.surfaceContainerLow
-            );
-        }
-        views.setInt(R.id.widget_accent_line, "setBackgroundColor", theme.primary);
+        views.setInt(
+            R.id.widget_background,
+            "setColorFilter",
+            theme.surfaceContainerLow
+        );
         views.setOnClickPendingIntent(R.id.widget_root, openIntent(context));
         return views;
     }
 
-    private static String adLine(
+    private static String adMeta(
         LocalDate date,
         boolean nepali,
-        boolean showYear,
-        boolean showWeekday
+        boolean showYear
     ) {
-        String month = nepali
-            ? CalendarLogic.adMonthName(date.getMonthValue(), true)
-            : date.format(DateTimeFormatter.ofPattern("MMMM", Locale.ENGLISH));
-        StringBuilder line = new StringBuilder();
-        if (showWeekday) {
-            line.append(
-                nepali
-                    ? CalendarLogic.dayName(CalendarLogic.weekday(date), true)
-                    : CalendarLogic.adDayName(date)
-            ).append(", ");
+        if (nepali) {
+            return CalendarLogic.adMonthName(date.getMonthValue(), true)
+                + " " + CalendarLogic.number(date.getDayOfMonth(), true)
+                + (showYear
+                    ? ", " + CalendarLogic.number(date.getYear(), true)
+                    : "");
         }
-        line.append(month).append(" ")
-            .append(CalendarLogic.number(date.getDayOfMonth(), nepali));
-        if (showYear) {
-            line.append(", ")
-                .append(CalendarLogic.number(date.getYear(), nepali));
-        }
-        return line.toString();
+        String pattern = showYear ? "MMM d, yyyy" : "MMM d";
+        return date.format(
+            DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH)
+        );
     }
 
     private static PendingIntent openIntent(Context context) {

@@ -100,10 +100,6 @@
         </provider>
 
         <receiver
-            android:name=".DailyReminderReceiver"
-            android:exported="false" />
-
-        <receiver
             android:name=".DailyBackupReceiver"
             android:exported="false" />
 

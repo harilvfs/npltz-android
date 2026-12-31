@@ -1,4 +1,4 @@
-// restores reminder alarms after boot or a time change.
+// restores notification alarms after boot or a time change.
 package com.harilvfs.npltz;
 
 import android.content.BroadcastReceiver;
@@ -23,13 +23,6 @@ public final class BootReceiver extends BroadcastReceiver {
         NotificationScheduler.scheduleSpecialDays(context);
         EventNotifier.ensureChannel(context);
         EventNotifier.rescheduleAll(context);
-        if (prefs.isNotifyEnabled()) {
-            NotificationScheduler.scheduleDaily(
-                context,
-                prefs.getNotifyHour(),
-                prefs.getNotifyMinute()
-            );
-        }
         if (prefs.isPersistentNotifyEnabled()) {
             NotificationScheduler.showPersistent(context);
             NotificationScheduler.schedulePersistentRefresh(context);

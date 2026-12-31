@@ -16,9 +16,6 @@ public final class Prefs {
     private static final float MIN_TEXT_SCALE = 0.85f;
     private static final float MAX_TEXT_SCALE = 1.25f;
     private static final String KEY_CLOCK_24H = "clock_24h";
-    private static final String KEY_NOTIFY_ENABLED = "notify_enabled";
-    private static final String KEY_NOTIFY_HOUR = "notify_hour";
-    private static final String KEY_NOTIFY_MINUTE = "notify_minute";
     private static final String KEY_PERSISTENT_NOTIFY = "persistent_notify";
     private static final String KEY_GREETING_NAME = "greeting_name";
     private static final String KEY_GREETING_ENABLED = "greeting_enabled";
@@ -79,28 +76,6 @@ public final class Prefs {
 
     public void setClock24Hour(boolean enabled) {
         apply(prefs.edit().putBoolean(KEY_CLOCK_24H, enabled));
-    }
-
-    public boolean isNotifyEnabled() {
-        return prefs.getBoolean(KEY_NOTIFY_ENABLED, false);
-    }
-
-    public void setNotifyEnabled(boolean enabled) {
-        apply(prefs.edit().putBoolean(KEY_NOTIFY_ENABLED, enabled));
-    }
-
-    public int getNotifyHour() {
-        return prefs.getInt(KEY_NOTIFY_HOUR, 7);
-    }
-
-    public int getNotifyMinute() {
-        return prefs.getInt(KEY_NOTIFY_MINUTE, 0);
-    }
-
-    public void setNotifyTime(int hour, int minute) {
-        apply(prefs.edit()
-            .putInt(KEY_NOTIFY_HOUR, Math.max(0, Math.min(23, hour)))
-            .putInt(KEY_NOTIFY_MINUTE, Math.max(0, Math.min(59, minute))));
     }
 
     public boolean isPersistentNotifyEnabled() {

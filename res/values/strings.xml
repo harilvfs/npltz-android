@@ -99,7 +99,11 @@
     <string name="greeting">Greeting</string>
     <string name="your_name">Your name</string>
     <string name="events_notes">Events &amp; notes</string>
-    <string name="daily_reminder">Daily reminder</string>
+    <string name="notification">Notification</string>
+    <string name="show_dates_in_notification">Show dates in notification</string>
+    <string name="show_dates_in_notification_subtitle">Today\'s BS and AD date stays in your notification shade.</string>
+    <string name="notification_on">On</string>
+    <string name="notification_off">Off</string>
     <string name="about_npltz">About Npltz</string>
     <string name="about">About</string>
     <string name="changelog">Changelog</string>
@@ -162,7 +166,7 @@
     <string name="about_x">X (Twitter)</string>
     <string name="about_bluesky">Bluesky</string>
     <string name="about_email">Email</string>
-    <string name="about_app_text">Npltz is a clean Nepali (Bikram Sambat) calendar for Android, built with Java and Material 3. It shows BS dates with an AD side view, a live greeting and Nepal time, home-screen widgets, daily reminders, a permanent date notification, and reminders for events and special days.\n\nNpltz started as a TUI app for desktop and Termux. This Android app is a native rebuild that shares the same calendar logic and design language, now built around Material 3 components and a Material You color system.\n\nEverything runs offline. The BS calendar data is compiled into the app, so there is no account, no ads, no analytics, and no tracking. The only network use is checking GitHub Releases for updates when you tap Check for updates. You open it, use it, and close it.\n\nBikram Sambat data is included up to 2100 BS. Years through 2090 use the same compiled table as the desktop app; 2091-2100 extend it from published Nepali calendar datasets and are provisional projections.</string>
+    <string name="about_app_text">Npltz is a clean Nepali (Bikram Sambat) calendar for Android, built with Java and Material 3. It shows BS dates with an AD side view, a live greeting and Nepal time, home-screen widgets, a permanent date notification, and reminders for events and special days.\n\nNpltz started as a TUI app for desktop and Termux. This Android app is a native rebuild that shares the same calendar logic and design language, now built around Material 3 components and a Material You color system.\n\nEverything runs offline. The BS calendar data is compiled into the app, so there is no account, no ads, no analytics, and no tracking. The only network use is checking GitHub Releases for updates when you tap Check for updates. You open it, use it, and close it.\n\nBikram Sambat data is included up to 2100 BS. Years through 2090 use the same compiled table as the desktop app; 2091-2100 extend it from published Nepali calendar datasets and are provisional projections.</string>
 
     <string name="replay_intro">Replay intro</string>
     <string name="replay_intro_subtitle">Show the welcome pages again</string>
@@ -200,7 +204,6 @@
     <string name="clear">Clear</string>
     <string name="choose_time">Choose time</string>
     <string name="change">Change</string>
-    <string name="send_test">Send test</string>
     <string name="go_to_today">Go to today</string>
     <string name="permanent_notification">Permanent notification</string>
     <string name="title_hint">Title</string>
@@ -212,18 +215,12 @@
     <string name="search_settings">Search settings</string>
     <string name="no_settings_found">No settings found</string>
     <string name="name_used_only">Used only for the greeting.</string>
-    <string name="reminder_time">REMINDER TIME</string>
     <string name="selected">Selected</string>
     <string name="greeting_on">Greeting on</string>
     <string name="greeting_off">Greeting off</string>
     <string name="name_updated">Name updated</string>
-    <string name="daily_reminder_on">Daily reminder on</string>
-    <string name="daily_reminder_off">Daily reminder off</string>
     <string name="permanent_notification_on">Permanent notification on</string>
     <string name="permanent_notification_off">Permanent notification off</string>
-    <string name="allow_notifications_first">Allow notifications first</string>
-    <string name="notification_sent">Notification sent</string>
-    <string name="notifications_disabled">Notifications are disabled</string>
     <string name="notifications_allowed">Notifications allowed</string>
     <string name="notifications_stay_off">Notifications stay off</string>
     <string name="settings_not_found">Settings not found</string>

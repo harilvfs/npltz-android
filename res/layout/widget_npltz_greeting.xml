@@ -4,16 +4,24 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <ImageView
+        android:id="@+id/widget_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_card_bg" />
+
     <LinearLayout
         android:id="@+id/widget_greeting_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingTop="4dp"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
         android:paddingEnd="12dp"
-        android:paddingBottom="4dp">
+        android:paddingBottom="8dp">
 
         <LinearLayout
             android:id="@+id/widget_greeting_text"
@@ -48,14 +56,28 @@
                 android:textSize="10sp" />
         </LinearLayout>
 
-        <ImageView
-            android:id="@+id/widget_greeting_icon"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginStart="6dp"
-            android:alpha="0.92"
-            android:contentDescription="@null"
-            android:scaleType="fitCenter"
-            android:src="@drawable/widget_greeting_moon" />
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp">
+
+            <ImageView
+                android:id="@+id/widget_greeting_icon_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/widget_icon_tile_bg" />
+
+            <ImageView
+                android:id="@+id/widget_greeting_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:alpha="0.92"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_greeting_moon" />
+        </FrameLayout>
     </LinearLayout>
 </FrameLayout>

@@ -1,4 +1,4 @@
-// schedules daily, permanent and special day notifications.
+// schedules permanent and special day notifications.
 package com.harilvfs.npltz;
 
 import android.Manifest;
@@ -17,7 +17,6 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.Build;
-import android.service.notification.StatusBarNotification;
 import android.view.View;
 import android.widget.RemoteViews;
 import androidx.core.app.NotificationCompat;
@@ -32,17 +31,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public final class NotificationScheduler {
-    public static final String CHANNEL_ID = "daily_patro_v2";
     public static final String CHANNEL_ID_PERSISTENT = "persistent_date";
     public static final String CHANNEL_ID_SPECIAL = "special_days";
-    public static final String ACTION_DAILY = "com.harilvfs.npltz.DAILY_REMINDER";
     public static final String ACTION_REFRESH = "com.harilvfs.npltz.REFRESH_DATE";
     public static final String ACTION_NEW_YEAR = "com.harilvfs.npltz.NEW_YEAR";
     public static final String ACTION_AD_NEW_YEAR = "com.harilvfs.npltz.AD_NEW_YEAR";
     public static final String ACTION_BIRTHDAY = "com.harilvfs.npltz.BIRTHDAY";
 
-    private static final int ALARM_REQUEST = 7421;
-    private static final int NOTIFY_ID = 20810;
+    private static final int LEGACY_DAILY_NOTIFY_ID = 20810;
     private static final int OPEN_REQUEST = 7422;
     private static final int PERSISTENT_ALARM_REQUEST = 7423;
     private static final int NEW_YEAR_REQUEST = 7431;
@@ -72,21 +68,10 @@ public final class NotificationScheduler {
             return;
         }
 
-        // remove the old channel so its sound cannot overlap receiver playback.
+        // drop channels from the old daily reminder.
         manager.deleteNotificationChannel("daily_patro");
-
-        NotificationChannel daily = new NotificationChannel(
-            CHANNEL_ID,
-            "Npltz daily date",
-            NotificationManager.IMPORTANCE_DEFAULT
-        );
-        daily.setDescription("Today's Bikram Sambat and AD date, once a day.");
-
-        // the receiver plays sound itself; keep the channel quiet.
-        daily.setSound(null, null);
-        daily.enableVibration(false);
-        daily.setShowBadge(true);
-        manager.createNotificationChannel(daily);
+        manager.deleteNotificationChannel("daily_patro_v2");
+        manager.cancel(LEGACY_DAILY_NOTIFY_ID);
 
         NotificationChannel persistent = new NotificationChannel(
             CHANNEL_ID_PERSISTENT,
@@ -113,12 +98,6 @@ public final class NotificationScheduler {
         manager.createNotificationChannel(special);
     }
 
-    private static PendingIntent alarmIntent(Context context) {
-        Intent intent = new Intent(context, DailyReminderReceiver.class).setAction(ACTION_DAILY);
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
-        return PendingIntent.getBroadcast(context, ALARM_REQUEST, intent, flags);
-    }
-
     private static PendingIntent refreshIntent(Context context) {
         Intent intent = new Intent(context, PersistentDateReceiver.class)
             .setAction(ACTION_REFRESH);
@@ -131,18 +110,6 @@ public final class NotificationScheduler {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         return PendingIntent.getActivity(context, OPEN_REQUEST, open, flags);
-    }
-
-    public static void scheduleDaily(Context context, int hour, int minute) {
-        createChannel(context);
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (alarmManager == null) {
-            return;
-        }
-        PendingIntent pending = alarmIntent(context);
-        alarmManager.cancel(pending);
-        setAllowWhileIdle(alarmManager, AlarmManager.RTC_WAKEUP,
-            nextTriggerMillis(hour, minute), pending);
     }
 
     public static void schedulePersistentRefresh(Context context) {
@@ -258,13 +225,6 @@ public final class NotificationScheduler {
         return PendingIntent.getBroadcast(context, requestCode, intent, flags);
     }
 
-    public static void cancel(Context context) {
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (alarmManager != null) {
-            alarmManager.cancel(alarmIntent(context));
-        }
-    }
-
     public static void cancelPersistent(Context context) {
         DateNotificationService.stop(context);
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -276,19 +236,6 @@ public final class NotificationScheduler {
         if (manager != null) {
             manager.cancel(PERSISTENT_NOTIFY_ID);
         }
-    }
-
-    public static long nextTriggerMillis(int hour, int minute) {
-        ZonedDateTime now = ZonedDateTime.now();
-        ZonedDateTime next = now
-            .withHour(Math.max(0, Math.min(23, hour)))
-            .withMinute(Math.max(0, Math.min(59, minute)))
-            .withSecond(0)
-            .withNano(0);
-        if (!next.isAfter(now)) {
-            next = next.plusDays(1);
-        }
-        return next.toInstant().toEpochMilli();
     }
 
     private static long nextMidnightMillis() {
@@ -330,7 +277,7 @@ public final class NotificationScheduler {
     }
 
     public static boolean canNotify(Context context) {
-        return canNotify(context, CHANNEL_ID);
+        return canNotify(context, CHANNEL_ID_PERSISTENT);
     }
 
     private static boolean canNotify(Context context, String channelId) {
@@ -372,6 +319,7 @@ public final class NotificationScheduler {
         DateText text = new DateText();
         text.showAd = !prefs.hideAdEverywhere();
         text.bsTitle = CalendarLogic.monthName(bs.month, nepali) + " "
+            + CalendarLogic.number(bs.day, nepali) + ", "
             + CalendarLogic.number(bs.year, nepali);
         text.weekday = CalendarLogic.dayName(bs.weekday, nepali);
         String adMonth = nepali
@@ -384,19 +332,14 @@ public final class NotificationScheduler {
         return text;
     }
 
-    private static void applyTextColors(Context context, RemoteViews views, boolean small) {
+    private static void applyTextColors(Context context, RemoteViews views) {
         int mode = context.getResources().getConfiguration().uiMode
             & Configuration.UI_MODE_NIGHT_MASK;
         boolean dark = mode == Configuration.UI_MODE_NIGHT_YES;
         int title = dark ? 0xFFF4F4F4 : 0xFF1B1B1F;
         int secondary = dark ? 0xFFB9B9BE : 0xFF5A5A60;
         views.setTextColor(R.id.notif_title, title);
-        if (small) {
-            views.setTextColor(R.id.notif_subtitle, secondary);
-        } else {
-            views.setTextColor(R.id.notif_weekday, secondary);
-            views.setTextColor(R.id.notif_ad, secondary);
-        }
+        views.setTextColor(R.id.notif_subtitle, secondary);
     }
 
     private static Bitmap notificationTile(Context context) {
@@ -414,11 +357,11 @@ public final class NotificationScheduler {
         Canvas canvas = new Canvas(bitmap);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-        paint.setColor(theme.primary);
+        paint.setColor(theme.primaryContainer);
         canvas.drawRoundRect(new RectF(0, 0, size, size), 48, 48, paint);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(2f);
-        paint.setColor(Theme.soft(theme.onPrimary, 0x28));
+        paint.setColor(Theme.soft(theme.onPrimaryContainer, 0x28));
         canvas.drawRoundRect(new RectF(1, 1, size - 1, size - 1), 47, 47, paint);
 
         paint.setStyle(Paint.Style.FILL);
@@ -428,11 +371,11 @@ public final class NotificationScheduler {
             : Typeface.create("sans-serif-medium", Typeface.NORMAL));
         paint.setTextAlign(Paint.Align.CENTER);
 
-        paint.setColor(Theme.soft(theme.onPrimary, 0xC2));
-        paint.setTextSize(24f);
-        canvas.drawText(nepali ? "\u0935\u093f.\u0938\u0902." : "BS", size / 2f, 38f, paint);
+        paint.setColor(Theme.soft(theme.onPrimaryContainer, 0xC2));
+        paint.setTextSize(26f);
+        canvas.drawText(nepali ? "\u0935\u093f.\u0938\u0902." : "BS", size / 2f, 40f, paint);
 
-        paint.setColor(theme.onPrimary);
+        paint.setColor(theme.onPrimaryContainer);
         paint.setTextSize(104f);
         String day = CalendarLogic.number(bs.day, nepali);
         float width = paint.measureText(day);
@@ -443,7 +386,7 @@ public final class NotificationScheduler {
         return bitmap;
     }
 
-    private static Notification build(Context context, boolean ongoing) {
+    private static Notification buildPersistent(Context context) {
         createChannel(context);
         DateText text = dateText(context);
         if (text == null) {
@@ -460,16 +403,17 @@ public final class NotificationScheduler {
                 ? text.weekday + " \u00b7 " + text.adShort
                 : text.weekday
         );
-        applyTextColors(context, small, true);
+        applyTextColors(context, small);
 
         RemoteViews big = new RemoteViews(pkg, R.layout.notification_date_big);
         big.setTextViewText(R.id.notif_title, text.bsTitle);
-        big.setTextViewText(R.id.notif_weekday, text.weekday);
-        big.setViewVisibility(R.id.notif_ad, text.showAd ? View.VISIBLE : View.GONE);
-        if (text.showAd) {
-            big.setTextViewText(R.id.notif_ad, text.adLong);
-        }
-        applyTextColors(context, big, false);
+        big.setTextViewText(
+            R.id.notif_subtitle,
+            text.showAd
+                ? text.weekday + " \u00b7 " + text.adLong
+                : text.weekday
+        );
+        applyTextColors(context, big);
 
         Bitmap tile = notificationTile(context);
         if (tile != null) {
@@ -477,47 +421,23 @@ public final class NotificationScheduler {
             big.setImageViewBitmap(R.id.notif_tile, tile);
         }
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(
-            context,
-            ongoing ? CHANNEL_ID_PERSISTENT : CHANNEL_ID
-        )
+        return new NotificationCompat.Builder(context, CHANNEL_ID_PERSISTENT)
             .setSmallIcon(R.drawable.ic_stat_calendar)
             .setContentTitle("Npltz")
-            .setContentText(text.bsTitle + " \u00b7 " + text.weekday)
+            .setContentText(
+                text.bsTitle + " \u00b7 " + text.weekday
+                    + (text.showAd ? " \u00b7 " + text.adShort : "")
+            )
             .setContentIntent(openIntent(context))
             .setOnlyAlertOnce(true)
             .setColor(theme.primary)
             .setCustomContentView(small)
-            .setCustomBigContentView(big);
-
-        if (ongoing) {
-            builder.setOngoing(true)
-                .setAutoCancel(false)
-                .setShowWhen(false)
-                .setCategory(NotificationCompat.CATEGORY_STATUS);
-        } else {
-            builder.setAutoCancel(true)
-                .setCategory(NotificationCompat.CATEGORY_REMINDER);
-        }
-
-        return builder.build();
-    }
-
-    public static boolean showToday(Context context) {
-        if (!canNotify(context)) {
-            return false;
-        }
-        Notification notification = build(context, false);
-        if (notification == null) {
-            return false;
-        }
-        NotificationManager manager =
-            (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (manager == null) {
-            return false;
-        }
-        manager.notify(NOTIFY_ID, notification);
-        return true;
+            .setCustomBigContentView(big)
+            .setOngoing(true)
+            .setAutoCancel(false)
+            .setShowWhen(false)
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .build();
     }
 
     public static boolean showSpecialDay(Context context, String action) {
@@ -614,28 +534,10 @@ public final class NotificationScheduler {
 
     public static void refresh(Context context) {
         Prefs prefs = new Prefs(context);
-
         if (prefs.isPersistentNotifyEnabled()) {
             // force a rebuild so theme and language changes repaint the
             // notification even though the date has not changed.
             showPersistent(context, true);
-        }
-        NotificationManager manager =
-            (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (manager == null || !prefs.isNotifyEnabled() || !canNotify(context, CHANNEL_ID)) {
-            return;
-        }
-        boolean dailyVisible = Build.VERSION.SDK_INT < Build.VERSION_CODES.M;
-        if (!dailyVisible) {
-            for (StatusBarNotification notification : manager.getActiveNotifications()) {
-                if (notification.getId() == NOTIFY_ID) {
-                    dailyVisible = true;
-                    break;
-                }
-            }
-        }
-        if (dailyVisible) {
-            showToday(context);
         }
     }
 
@@ -655,11 +557,10 @@ public final class NotificationScheduler {
     }
 
     static Notification buildPersistentNotification(Context context) {
-        createChannel(context);
         if (!canNotify(context, CHANNEL_ID_PERSISTENT)) {
             return null;
         }
-        return build(context, true);
+        return buildPersistent(context);
     }
 
     static boolean postPersistentNotification(Context context) {
