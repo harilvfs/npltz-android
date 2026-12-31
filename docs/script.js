@@ -159,6 +159,8 @@
     build_apk_t: "APK बिल्ड गर्न",
     build_after:
       "पहिलो बिल्डले Gradle 8.13 र Material निर्भरता डाउनलोड गर्छ, पात्रो तालिका बनाउँछ, JVM परीक्षण चलाउँछ र debug APK बनाउँछ। APK debug-sign गरिएको र सिधै इन्स्टल गर्न तयार हुन्छ।",
+    build_fast:
+      "छिटो debug बिल्डका लागि --fast प्रयोग गर्नुहोस्, यसले सिधै ./gradlew assembleDebug चलाउँछ र परीक्षण छोड्छ। यो --install सँग पनि चल्छ, जस्तै python3 build.py --fast --install।",
     build_gradle: "Gradle सिधै पनि चलाउन सक्नुहुन्छ:",
     build_expected: "अपेक्षित परीक्षण नतिजा:",
     data_t: "डाटा र तर्क",

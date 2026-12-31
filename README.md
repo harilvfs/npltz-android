@@ -63,6 +63,7 @@ Requires JDK 17+, an Android SDK with platform 35 and build-tools 36.0.0, and
 ```sh
 python3 build.py              # build the debug APK to dist/npltz-android.apk
 python3 build.py --install    # build and install on a connected phone via adb
+python3 build.py --fast       # quick debug build with assembleDebug, no tests
 python3 build.py --test       # run the calendar checks only
 ```
 

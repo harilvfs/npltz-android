@@ -500,12 +500,14 @@
       <div class="code-block">
         <pre><code><span class="cmd-line">python3 build.py              # build the apk to dist/npltz-android.apk</span>
 <span class="cmd-line">python3 build.py --install    # build and install on the connected phone via adb</span>
+<span class="cmd-line">python3 build.py --fast       # build the debug apk directly with assembleDebug, no tests</span>
 <span class="cmd-line">python3 build.py --test       # run the calendar checks only</span></code></pre>
         <button class="copy-btn" type="button" aria-label="Copy build commands" title="Copy">
           <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
         </button>
       </div>
       <p data-i18n="build_after">The first build downloads Gradle 8.13 and the Material dependency, generates the calendar table, runs the JVM tests, and builds the debug APK. The APK is debug-signed and ready for sideloading.</p>
+      <p data-i18n="build_fast">Use --fast for a quick debug build that calls ./gradlew assembleDebug directly and skips the tests. It works with --install too, like python3 build.py --fast --install.</p>
       <p data-i18n="build_gradle">You can also call Gradle directly:</p>
       <div class="code-block">
         <pre><code><span class="cmd-line">./gradlew coreTest apk</span></code></pre>
@@ -690,6 +692,6 @@
   <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
 </button>
 
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>
