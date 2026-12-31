@@ -20,6 +20,7 @@ public final class Ui {
     private static Typeface interNormal;
     private static Typeface interMedium;
     private static Typeface interBold;
+    private static Typeface brand;
 
     private Ui() {
     }
@@ -44,11 +45,20 @@ public final class Ui {
             interNormal = ResourcesCompat.getFont(context, R.font.inter_regular);
             interMedium = ResourcesCompat.getFont(context, R.font.inter_medium);
             interBold = ResourcesCompat.getFont(context, R.font.inter_bold);
+            brand = ResourcesCompat.getFont(
+                context,
+                R.font.dancing_script_bold
+            );
         } catch (RuntimeException ignored) {
             interNormal = systemTypeface(NORMAL);
             interMedium = systemTypeface(MEDIUM);
             interBold = systemTypeface(BOLD);
+            brand = Typeface.create("cursive", Typeface.BOLD);
         }
+    }
+
+    public static Typeface brandTypeface() {
+        return brand != null ? brand : Typeface.create("cursive", Typeface.BOLD);
     }
 
     public static Typeface typeface(int weight) {
@@ -83,6 +93,10 @@ public final class Ui {
         }
         if (view instanceof TextView) {
             TextView text = (TextView) view;
+            if ("brand".equals(text.getTag())) {
+                text.setTypeface(brandTypeface());
+                return;
+            }
             text.setTypeface(typeface(weightOf(text.getTypeface())));
             return;
         }

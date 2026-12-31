@@ -176,6 +176,24 @@
         <item name="android:textSize">19sp</item>
     </style>
 
+    <style name="TextAppearance.Npltz.Brand" parent="TextAppearance.Npltz.TitleLarge">
+        <item name="fontFamily">@font/dancing_script_bold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.Npltz.BrandLarge" parent="TextAppearance.Npltz.Brand">
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="TextAppearance.Npltz.BrandToolbar" parent="TextAppearance.Npltz.Brand">
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="TextAppearance.Npltz.BrandGreeting" parent="TextAppearance.Npltz.Brand">
+        <item name="android:textSize">20sp</item>
+    </style>
+
     <style name="ThemeOverlay.Npltz.Typography" parent="">
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Npltz.DisplayLarge</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.Npltz.DisplayMedium</item>

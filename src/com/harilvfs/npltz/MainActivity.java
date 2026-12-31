@@ -1382,7 +1382,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         if (!prefs.isGreetingEnabled()) {
             toolbar.setTitleTextAppearance(
                 this,
-                R.style.TextAppearance_Npltz_TitleLarge
+                R.style.TextAppearance_Npltz_BrandToolbar
             );
             toolbar.setTitle(R.string.app_name);
             toolbar.setTitleTextColor(titleColor);
@@ -1393,6 +1393,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
                 titleView.setHighlightColor(Color.TRANSPARENT);
             }
             Ui.applyTypography(toolbar);
+            if (titleView != null) {
+                titleView.setTypeface(Ui.brandTypeface());
+            }
             return;
         }
 
@@ -1419,7 +1422,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         );
         toolbar.setTitleTextAppearance(
             this,
-            R.style.TextAppearance_Npltz_TitleMedium
+            R.style.TextAppearance_Npltz_BrandGreeting
         );
         toolbar.setTitle(title);
         toolbar.setTitleTextColor(titleColor);
@@ -1429,6 +1432,9 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             titleView.setHighlightColor(Color.TRANSPARENT);
         }
         Ui.applyTypography(toolbar);
+        if (titleView != null) {
+            titleView.setTypeface(Ui.brandTypeface());
+        }
     }
 
     private TextView toolbarTitleView() {

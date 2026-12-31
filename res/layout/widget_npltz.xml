@@ -64,10 +64,9 @@
                     android:id="@+id/widget_brand"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_medium"
-                    android:letterSpacing="0.08"
+                    android:fontFamily="@font/dancing_script_bold"
                     android:text="Npltz"
-                    android:textSize="10sp" />
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/widget_bs_label"

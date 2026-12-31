@@ -75,8 +75,8 @@ final class GreetingWidgetSupport {
         boolean showWish = height >= 56;
 
         float baseTitle = compact
-            ? (narrow ? 13f : 14f)
-            : (narrow ? 16f : 18f);
+            ? (narrow ? 14f : 15f)
+            : (narrow ? 18f : 20f);
         if (height >= 145 && !narrow) {
             baseTitle += 1f;
         }
@@ -203,10 +203,13 @@ final class GreetingWidgetSupport {
             return preferredSp;
         }
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        Typeface typeface = ResourcesCompat.getFont(context, R.font.inter_medium);
+        Typeface typeface = ResourcesCompat.getFont(
+            context,
+            R.font.dancing_script_bold
+        );
         paint.setTypeface(typeface != null
             ? typeface
-            : Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            : Typeface.create("cursive", Typeface.BOLD));
         paint.setTextSize(preferredSp * context.getResources()
             .getDisplayMetrics().scaledDensity);
         float measured = paint.measureText(text);

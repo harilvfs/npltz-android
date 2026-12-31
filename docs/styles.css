@@ -19,6 +19,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Dancing Script";
+  src: url("assets/fonts/dancing-script-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root,
 [data-theme="catppuccin-mocha"] {
@@ -39,6 +46,7 @@
   --surface-high: #2E2F40;
   --surface-highest: #353648;
   --error: #F38BA8;
+  --display: "Dancing Script", "Segoe Script", "Bradley Hand", cursive;
 }
 
 [data-theme="dracula"] {
@@ -258,6 +266,21 @@ h1 {
   margin: 0 0 22px;
 }
 
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+html[lang="ne"] .hero h1 {
+  font-family: "Noto Sans Devanagari", system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.18;
+}
+
 h2 {
   font-size: clamp(1.85rem, 3.2vw, 2.45rem);
   margin: 0 0 14px;
@@ -473,9 +496,10 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  font-family: var(--display);
   font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  letter-spacing: 0.01em;
   text-decoration: none;
   color: var(--on-surface);
 }
@@ -1270,8 +1294,9 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 20px;
+  font-family: var(--display);
   font-weight: 700;
+  font-size: 26px;
   letter-spacing: 0.01em;
 }
 
