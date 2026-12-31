@@ -9,6 +9,7 @@
 #   python3 build.py --release    build the signed release apk and run the tests
 #   python3 build.py --test       run the calendar tests only
 #   python3 build.py --install    build, then install on a connected phone via adb
+#   python3 build.py --fast       build the debug apk directly with assembleDebug, no tests
 
 import os
 import platform
@@ -134,6 +135,7 @@ def main():
     install_phone = "--install" in sys.argv
     test_only = "--test" in sys.argv
     release = "--release" in sys.argv
+    fast = "--fast" in sys.argv
 
     sdk = find_sdk()
     if not sdk and not test_only:
@@ -164,6 +166,8 @@ def main():
         tasks = ["coreTest"]
     elif release:
         tasks = ["coreTest", "assembleRelease"]
+    elif fast:
+        tasks = ["assembleDebug"]
     else:
         tasks = ["coreTest", "apk"]
 
@@ -174,6 +178,16 @@ def main():
 
     if release:
         stage_release()
+    elif fast:
+        source = os.path.join(
+            ROOT,
+            "build",
+            "outputs",
+            "apk",
+            "debug",
+            "npltz-android-debug.apk",
+        )
+        shutil.copyfile(source, os.path.join(ROOT, APK))
 
     size = os.path.getsize(os.path.join(ROOT, APK))
     print()
