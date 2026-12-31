@@ -208,7 +208,7 @@
                                     android:layout_width="16dp"
                                     android:layout_height="16dp"
                                     android:contentDescription="@null"
-                                    android:src="@drawable/ic_check_circle"
+                                    android:src="@drawable/ic_wifi_off"
                                     app:tint="?attr/colorPrimary" />
 
                                 <com.google.android.material.textview.MaterialTextView
