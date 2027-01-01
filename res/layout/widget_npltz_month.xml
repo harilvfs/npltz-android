@@ -45,7 +45,7 @@
                 android:letterSpacing="0.12"
                 android:text="BS"
                 android:textColor="#FF8A90A9"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
         </LinearLayout>
 
         <TextView
@@ -87,7 +87,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/widget_month_wd_1"
@@ -97,7 +97,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/widget_month_wd_2"
@@ -107,7 +107,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/widget_month_wd_3"
@@ -117,7 +117,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/widget_month_wd_4"
@@ -127,7 +127,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/widget_month_wd_5"
@@ -137,7 +137,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/widget_month_wd_6"
@@ -147,7 +147,7 @@
                 android:fontFamily="@font/inter_medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:textSize="9sp" />
+                android:textSize="10sp" />
         </LinearLayout>
 
         <FrameLayout
@@ -198,7 +198,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -208,7 +208,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -240,7 +240,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -250,7 +250,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -282,7 +282,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -292,7 +292,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -324,7 +324,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -334,7 +334,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -366,7 +366,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -376,7 +376,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -408,7 +408,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -418,7 +418,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -450,7 +450,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -460,7 +460,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -500,7 +500,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -510,7 +510,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -542,7 +542,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -552,7 +552,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -584,7 +584,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -594,7 +594,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -626,7 +626,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -636,7 +636,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -668,7 +668,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -678,7 +678,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -710,7 +710,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -720,7 +720,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -752,7 +752,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -762,7 +762,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -802,7 +802,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -812,7 +812,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -844,7 +844,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -854,7 +854,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -886,7 +886,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -896,7 +896,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -928,7 +928,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -938,7 +938,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -970,7 +970,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -980,7 +980,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1012,7 +1012,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1022,7 +1022,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1054,7 +1054,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1064,7 +1064,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -1104,7 +1104,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1114,7 +1114,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1146,7 +1146,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1156,7 +1156,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1188,7 +1188,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1198,7 +1198,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1230,7 +1230,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1240,7 +1240,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1272,7 +1272,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1282,7 +1282,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1314,7 +1314,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1324,7 +1324,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1356,7 +1356,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1366,7 +1366,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -1406,7 +1406,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1416,7 +1416,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1448,7 +1448,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1458,7 +1458,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1490,7 +1490,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1500,7 +1500,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1532,7 +1532,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1542,7 +1542,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1574,7 +1574,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1584,7 +1584,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1616,7 +1616,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1626,7 +1626,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1658,7 +1658,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1668,7 +1668,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -1709,7 +1709,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1719,7 +1719,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1751,7 +1751,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1761,7 +1761,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1793,7 +1793,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1803,7 +1803,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1835,7 +1835,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1845,7 +1845,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1877,7 +1877,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1887,7 +1887,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1919,7 +1919,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1929,7 +1929,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -1961,7 +1961,7 @@
                             android:fontFamily="@font/inter_medium"
                             android:gravity="center"
                             android:includeFontPadding="false"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </FrameLayout>
 
                     <TextView
@@ -1971,7 +1971,7 @@
                         android:fontFamily="@font/inter_regular"
                         android:gravity="center"
                         android:includeFontPadding="false"
-                        android:textSize="8sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
             </LinearLayout>
