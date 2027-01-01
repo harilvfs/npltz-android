@@ -3,16 +3,16 @@
 </p>
 
 <p align="center">
+  <img src="docs/assets/npltz-wordmark-white.png#gh-dark-mode-only" alt="Npltz" width="150">
+  <img src="docs/assets/npltz-wordmark-plain-dark.png#gh-light-mode-only" alt="Npltz" width="150">
+</p>
+
+<p align="center">
   <a href="https://github.com/harilvfs/npltz-android"><img src="https://img.shields.io/badge/Built%20with-Java%20%2B%20Material%203-CBA6F7?style=flat&labelColor=1E1E2E&logo=android&logoColor=CDD6F4" alt="Built with Java and Material 3"></a>
   <a href="https://github.com/harilvfs/npltz-android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/harilvfs/npltz-android/ci.yml?branch=main&style=flat&label=CI&color=A6E3A1&labelColor=1E1E2E&logo=githubactions&logoColor=CDD6F4" alt="CI status"></a>
   <a href="https://github.com/harilvfs/npltz-android/blob/main/LICENSE"><img src="https://img.shields.io/github/license/harilvfs/npltz-android?style=flat&color=F9E2AF&labelColor=1E1E2E&logo=gnu&logoColor=CDD6F4" alt="GPL-3.0 license"></a>
   <a href="https://github.com/harilvfs/npltz-android/releases/latest"><img src="https://img.shields.io/github/v/release/harilvfs/npltz-android?style=flat&label=latest%20release&color=F38BA8&labelColor=1E1E2E&logo=github&logoColor=CDD6F4" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Android-5.0%2B-A6E3A1?style=flat&labelColor=1E1E2E&logo=android&logoColor=CDD6F4" alt="Supports Android 5.0+">
-</p>
-
-<p align="center">
-  <img src="docs/assets/npltz-wordmark-white.png#gh-dark-mode-only" alt="Npltz" width="180">
-  <img src="docs/assets/npltz-wordmark-plain-dark.png#gh-light-mode-only" alt="Npltz" width="180">
 </p>
 
 A clean, native Android calendar for Nepali dates (Bikram Sambat), driven by
