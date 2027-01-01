@@ -10,7 +10,10 @@
   <img src="https://img.shields.io/badge/Android-5.0%2B-A6E3A1?style=flat&labelColor=1E1E2E&logo=android&logoColor=CDD6F4" alt="Supports Android 5.0+">
 </p>
 
-<h1 align="center">npltz for Android</h1>
+<p align="center">
+  <img src="docs/assets/npltz-wordmark-white.png#gh-dark-mode-only" alt="Npltz" width="260">
+  <img src="docs/assets/npltz-wordmark-light.png#gh-light-mode-only" alt="Npltz" width="260">
+</p>
 
 A clean, native Android calendar for Nepali dates (Bikram Sambat), driven by
 the same calendar data as [npltz](https://github.com/harilvfs/npltz), the
