@@ -1,0 +1,36 @@
+name: Zapstore Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.11'
+          cache: false
+
+      - name: Install Zapstore publisher
+        run: go install github.com/zapstore/zsp/v2/cmd/zsp@v2.2.0
+
+      - name: Publish to Zapstore
+        env:
+          SIGN_WITH: ${{ secrets.ZAPSTORE_SIGN_WITH }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$SIGN_WITH" ]; then
+            echo "::error::Set the ZAPSTORE_SIGN_WITH repository secret to enable Zapstore publishing."
+            exit 1
+          fi
+          "$HOME/go/bin/zsp" publish --no-color
