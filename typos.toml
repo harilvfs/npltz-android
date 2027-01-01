@@ -2,7 +2,7 @@
 
 [files]
 # base64 certificate data in tls compat triggers false positives.
-extend-exclude = ["src/com/harilvfs/npltz/TlsCompat.java"]
+extend-exclude = ["src/com/harilvfs/npltz/TlsCompat.java", "CHANGELOG.md"]
 
 [default.extend-words]
 pn = "pn"
