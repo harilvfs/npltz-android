@@ -3356,9 +3356,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             } else {
                 subtitle.setVisibility(View.GONE);
             }
-            row.findViewById(R.id.option_check).setVisibility(
-                active ? View.VISIBLE : View.GONE
-            );
+            setOptionSelected(row, active);
 
             row.setOnClickListener(view -> {
                 sheet.dialog.dismiss();
@@ -3390,9 +3388,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             preview.setImageResource(option.previewRes);
             ((TextView) row.findViewById(R.id.option_name)).setText(option.nameRes);
             ((TextView) row.findViewById(R.id.option_subtitle)).setText(option.subtitleRes);
-            row.findViewById(R.id.option_check).setVisibility(
-                option.key.equals(current.key) ? View.VISIBLE : View.GONE
-            );
+            setOptionSelected(row, option.key.equals(current.key));
             row.setOnClickListener(view -> {
                 sheet.dialog.dismiss();
                 applyIcon(option);
@@ -3633,12 +3629,33 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
             subtitleView.setVisibility(View.VISIBLE);
             subtitleView.setText(subtitle);
         }
-        row.findViewById(R.id.option_check).setVisibility(
-            active ? View.VISIBLE : View.GONE
-        );
+        setOptionSelected(row, active);
         row.setOnClickListener(view -> pick.run());
         list.addView(row);
         Ui.applyTypography(row);
+    }
+
+    private void setOptionSelected(View row, boolean selected) {
+        MaterialCardView card = (MaterialCardView) row;
+        card.setCardBackgroundColor(
+            selected ? theme.secondaryContainer : theme.surfaceContainerHigh
+        );
+        card.setStrokeColor(ColorStateList.valueOf(
+            selected ? theme.primary : theme.outlineVariant
+        ));
+        card.setStrokeWidth(selected ? dp(1) : 0);
+
+        ImageView check = row.findViewById(R.id.option_check);
+        check.setVisibility(selected ? View.VISIBLE : View.GONE);
+        if (selected) {
+            GradientDrawable background = new GradientDrawable();
+            background.setShape(GradientDrawable.OVAL);
+            background.setColor(theme.primary);
+            check.setBackground(background);
+            check.setImageTintList(ColorStateList.valueOf(theme.onPrimary));
+        } else {
+            check.setBackground(null);
+        }
     }
 
     private String textScaleLabel(float scale) {
