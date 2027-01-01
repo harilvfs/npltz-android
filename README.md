@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png?v=2" alt="Npltz for Android app icon" width="120">
+  <img src="docs/icon-foreground.png?v=1" alt="Npltz app icon on a transparent background" width="120">
 </p>
 
 <p align="center">
