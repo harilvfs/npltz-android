@@ -2,6 +2,23 @@
 
 A clean native Nepali calendar for Android.
 
+## [6.1.0](https://github.com/harilvfs/npltz-android/compare/v6.0.0...v6.1.0) - 2027-01-01
+
+
+### 🐛 Bug Fixes
+
+
+- [53e703a](https://github.com/harilvfs/npltz-android/commit/53e703a43e31871f71d61335e5fc91663d20aaa5)  *(update)* Support Android 5 package installer by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [09851fd](https://github.com/harilvfs/npltz-android/commit/09851fdedd124bbfc7d5365e8c43137f16d3e675)  *(fdroid)* Bump metadata to 6.0.0 by @actions-user
+
+
+
 ## [6.0.0](https://github.com/harilvfs/npltz-android/compare/v5.0.0...v6.0.0) - 2027-01-01
 
 

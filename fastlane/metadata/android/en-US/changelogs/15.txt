@@ -1,0 +1,2 @@
+Support Android 5 package installer
+Bump metadata to 6.0.0
