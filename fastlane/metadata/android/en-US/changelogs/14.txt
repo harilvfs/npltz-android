@@ -1,0 +1,9 @@
+Use required go version for zapstore
+Render bundled cursive font as bitmap
+Improve calendar year layout
+Highlight selected options
+Use transparent app icon in readme
+Align readme icon and wordmark
+Place wordmark before readme icon
+Bump metadata to 5.0.0
+Exclude changelog from typos

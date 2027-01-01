@@ -2,6 +2,42 @@
 
 A clean native Nepali calendar for Android.
 
+## [6.0.0](https://github.com/harilvfs/npltz-android/compare/v5.0.0...v6.0.0) - 2027-01-01
+
+
+### 🐛 Bug Fixes
+
+
+- [a508c71](https://github.com/harilvfs/npltz-android/commit/a508c71c9b719eb34c21a3b418a13a91a140b545)  *(ci)* Use required go version for zapstore by @harilvfs
+
+- [58a833f](https://github.com/harilvfs/npltz-android/commit/58a833fb1d091c62dde3bfa0e357fc2c484fd1c3)  *(widgets)* Render bundled cursive font as bitmap by @harilvfs
+
+- [2c3c038](https://github.com/harilvfs/npltz-android/commit/2c3c03817632b429c12a4b3374c180db7d1aa53c)  *(tablet)* Improve calendar year layout by @harilvfs
+
+- [532213c](https://github.com/harilvfs/npltz-android/commit/532213cf2e6a92b9ccf548281e1281fd2608496c)  *(settings)* Highlight selected options by @harilvfs
+
+
+
+### 📚 Documentation
+
+
+- [85e53f1](https://github.com/harilvfs/npltz-android/commit/85e53f1e066d929673ad590c6ff4842aefa3bb35) Use transparent app icon in readme by @harilvfs
+
+- [5d2bb33](https://github.com/harilvfs/npltz-android/commit/5d2bb33d6849b1e169265012ab8e808d15732874) Align readme icon and wordmark by @harilvfs
+
+- [03f225b](https://github.com/harilvfs/npltz-android/commit/03f225b0efb1edaeade5d2a43ddc4f9efe487484) Place wordmark before readme icon by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [41f71e6](https://github.com/harilvfs/npltz-android/commit/41f71e6b10da2d23480b8f7a9655a1376e9f56f9)  *(fdroid)* Bump metadata to 5.0.0 by @actions-user
+
+- [8354043](https://github.com/harilvfs/npltz-android/commit/83540439c4b90c0e5f52caebce7acdf8eab5c7f7) Exclude changelog from typos by @harilvfs
+
+
+
 ## [5.0.0](https://github.com/harilvfs/npltz-android/compare/v4.0.0...v5.0.0) - 2027-01-01
 
 
