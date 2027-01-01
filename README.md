@@ -1,10 +1,8 @@
 <p align="center">
-  <img src="docs/icon-foreground.png?v=1" alt="Npltz app icon on a transparent background" width="120">
-</p>
-
-<p align="center">
-  <img src="docs/assets/npltz-wordmark-white.png#gh-dark-mode-only" alt="Npltz" width="150">
-  <img src="docs/assets/npltz-wordmark-plain-dark.png#gh-light-mode-only" alt="Npltz" width="150">
+  <img src="docs/icon-foreground.png?v=1" alt="Npltz app icon on a transparent background" width="112" align="middle">
+  &nbsp;&nbsp;
+  <img src="docs/assets/npltz-wordmark-white.png#gh-dark-mode-only" alt="Npltz" width="160" align="middle">
+  <img src="docs/assets/npltz-wordmark-plain-dark.png#gh-light-mode-only" alt="Npltz" width="160" align="middle">
 </p>
 
 <p align="center">
