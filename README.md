@@ -12,7 +12,7 @@
 
 <p align="center">
   <img src="docs/assets/npltz-wordmark-white.png#gh-dark-mode-only" alt="Npltz" width="260">
-  <img src="docs/assets/npltz-wordmark-light.png#gh-light-mode-only" alt="Npltz" width="260">
+  <img src="docs/assets/npltz-wordmark-plain-dark.png#gh-light-mode-only" alt="Npltz" width="260">
 </p>
 
 A clean, native Android calendar for Nepali dates (Bikram Sambat), driven by
