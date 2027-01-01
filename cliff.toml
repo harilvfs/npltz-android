@@ -58,6 +58,7 @@ commit_parsers = [
   { message = "^test", group = "<!-- 6 -->🧪 Testing" },
   { message = "^ui|^ux", group = "<!-- 12 -->🧩 UI/UX" },
   { message = "^chore\\(release\\)", skip = true },
+  { message = "^chore\\(fdroid\\): bump metadata to", skip = true },
   { message = "^chore: update CHANGELOG for v[0-9]+\\.[0-9]+\\.[0-9]+", skip = true },
   { message = "^chore: release", skip = true },
   { message = "^chore\\(pr\\)", skip = true },
