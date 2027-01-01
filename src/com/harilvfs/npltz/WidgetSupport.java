@@ -255,8 +255,8 @@ final class WidgetSupport {
         int width = size[0];
         int height = size[1];
 
-        float scale = width / 280f;
-        scale = Math.max(0.82f, Math.min(1.15f, scale));
+        float scale = width / 210f;
+        scale = Math.max(0.85f, Math.min(1.35f, scale));
 
         SimpleLayout layout = new SimpleLayout();
         layout.scale = scale;

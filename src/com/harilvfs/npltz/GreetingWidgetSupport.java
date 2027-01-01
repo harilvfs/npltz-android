@@ -75,8 +75,8 @@ final class GreetingWidgetSupport {
         boolean showWish = height >= 56;
 
         float baseTitle = compact
-            ? (narrow ? 14f : 15f)
-            : (narrow ? 18f : 20f);
+            ? (narrow ? 15f : 16f)
+            : (narrow ? 19f : 21f);
         if (height >= 145 && !narrow) {
             baseTitle += 1f;
         }
