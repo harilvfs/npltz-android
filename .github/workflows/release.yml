@@ -130,7 +130,7 @@ jobs:
         if: ${{ github.event.inputs.update_version == 'true' }}
         run: |
           python3 -m pip install --user --break-system-packages --quiet pillow
-          ./tools/sync-store-screenshots.py
+          python3 tools/sync-store-screenshots.py
 
       - name: Write fastlane changelog
         if: ${{ github.event.inputs.update_version == 'true' }}
