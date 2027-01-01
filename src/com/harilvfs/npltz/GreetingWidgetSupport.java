@@ -108,10 +108,11 @@ final class GreetingWidgetSupport {
             72,
             (int) (width * 0.8f) - padH * 2 - 46
         );
-        views.setTextViewTextSize(
-            R.id.widget_greeting_title,
-            TypedValue.COMPLEX_UNIT_SP,
-            fitTitleSize(context, titleText, baseTitle, textWidthDp)
+        float titleSize = fitTitleSize(
+            context,
+            titleText,
+            baseTitle,
+            textWidthDp
         );
         SpannableStringBuilder title = new SpannableStringBuilder(titleText);
         title.setSpan(
@@ -120,8 +121,18 @@ final class GreetingWidgetSupport {
             title.length(),
             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         );
-        views.setTextViewText(R.id.widget_greeting_title, title);
-        views.setTextColor(R.id.widget_greeting_title, theme.onSurface);
+        views.setImageViewBitmap(
+            R.id.widget_greeting_title,
+            WidgetFontBitmap.multiline(
+                context,
+                title,
+                textWidthDp,
+                titleSize,
+                theme.onSurface,
+                2
+            )
+        );
+        views.setContentDescription(R.id.widget_greeting_title, titleText);
         views.setTextViewText(R.id.widget_greeting_wish, greeting.wish);
         views.setTextColor(R.id.widget_greeting_wish, theme.onSurfaceVariant);
         views.setImageViewResource(

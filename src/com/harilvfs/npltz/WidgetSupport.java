@@ -195,13 +195,21 @@ final class WidgetSupport {
         RemoteViews views = base(context, theme, R.layout.widget_npltz);
         applySimpleMetrics(context, views, layout);
         views.setInt(R.id.widget_day_tile, "setColorFilter", theme.primaryContainer);
-        views.setTextColor(R.id.widget_brand, theme.primary);
         views.setTextColor(R.id.widget_bs_label, theme.onSurfaceVariant);
         views.setTextColor(R.id.widget_month, theme.onSurface);
         views.setTextColor(R.id.widget_day, theme.onPrimaryContainer);
         views.setTextColor(R.id.widget_meta, theme.onSurfaceVariant);
 
-        views.setTextViewText(R.id.widget_brand, "Npltz");
+        views.setImageViewBitmap(
+            R.id.widget_brand,
+            WidgetFontBitmap.singleLine(
+                context,
+                "Npltz",
+                10f * layout.scale,
+                theme.primary
+            )
+        );
+        views.setContentDescription(R.id.widget_brand, "Npltz");
         views.setTextViewText(R.id.widget_bs_label, nepali ? "वि.सं." : "BS");
 
         if (bs != null) {
@@ -334,11 +342,6 @@ final class WidgetSupport {
         SimpleLayout layout
     ) {
         views.setTextViewTextSize(
-            R.id.widget_brand,
-            TypedValue.COMPLEX_UNIT_SP,
-            10f * layout.scale
-        );
-        views.setTextViewTextSize(
             R.id.widget_bs_label,
             TypedValue.COMPLEX_UNIT_SP,
             9f * layout.scale
@@ -440,11 +443,14 @@ final class WidgetSupport {
             R.id.widget_month_last_row,
             miniRows < MONTH_ROWS ? View.GONE : View.VISIBLE
         );
-        views.setTextColor(R.id.widget_month_brand, theme.primary);
         views.setTextColor(R.id.widget_month_title, theme.onSurface);
         views.setTextColor(R.id.widget_month_bs_label, theme.onSurfaceVariant);
         views.setTextColor(R.id.widget_month_ad, theme.onSurfaceVariant);
-        views.setTextViewText(R.id.widget_month_brand, "Npltz");
+        views.setImageViewBitmap(
+            R.id.widget_month_brand,
+            WidgetFontBitmap.singleLine(context, "Npltz", 15f, theme.primary)
+        );
+        views.setContentDescription(R.id.widget_month_brand, "Npltz");
         views.setTextViewText(
             R.id.widget_month_title,
             bs == null

@@ -30,17 +30,12 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
+            <ImageView
                 android:id="@+id/widget_greeting_title"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:ellipsize="none"
-                android:fontFamily="@font/dancing_script_bold"
-                android:gravity="start"
-                android:maxLines="2"
-                android:text="Good night"
-                android:textColor="#FFCDD6F4"
-                android:textSize="18sp" />
+                android:contentDescription="Good night"
+                android:scaleType="fitStart" />
 
             <TextView
                 android:id="@+id/widget_greeting_wish"
