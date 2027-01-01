@@ -576,6 +576,13 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
         previousMonth.setOnClickListener(view -> calendar.changeStep(-1));
         nextMonth.setOnClickListener(view -> calendar.changeStep(1));
+        if (getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+            ViewGroup.LayoutParams switchParams = modeSwitch.getLayoutParams();
+            switchParams.width = dp(208);
+            switchParams.height = dp(48);
+            modeSwitch.setLayoutParams(switchParams);
+            modeSwitch.setTextSizeSp(16f);
+        }
         todayCard.setOnClickListener(view -> openToday());
         addEventButton.setOnClickListener(view -> {
             NepaliDate today = calendar != null
@@ -595,7 +602,10 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
 
         calendar = new CalendarView(this, prefs, this);
         calendar.setTheme(theme);
-        calendar.setCompact(isLandscape());
+        calendar.setCompact(
+            isLandscape()
+                && getResources().getConfiguration().smallestScreenWidthDp < 600
+        );
         calendarHost.addView(calendar, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT

@@ -29,7 +29,7 @@ public final class ModeSwitchView extends View {
     private final String monthLabel;
     private final String yearLabel;
     private final float density;
-    private final float textSize;
+    private float textSize;
     private final float touchSlop;
 
     private Listener listener;
@@ -65,6 +65,15 @@ public final class ModeSwitchView extends View {
         setClickable(true);
         setFocusable(true);
         updateContentDescription();
+    }
+
+    public void setTextSizeSp(float sizeSp) {
+        textSize = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP,
+            sizeSp,
+            getResources().getDisplayMetrics()
+        );
+        invalidate();
     }
 
     public void setListener(Listener listener) {

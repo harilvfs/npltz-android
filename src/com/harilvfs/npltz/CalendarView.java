@@ -52,7 +52,8 @@ public final class CalendarView extends View {
     private Theme theme;
     private int mode = MODE_MONTH;
     private static final float CONTENT_SCALE = 1.1f;
-    private static final float YEAR_CARD_HEIGHT = 124f;
+    private static final float YEAR_CARD_MIN_HEIGHT = 124f;
+    private static final float YEAR_CARD_MAX_HEIGHT = 170f;
 
     private boolean compact;
     private boolean hideAd;
@@ -507,10 +508,24 @@ public final class CalendarView extends View {
 
     private int yearHeight(int width) {
         int inner = width - getPaddingLeft() - getPaddingRight();
-        int columns = inner >= dp(560) ? 4 : 3;
+        int columns = yearColumns(inner);
         int rows = (12 + columns - 1) / columns;
+        float gap = dp(8);
+        float cardWidth = (inner - gap * (columns - 1)) / (float) columns;
+        float cardHeight = yearCardHeight(cardWidth);
         return getPaddingTop() + getPaddingBottom()
-            + rows * dp(YEAR_CARD_HEIGHT) + (rows - 1) * dp(8);
+            + Math.round(rows * cardHeight) + (rows - 1) * dp(8);
+    }
+
+    private int yearColumns(float innerWidth) {
+        return innerWidth >= dp(520) ? 4 : 3;
+    }
+
+    private float yearCardHeight(float cardWidth) {
+        return Math.max(
+            dp(YEAR_CARD_MIN_HEIGHT),
+            Math.min(dp(YEAR_CARD_MAX_HEIGHT), cardWidth * 0.9f)
+        );
     }
 
     @Override
@@ -905,11 +920,11 @@ public final class CalendarView extends View {
         int innerRight = getWidth() - getPaddingRight();
         int innerTop = getPaddingTop();
         int inner = innerRight - innerLeft;
-        int columns = inner >= dp(560) ? 4 : 3;
+        int columns = yearColumns(inner);
         int rows = (12 + columns - 1) / columns;
         float gap = dp(8);
         float cardWidth = (inner - gap * (columns - 1)) / columns;
-        float cardHeight = dp(YEAR_CARD_HEIGHT);
+        float cardHeight = yearCardHeight(cardWidth);
 
         for (int month = 1; month <= 12; month++) {
             int index = month - 1;
@@ -929,7 +944,8 @@ public final class CalendarView extends View {
             int nameColor = current ? theme.primary : theme.onSurface;
             String monthLabel = CalendarLogic.monthName(month, nepali);
             drawText(canvas, monthLabel, card.centerX(),
-                top + dp(19), 14f, nameColor,
+                top + dp(20), cardWidth >= dp(160)
+                    ? 16f : cardWidth >= dp(130) ? 15f : 14f, nameColor,
                 current ? sansBold : sansMedium, Paint.Align.CENTER);
 
             float gridLeft = left + dp(2);
@@ -941,7 +957,9 @@ public final class CalendarView extends View {
                     label = label.substring(0, 1);
                 }
                 drawText(canvas, label, gridLeft + (i + 0.5f) * cellWidth,
-                    top + dp(34), 7.5f, weekdayColor, sansMedium, Paint.Align.CENTER);
+                    top + dp(35), cardWidth >= dp(160)
+                        ? 9f : cardWidth >= dp(130) ? 8.5f : 7.5f,
+                    weekdayColor, sansMedium, Paint.Align.CENTER);
             }
 
             int start = CalendarLogic.monthStartWeekday(viewYear, month);
@@ -969,8 +987,14 @@ public final class CalendarView extends View {
             int miniRows = (start + days + 6) / 7;
             float gridTop = top + dp(40);
             float cellHeight = (cardHeight - dp(42)) / miniRows;
-            float daySize = Math.min(10f, Math.max(8.5f,
-                cellHeight / density * 0.68f));
+            float daySize = cardWidth >= dp(160)
+                ? Math.min(12f, Math.max(10f,
+                    cellHeight / density * 0.75f))
+                : cardWidth >= dp(130)
+                    ? Math.min(11f, Math.max(9f,
+                        cellHeight / density * 0.72f))
+                : Math.min(10f, Math.max(8.5f,
+                    cellHeight / density * 0.68f));
             int cells = miniRows * 7;
 
             for (int cell = 0; cell < cells; cell++) {
