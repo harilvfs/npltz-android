@@ -394,15 +394,22 @@ final class UpdateInstaller {
         if (!file.isFile()) {
             throw new IllegalStateException("update file missing");
         }
-        Uri uri = FileProvider.getUriForFile(
-            activity,
-            activity.getPackageName() + ".updates",
-            file
-        );
-        Intent intent = new Intent(Intent.ACTION_VIEW);
+        boolean legacyInstaller = Build.VERSION.SDK_INT < Build.VERSION_CODES.N;
+        Uri uri = legacyInstaller
+            ? Uri.fromFile(file)
+            : FileProvider.getUriForFile(
+                activity,
+                activity.getPackageName() + ".updates",
+                file
+            );
+        Intent intent = new Intent(legacyInstaller
+            ? Intent.ACTION_VIEW
+            : Intent.ACTION_INSTALL_PACKAGE);
         intent.setDataAndType(uri, APK_MIME);
-        intent.setClipData(android.content.ClipData.newRawUri("update", uri));
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        if (!legacyInstaller) {
+            intent.setClipData(android.content.ClipData.newRawUri("update", uri));
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        }
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         activity.startActivity(intent);
     }

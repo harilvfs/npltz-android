@@ -4489,6 +4489,7 @@ public class MainActivity extends AppCompatActivity implements CalendarView.Host
         try {
             UpdateInstaller.install(this, tag);
         } catch (RuntimeException exception) {
+            android.util.Log.e("UpdateInstaller", "could not open package installer", exception);
             Toast.makeText(this, R.string.update_installer_failed, Toast.LENGTH_SHORT).show();
         }
     }
