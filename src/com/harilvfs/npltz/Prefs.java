@@ -25,6 +25,7 @@ public final class Prefs {
     private static final String KEY_INTRO_SEEN = "intro_seen";
     private static final String KEY_APP_ICON = "app_icon";
     private static final String KEY_HIDE_AD = "hide_ad";
+    private static final String KEY_SPECIAL_SHOWN = "special_shown_";
     public static final String AD_SHOW = "show";
     public static final String AD_CALENDAR = "calendar";
     public static final String AD_ALL = "all";
@@ -76,6 +77,14 @@ public final class Prefs {
 
     public void setClock24Hour(boolean enabled) {
         apply(prefs.edit().putBoolean(KEY_CLOCK_24H, enabled));
+    }
+
+    public String getSpecialShown(String action) {
+        return prefs.getString(KEY_SPECIAL_SHOWN + action, "");
+    }
+
+    public void setSpecialShown(String action, String date) {
+        apply(prefs.edit().putString(KEY_SPECIAL_SHOWN + action, date));
     }
 
     public boolean isPersistentNotifyEnabled() {

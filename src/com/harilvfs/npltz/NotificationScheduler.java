@@ -157,12 +157,17 @@ public final class NotificationScheduler {
     }
 
     private static void scheduleAdNewYear(Context context) {
-        LocalDate now = LocalDate.now();
-        LocalDate next = LocalDate.of(now.getYear(), 1, 1);
-        if (!next.isAfter(now)) {
-            next = LocalDate.of(now.getYear() + 1, 1, 1);
+        LocalDate today = LocalDate.now();
+        ZonedDateTime now = ZonedDateTime.now();
+        LocalDate date = LocalDate.of(today.getYear(), 1, 1);
+        ZonedDateTime trigger = date.atTime(SPECIAL_HOUR, 0).atZone(now.getZone());
+        if (!trigger.isAfter(now)) {
+            if (date.equals(today)) {
+                showSpecialDay(context, ACTION_AD_NEW_YEAR);
+            }
+            date = LocalDate.of(today.getYear() + 1, 1, 1);
+            trigger = date.atTime(SPECIAL_HOUR, 0).atZone(now.getZone());
         }
-        ZonedDateTime trigger = next.atTime(SPECIAL_HOUR, 0).atZone(ZoneId.systemDefault());
 
         AlarmManager alarmManager =
             (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -171,7 +176,7 @@ public final class NotificationScheduler {
         }
         PendingIntent pending = specialIntent(context, ACTION_AD_NEW_YEAR, AD_NEW_YEAR_REQUEST);
         alarmManager.cancel(pending);
-        setAllowWhileIdle(alarmManager, AlarmManager.RTC_WAKEUP,
+        setSpecialAlarm(alarmManager,
             trigger.toInstant().toEpochMilli(), pending);
     }
 
@@ -181,13 +186,17 @@ public final class NotificationScheduler {
         if (today == null) {
             return;
         }
+        ZonedDateTime now = ZonedDateTime.now();
         int year = today.year;
         LocalDate ad = CalendarLogic.bsToAd(year, month, day);
         if (ad == null) {
             return;
         }
-        ZonedDateTime trigger = ad.atTime(SPECIAL_HOUR, 0).atZone(ZoneId.systemDefault());
-        if (!trigger.isAfter(ZonedDateTime.now())) {
+        ZonedDateTime trigger = ad.atTime(SPECIAL_HOUR, 0).atZone(now.getZone());
+        if (!trigger.isAfter(now)) {
+            if (ad.equals(now.toLocalDate())) {
+                showSpecialDay(context, action);
+            }
             year++;
             if (year > CalendarLogic.BS_MAX_YEAR) {
                 return;
@@ -196,7 +205,7 @@ public final class NotificationScheduler {
             if (ad == null) {
                 return;
             }
-            trigger = ad.atTime(SPECIAL_HOUR, 0).atZone(ZoneId.systemDefault());
+            trigger = ad.atTime(SPECIAL_HOUR, 0).atZone(now.getZone());
         }
 
         AlarmManager alarmManager =
@@ -206,8 +215,24 @@ public final class NotificationScheduler {
         }
         PendingIntent pending = specialIntent(context, action, requestCode);
         alarmManager.cancel(pending);
-        setAllowWhileIdle(alarmManager, AlarmManager.RTC_WAKEUP,
+        setSpecialAlarm(alarmManager,
             trigger.toInstant().toEpochMilli(), pending);
+    }
+
+    private static void setSpecialAlarm(AlarmManager alarmManager,
+                                        long triggerAtMillis, PendingIntent pending) {
+        boolean exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+            || alarmManager.canScheduleExactAlarms();
+        if (exact) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP, triggerAtMillis, pending);
+            } else {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pending);
+            }
+        } else {
+            setAllowWhileIdle(alarmManager, AlarmManager.RTC_WAKEUP, triggerAtMillis, pending);
+        }
     }
 
     private static void setAllowWhileIdle(AlarmManager alarmManager, int type,
@@ -453,9 +478,12 @@ public final class NotificationScheduler {
         }
 
         Prefs prefs = new Prefs(context);
+        LocalDate date = LocalDate.now();
+        if (date.toString().equals(prefs.getSpecialShown(action))) {
+            return true;
+        }
         boolean ne = prefs.isNepali();
         Theme theme = Theme.byKey(prefs.getTheme());
-        LocalDate date = LocalDate.now();
         boolean showAd = !prefs.hideAdEverywhere();
         String adDate = showAd ? CalendarLogic.adShort(date, ne) : "";
 
@@ -529,6 +557,7 @@ public final class NotificationScheduler {
                 : adNewYear ? AD_NEW_YEAR_NOTIFY_ID : BIRTHDAY_NOTIFY_ID,
             notification
         );
+        prefs.setSpecialShown(action, date.toString());
         return true;
     }
 
