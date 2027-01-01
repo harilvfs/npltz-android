@@ -16,8 +16,8 @@
 </p>
 
 A clean, native Android calendar for Nepali dates (Bikram Sambat), driven by
-the same calendar data as [npltz](https://github.com/harilvfs/npltz), the
-terminal calendar. Offline, Material 3, no ads and no tracking.
+the terminal calendar app [npltz](https://github.com/harilvfs/npltz).
+Offline, Material 3, no ads and no tracking.
 
 <p align="center">
   <a href="https://harilvfs.github.io/npltz-android/"><strong>Website</strong></a> ·
