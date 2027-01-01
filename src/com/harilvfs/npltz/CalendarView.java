@@ -870,7 +870,7 @@ public final class CalendarView extends View {
             float dotX = centerX + offset * 0.7071f;
             float dotY = circleY - offset * 0.7071f;
             fillCircle(canvas, dotX, dotY, dotRadius,
-                isToday ? theme.onPrimary : theme.warning);
+                isToday ? theme.primary : theme.warning);
         }
 
         if (special && !compact) {
