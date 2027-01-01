@@ -1,0 +1,25 @@
+Polish homepage calendar and material controls
+Align calendar widgets with material ui
+Shrink month year switch
+Use offline icon in intro
+Polish widgets and notification settings
+Use cursive brand title
+Add manual zapstore publish workflow
+Keep downloaded apk after completion
+Keep event groups in time order
+Show event dot on today
+Handle special day scheduling correctly
+Enlarge month calendar numbers
+Polish widget layout and previews
+Run screenshot sync with python
+Refresh screenshots and screenshot pipeline
+Document fast debug build flag
+Add cursive Npltz wordmark and README header
+Use plain-dark wordmark in README light mode
+Reduce README wordmark size
+Reduce README wordmark size
+Reorder README header
+Update README tagline
+Refresh screenshot assets and tooling
+Bump metadata to 4.0.0
+Add fast debug build flag

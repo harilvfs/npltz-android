@@ -2,6 +2,79 @@
 
 A clean native Nepali calendar for Android.
 
+## [5.0.0](https://github.com/harilvfs/npltz-android/compare/v4.0.0...v5.0.0) - 2027-01-01
+
+
+### 🚀 Features
+
+
+- [468cd64](https://github.com/harilvfs/npltz-android/commit/468cd646f99580767132079e3fa725180d6696d7)  *(ui)* Polish homepage calendar and material controls by @harilvfs
+
+- [e61ff43](https://github.com/harilvfs/npltz-android/commit/e61ff431e58caabbdf7692dae3e2b0ea69d2383f)  *(widgets)* Align calendar widgets with material ui by @harilvfs
+
+- [8297b4c](https://github.com/harilvfs/npltz-android/commit/8297b4cee594a5188bb9bada26ef57de4e622cb4)  *(ui)* Shrink month year switch by @harilvfs
+
+- [0c3814e](https://github.com/harilvfs/npltz-android/commit/0c3814e586f839ba44bce98e57f363ef93750f40)  *(ui)* Use offline icon in intro by @harilvfs
+
+- [2d57603](https://github.com/harilvfs/npltz-android/commit/2d57603ac4084d84489709eda1cf70a6a1a67770)  *(ui)* Polish widgets and notification settings by @harilvfs
+
+- [c56f02c](https://github.com/harilvfs/npltz-android/commit/c56f02c3ae5580a3d1ec6bf3cfbcdd030f3e8c39)  *(ui)* Use cursive brand title by @harilvfs
+
+- [078c992](https://github.com/harilvfs/npltz-android/commit/078c992e1090c23f03293b995311d6083330accc)  *(ci)* Add manual zapstore publish workflow by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [f915484](https://github.com/harilvfs/npltz-android/commit/f9154840a1df8774faaa1049cf136d5fb48eea86)  *(updates)* Keep downloaded apk after completion by @harilvfs
+
+- [484b428](https://github.com/harilvfs/npltz-android/commit/484b428e662cc7464b7030f2d0b883d187bb84aa)  *(events)* Keep event groups in time order by @harilvfs
+
+- [47071c8](https://github.com/harilvfs/npltz-android/commit/47071c84652b861ce167e681e5ffa16a49eddf98)  *(calendar)* Show event dot on today by @harilvfs
+
+- [2d8f72f](https://github.com/harilvfs/npltz-android/commit/2d8f72f7fc44ea6bee0b65c192daed14b2b5c9ee)  *(notifications)* Handle special day scheduling correctly by @harilvfs
+
+- [8c4b6e1](https://github.com/harilvfs/npltz-android/commit/8c4b6e1de51ee3f423f1c4a1697d205a7a802874)  *(widget)* Enlarge month calendar numbers by @harilvfs
+
+- [5dd75ba](https://github.com/harilvfs/npltz-android/commit/5dd75babc7cc825c10d82daf1afcdac44dc789b0)  *(widget)* Polish widget layout and previews by @harilvfs
+
+- [a33739a](https://github.com/harilvfs/npltz-android/commit/a33739aefd6333ac2f392cdebe96ed372a6a20e6)  *(ci)* Run screenshot sync with python by @harilvfs
+
+
+
+### 📚 Documentation
+
+
+- [764f355](https://github.com/harilvfs/npltz-android/commit/764f3550055c9827b10b30de75fbba0dcc67eb4d) Refresh screenshots and screenshot pipeline by @harilvfs
+
+- [2e2cdbe](https://github.com/harilvfs/npltz-android/commit/2e2cdbec50f65f27ecc4c11fbb0972faed123b49) Document fast debug build flag by @harilvfs
+
+- [d088d33](https://github.com/harilvfs/npltz-android/commit/d088d33c88caf62177b9d459f95a369117c72255) Add cursive Npltz wordmark and README header by @harilvfs
+
+- [0751314](https://github.com/harilvfs/npltz-android/commit/0751314b14ff9912efb01b3e6b54bc571c9c4816) Use plain-dark wordmark in README light mode by @harilvfs
+
+- [9b8f3a6](https://github.com/harilvfs/npltz-android/commit/9b8f3a65b455ee7341590d1a2d667b0bac9b5a78) Reduce README wordmark size by @harilvfs
+
+- [80af1ff](https://github.com/harilvfs/npltz-android/commit/80af1fff5e045e34952ee5d89e3c3a9e3eed9478) Reduce README wordmark size by @harilvfs
+
+- [1af6404](https://github.com/harilvfs/npltz-android/commit/1af6404d6ccdb04862f7ce7b6dc18ab315651060) Reorder README header by @harilvfs
+
+- [c6fe513](https://github.com/harilvfs/npltz-android/commit/c6fe5132378339fc4047448f00d45e8f2cc3f0b9) Update README tagline by @harilvfs
+
+- [c354903](https://github.com/harilvfs/npltz-android/commit/c354903d90684ab31b1821bc026a17565a5d3e74) Refresh screenshot assets and tooling by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [06b9e1e](https://github.com/harilvfs/npltz-android/commit/06b9e1e0f89233f9d2af1ec977646c0666cf36d8)  *(fdroid)* Bump metadata to 4.0.0 by @actions-user
+
+- [de21527](https://github.com/harilvfs/npltz-android/commit/de2152726e5931d5fef9c52c7a075368f5208f51)  *(build)* Add fast debug build flag by @harilvfs
+
+
+
 ## [4.0.0](https://github.com/harilvfs/npltz-android/compare/v3.0.0...v4.0.0) - 2026-12-29
 
 
